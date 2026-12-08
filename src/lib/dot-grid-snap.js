@@ -23,6 +23,15 @@ const FREE = ".hn, .m-corr-new, .font-handwritten, .m-vert, svg, [aria-hidden='t
 const isInline = (el) => getComputedStyle(el).display.startsWith("inline");
 
 /**
+ * Whether the element has a box on the page. Hidden ones (filtered-out cards,
+ * the wishlist view that isn't showing) report a top of 0, which reads as
+ * "opens its section" and as off the grid wherever the page is scrolled, so
+ * each of them nudged the whole row down another few px.
+ * @param {Element} el
+ */
+const rendered = (el) => el.getClientRects().length > 0;
+
+/**
  * An item of a horizontal flex row: the row moves as one line
  * @param {Element} el
  * @param {Element} root
@@ -63,13 +72,13 @@ function blocks(root) {
     // the box that holds the whole line: out of inline boxes, and out of
     // horizontal flex rows (breadcrumbs, title + date), which are one line
     while (el && el !== root && (isInline(el) || isRowItem(el, root))) el = el.parentElement;
-    if (!el || el === root || el.closest(FREE)) continue;
+    if (!el || el === root || el.closest(FREE) || !rendered(el)) continue;
     const pos = getComputedStyle(el).position;
     if (pos === "absolute" || pos === "fixed") continue;
     found.add(el);
   }
   for (const media of root.querySelectorAll(MEDIA)) {
-    if (media instanceof HTMLElement && !media.closest(".hn") && getComputedStyle(media).position === "static" && !framed(media)) found.add(media);
+    if (media instanceof HTMLElement && rendered(media) && !media.closest(".hn") && getComputedStyle(media).position === "static" && !framed(media)) found.add(media);
   }
   // keep document order (media were added last)
   return [...found].sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
