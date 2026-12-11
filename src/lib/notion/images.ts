@@ -31,6 +31,19 @@ export function pageImageUrl(pageId: string, width = 960, editedAt?: string) {
   return `/api/notion-image/${pageId}?w=${width}${version(editedAt)}`;
 }
 
+/** The Wishlist cutout ("Recorte"), a transparent WebP */
+export function cutoutImageUrl(pageId: string, width = 640, editedAt?: string) {
+  return `/api/notion-image/cutout/${pageId}?w=${width}${version(editedAt)}`;
+}
+
+/** The first file in a page's "Recorte" property */
+export function cutoutSource(page: NotionPage): { url: string; hosted: boolean } | null {
+  const prop = page.properties.Recorte;
+  if (prop?.type !== "files") return null;
+  const file = (prop.files as NotionFile[]).map(fileUrl).find((f) => !isUnsupportedImage(f.url));
+  return file ?? null;
+}
+
 export function blockImageUrl(blockId: string, width = 1280, editedAt?: string) {
   return `/api/notion-image/block/${blockId}?w=${width}${version(editedAt)}`;
 }
@@ -48,12 +61,19 @@ export function fileUrl(file: NotionFile): { url: string; hosted: boolean } {
     : { url: file.file.url, hosted: true };
 }
 
+/**
+ * Files properties that never become a page's main image: "Recorte" (the
+ * Wishlist cutout, served on its own as a cutout) and anything marked
+ * "privada" (Conjuntos' mirror photo, which never reaches the site)
+ */
+const NOT_MAIN_IMAGE = /^recorte$|privad[ao]/i;
+
 /** Cover first, then the first image in any files property */
 export function pageImageSource(page: NotionPage): { url: string; hosted: boolean } | null {
   const candidates: NotionFile[] = [];
   if (page.cover) candidates.push(page.cover);
-  for (const prop of Object.values(page.properties)) {
-    if (prop.type === "files") candidates.push(...(prop.files as NotionFile[]));
+  for (const [name, prop] of Object.entries(page.properties)) {
+    if (prop.type === "files" && !NOT_MAIN_IMAGE.test(name)) candidates.push(...(prop.files as NotionFile[]));
   }
   const first = candidates.map(fileUrl).find((f) => !isUnsupportedImage(f.url));
   return first ?? null;

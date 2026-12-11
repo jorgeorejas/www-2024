@@ -497,4 +497,37 @@ export async function settings() {
   });
 }
 
+/** An outfit from "Conjuntos" (/armario): pieces from the Wishlist, owned or not */
+export type Outfit = {
+  notionId: string;
+  title: string;
+  slug: string;
+  /** Wishlist page ids, in Notion's order */
+  pieces: string[];
+  occasion?: string;
+  seasons: string[];
+  note?: string;
+};
+
+// "Foto privada" is never read here: it stays in Notion
+export async function outfits() {
+  const all = await pages("outfits");
+  return all
+    .filter(visible)
+    .map((page) => {
+      const p = readProperties(page);
+      const data: Outfit = {
+        notionId: page.id,
+        title: p.title(),
+        slug: slugOf(page),
+        pieces: p.relation("Piezas"),
+        occasion: p.select("Ocasión"),
+        seasons: p.multiSelect("Temporada"),
+        note: p.text("Nota"),
+      };
+      return { id: data.slug, page, data };
+    })
+    .sort((a, b) => a.page.created_time.localeCompare(b.page.created_time));
+}
+
 export { pageBody };

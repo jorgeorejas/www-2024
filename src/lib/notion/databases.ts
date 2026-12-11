@@ -15,6 +15,7 @@ export const DATABASES = {
   sections: "2c64c8ff35d742ef9da43ac09fea7826",
   settings: "2fa876cd6ea142c8b05003af7fe8288a",
   wishlist: "f808041afacd4c48aaffb96346652124",
+  outfits: "433a5ee2965e81e7a062f25d65401830",
 } as const;
 
 /** Data source ids, which is what newer Notion webhooks report as parent */
@@ -30,6 +31,7 @@ const DATA_SOURCES: Record<keyof typeof DATABASES, string> = {
   sections: "99ffcaa4315240f08617b29766b7945a",
   settings: "ad9c8e6507584cb78e7aa58e899bfb61",
   wishlist: "3941dea59f8447d9ba6961c6de6276c8",
+  outfits: "433a5ee2965e8147b7ee000bf328658a",
 };
 
 export type DatabaseName = keyof typeof DATABASES;
@@ -52,6 +54,7 @@ export const CACHE_TAGS: Record<DatabaseName, string> = {
   sections: "notion",
   settings: "notion",
   wishlist: "wishlist",
+  outfits: "wishlist",
 };
 
 /** Every page that reads Notion carries this tag */
