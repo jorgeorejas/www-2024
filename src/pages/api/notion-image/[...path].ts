@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import sharp from "sharp";
 import { getBlock, getPage, type NotionFile } from "@lib/notion/client";
-import { fileUrl, IMAGE_WIDTHS, isUnsupportedImage, pageImageSource } from "@lib/notion/images";
+import { cutoutSource, fileUrl, IMAGE_WIDTHS, isUnsupportedImage, pageImageSource } from "@lib/notion/images";
 
 /*
  * Notion-hosted images, resized. Notion's file URLs are signed and expire
@@ -9,6 +9,7 @@ import { fileUrl, IMAGE_WIDTHS, isUnsupportedImage, pageImageSource } from "@lib
  *
  *   /api/notion-image/<page id>?w=960        a page's cover (or first file)
  *   /api/notion-image/block/<block id>?w=1280 an image block
+ *   /api/notion-image/cutout/<page id>?w=640  a Wishlist piece's "Recorte"
  *   /api/notion-image/static?src=/img/x.png    an image from /public/img
  *
  * The v= parameter (edit time) only busts the CDN cache when a photo changes.
@@ -22,7 +23,9 @@ const ID = /^[0-9a-f-]{32,36}$/i;
 const SIGNED_TTL = 50 * 60 * 1000;
 const signed = new Map<string, { url: string; expires: number }>();
 
-async function resolveSource(kind: "page" | "block", id: string) {
+type Kind = "page" | "block" | "cutout";
+
+async function resolveSource(kind: Kind, id: string) {
   const key = `${kind}:${id}`;
   const hit = signed.get(key);
   if (hit && hit.expires > Date.now()) return hit.url;
@@ -32,6 +35,8 @@ async function resolveSource(kind: "page" | "block", id: string) {
     const block = await getBlock(id);
     const file = block.image as NotionFile | undefined;
     url = file ? fileUrl(file).url : undefined;
+  } else if (kind === "cutout") {
+    url = cutoutSource(await getPage(id))?.url;
   } else {
     url = pageImageSource(await getPage(id))?.url;
   }
@@ -69,8 +74,8 @@ export const GET: APIRoute = async ({ params, url }) => {
     if (!STATIC_SRC.test(src) || src.includes("..")) return notFound();
     source = new URL(src, url.origin).toString();
   } else {
-    const [kind, id] = parts.length === 2 ? (parts as ["block", string]) : (["page", parts[0]] as const);
-    if ((kind !== "page" && kind !== "block") || !id || !ID.test(id)) return notFound();
+    const [kind, id] = parts.length === 2 ? (parts as [Kind, string]) : (["page", parts[0]] as const);
+    if (!["page", "block", "cutout"].includes(kind) || !id || !ID.test(id)) return notFound();
     try {
       source = await resolveSource(kind, id);
     } catch (error) {

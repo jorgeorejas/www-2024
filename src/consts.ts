@@ -39,6 +39,11 @@ export const WISHLIST: Metadata = {
     "Ideas por si no sabes qué regalarme. Cada cosa lleva a la tienda donde comprarla, y lo que está marcado ya lo tengo.",
 };
 
+export const ARMARIO: Metadata = {
+  TITLE: "Armario",
+  DESCRIPTION: "Conjuntos con lo que ya tengo y con lo que me falta de la lista de deseos.",
+};
+
 export const GAMES: Metadata = {
   TITLE: "Juegos",
   DESCRIPTION:

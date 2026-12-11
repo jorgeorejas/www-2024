@@ -5,6 +5,7 @@ import {
   blogPosts,
   companies,
   education,
+  outfits,
   pageBody,
   projects,
   readingTime,
@@ -182,6 +183,7 @@ const wishlist = defineLiveCollection({
     description: z.string().optional(),
     url: z.url().optional(),
     image: z.string().optional(),
+    cutout: z.string().optional(),
     price: z.number().optional(),
     currency: z.string().optional(),
     category: z.string().optional(),
@@ -190,6 +192,11 @@ const wishlist = defineLiveCollection({
     hidden: z.boolean(),
     fields: z.record(z.string(), z.array(z.string())),
   }),
+});
+
+// Conjuntos (/armario): the pieces come from the wishlist collection
+const outfitsCollection = defineLiveCollection({
+  loader: notionLoader({ name: "outfits", tag: "wishlist", list: outfits }),
 });
 
 export const collections = {
@@ -203,4 +210,5 @@ export const collections = {
   sections: sectionsCollection,
   settings: settingsCollection,
   wishlist,
+  outfits: outfitsCollection,
 };
