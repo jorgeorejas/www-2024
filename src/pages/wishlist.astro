@@ -315,18 +315,64 @@ const OWNED_LABEL = "ya lo tengo";
     });
   };
 
-  groups.forEach((group) => {
+  // Filters live in the URL too (?categoria=Hogar&precio=50-100€&estado=tengo),
+  // so a filtered list can be shared. Other params (preview) are kept.
+  const PARAMS: Record<string, string> = {
+    category: "categoria",
+    price: "precio",
+    owned: "estado",
+  };
+  // the owned values read better in the URL than "yes" / "no"
+  const OWNED_IN_URL: Record<string, string> = { no: "quiero", yes: "tengo" };
+  const toUrl = (name: string, value: string) =>
+    name === "owned" ? (OWNED_IN_URL[value] ?? value) : value;
+  const fromUrl = (name: string, value: string) =>
+    name === "owned"
+      ? (Object.keys(OWNED_IN_URL).find((k) => OWNED_IN_URL[k] === value) ?? value)
+      : value;
+
+  const select = (group: HTMLElement, value: string) => {
     const buttons = [...group.querySelectorAll("button")];
-    buttons.forEach((button) => {
+    const button = buttons.find((b) => (b.dataset.value ?? "") === value);
+    if (!button) return false;
+    active.set(group.dataset.group ?? "", value);
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
+    return true;
+  };
+
+  const syncUrl = () => {
+    const url = new URL(location.href);
+    active.forEach((value, name) => {
+      const param = PARAMS[name] ?? name;
+      if (value) url.searchParams.set(param, toUrl(name, value));
+      else url.searchParams.delete(param);
+    });
+    history.replaceState(history.state, "", url);
+  };
+
+  groups.forEach((group) => {
+    group.querySelectorAll("button").forEach((button) => {
       button.addEventListener("click", () => {
-        active.set(group.dataset.group ?? "", button.dataset.value ?? "");
-        buttons.forEach((b) =>
-          b.setAttribute("aria-pressed", String(b === button)),
-        );
+        select(group, button.dataset.value ?? "");
         update();
+        syncUrl();
       });
     });
   });
+
+  // Start from the URL; an unknown value (an item sold out of a category,
+  // a typo) just leaves that group on "Todo"
+  const params = new URLSearchParams(location.search);
+  let fromLink = false;
+  groups.forEach((group) => {
+    const name = group.dataset.group ?? "";
+    const value = params.get(PARAMS[name] ?? name);
+    if (value && select(group, fromUrl(name, value))) fromLink = true;
+  });
+  if (fromLink) {
+    update();
+    syncUrl();
+  }
 
   // Grid / list switch, remembered per browser
   const VIEW_KEY = "wishlist-view";
