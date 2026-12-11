@@ -1,7 +1,7 @@
 import type { Site, Metadata, Socials } from "@types";
 
 export const SITE: Site = {
-  NAME: "Jorge Orejas",
+  NAME: "Jorge Orejas Rojo",
   POSITION: "Developer & Entrepreneur",
   EMAIL: "soy@jorgeorejas.com",
   NUM_POSTS_ON_HOMEPAGE: 3,
@@ -9,13 +9,13 @@ export const SITE: Site = {
   NUM_PROJECTS_ON_HOMEPAGE: 3,
   NUM_GAMES_ON_HOMEPAGE: 3,
   TWITTER_HANDLE: "@jorejasrojo",
-  AUTHOR_NAME: "Jorge Orejas",
+  AUTHOR_NAME: "Jorge Orejas Rojo",
   LOCALE: "es_ES",
 };
 
 export const HOME: Metadata = {
   TITLE: "Inicio",
-  DESCRIPTION: "Soy Jorge Orejas, desarrollador y emprendedor. Lo mío es la tecnología y montar cosas.",
+  DESCRIPTION: "Soy Jorge Orejas Rojo, desarrollador y emprendedor. Lo mío es la tecnología y montar cosas.",
 };
 
 export const BLOG: Metadata = {

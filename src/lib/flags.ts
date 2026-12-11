@@ -17,7 +17,7 @@ export function callSign(title: string, max = 3): string {
   const plain = title.normalize("NFD").replace(/\p{M}/gu, "").toUpperCase();
   const words = plain.split(/[^A-Z0-9]+/).filter((w) => w && !STOP.has(w.toLowerCase()));
   const letters = words.map((w) => w[0]).filter((c) => /[A-Z]/.test(c));
-  return (letters.length ? letters : ["J", "O"]).slice(0, max).join("");
+  return (letters.length ? letters : ["J", "O", "R"]).slice(0, max).join("");
 }
 
 const R = "#c8102e";

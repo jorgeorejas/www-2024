@@ -18,9 +18,9 @@ export const GET: APIRoute = async () => {
     return new Response("Error generating content", { status: 503, headers: { "Cache-Control": "no-store" } });
   }
 
-  let content = `# Jorge Orejas, todo el contenido de la web
+  let content = `# Jorge Orejas Rojo, todo el contenido de la web
 
-> Este archivo tiene el texto completo de los posts, los proyectos y la trayectoria de la web de Jorge Orejas. Está pensado para que lo lea una IA. El resumen con enlaces está en /llms.txt.
+> Este archivo tiene el texto completo de los posts, los proyectos y la trayectoria de la web de Jorge Orejas Rojo. Está pensado para que lo lea una IA. El resumen con enlaces está en /llms.txt.
 
 ## Sobre Jorge
 
