@@ -37,7 +37,7 @@ import {
 
 type Content = Pick<
   OgCard,
-  "title" | "correction" | "meta" | "description" | "note" | "rows"
+  "title" | "correction" | "meta" | "description" | "rows"
 > & {
   kind?: OgCard["kind"];
   photo?: string;
@@ -166,7 +166,6 @@ async function blogPost(slug: string): Promise<Found> {
     correction: data.titleCorrection,
     meta: joined(longDate(data.date), data.readingTime),
     description: data.description,
-    note: data.note,
     tags: ["blog", `blog:${slug}`],
   };
 }
@@ -181,7 +180,6 @@ async function project(slug: string): Promise<Found> {
     correction: data.titleCorrection,
     meta: joined(formatMonthYear(data.date), data.readingTime),
     description: data.description,
-    note: data.note,
     photo: data.image,
     tags: ["projects", `projects:${slug}`],
   };
@@ -226,7 +224,6 @@ async function recipe(slug: string): Promise<Found> {
       data.difficulty,
     ),
     description: data.description,
-    note: data.note,
     photo: data.image,
     tags: ["recipes", `recipes:${slug}`],
   };
@@ -347,7 +344,6 @@ export const GET: APIRoute = async ({ params, url, site }) => {
       correction: found.correction,
       meta: found.meta,
       description: found.description,
-      note: found.note,
       rows: found.rows,
       photo: await cardPhoto(found.photo, url.origin),
     } satisfies OgCard;

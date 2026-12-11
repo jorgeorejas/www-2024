@@ -67,5 +67,5 @@ const SHAPES: Record<string, string> = {
 export function flagSvg(letter: string, width = 15): string {
   const shape = SHAPES[letter.toUpperCase()] ?? rect(0, 0, 10, 8, "#d9dbe0");
   const h = Math.round(width * 0.8 * 10) / 10;
-  return `<svg class="flag" width="${width}" height="${h}" viewBox="0 0 10 8" aria-hidden="true">${shape}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" class="flag" width="${width}" height="${h}" viewBox="0 0 10 8" aria-hidden="true">${shape}</svg>`;
 }
