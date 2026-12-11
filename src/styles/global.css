@@ -1867,3 +1867,15 @@ body.margin-ui .m-article .m-lede {
 body.margin-ui .m-h1 + .m-date {
   margin-top: 6px;
 }
+/* the home's big line, written in Notion (Ajustes → tagline) */
+body.margin-ui .m-tagline {
+  margin: 0 0 var(--g);
+  max-width: 720px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--color-flexoki-ink);
+  text-wrap: balance;
+}

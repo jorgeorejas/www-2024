@@ -7,7 +7,7 @@ import NowNote from "@components/margin/NowNote.astro";
 import NowPlayingMini from "@components/margin/NowPlayingMini.astro";
 import Row from "@components/margin/Row.astro";
 import SectionHead from "@components/margin/SectionHead.astro";
-import { HOME, SITE } from "@consts";
+import { HOME, SITE, SITE_ES } from "@consts";
 import { cachePage } from "@lib/cache-headers";
 import { formatMinutes, totalMinutes } from "@lib/cocina";
 import { generatePersonSchema } from "@lib/seo-utils";
@@ -115,6 +115,7 @@ const personSchema = generatePersonSchema(Astro.site!.toString());
   nameAsHeading
 >
   <div slot="intro" class="mt-[54px]">
+    {SITE_ES.TAGLINE && <p class="m-tagline">{SITE_ES.TAGLINE}</p>}
     <div class="m-prose">
       {bioBlocks.map((slug) => <ContentBlock slug={slug} as="none" />)}
     </div>
