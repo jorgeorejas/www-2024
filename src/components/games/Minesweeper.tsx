@@ -318,7 +318,7 @@ const Minesweeper: React.FC<MinesweeperProps> = ({ className = "" }) => {
 
   const renderCell = (cell: Cell, r: number, c: number) => {
     const baseClass =
-      "flex items-center justify-center font-mono select-none border border-flexoki-base-200 dark:border-flexoki-base-800";
+      "flex items-center justify-center font-sans tabular-nums select-none border border-flexoki-base-200 dark:border-flexoki-base-800";
 
     const isMineHit = cell.revealed && cell.mine && status === "lost";
 
@@ -434,7 +434,7 @@ const Minesweeper: React.FC<MinesweeperProps> = ({ className = "" }) => {
           : "○";
 
   const pillBase =
-    "px-3 py-1.5 font-mono text-xs transition-colors border border-flexoki-base-200 dark:border-flexoki-base-800";
+    "px-3 py-1.5 font-sans tabular-nums text-xs transition-colors border border-flexoki-base-200 dark:border-flexoki-base-800";
 
   return (
     <div className={`flex flex-col items-center space-y-4 ${className}`}>
@@ -454,7 +454,7 @@ const Minesweeper: React.FC<MinesweeperProps> = ({ className = "" }) => {
         ))}
       </div>
 
-      <div className="flex items-center justify-between gap-6 w-full max-w-md font-mono text-sm">
+      <div className="flex items-center justify-between gap-6 w-full max-w-md font-sans tabular-nums text-sm">
         <div
           data-mines-remaining={minesRemaining}
           className="px-3 py-1.5 border border-flexoki-base-200 dark:border-flexoki-base-800 tabular-nums text-flexoki-red-600 dark:text-flexoki-red-400"
@@ -491,7 +491,7 @@ const Minesweeper: React.FC<MinesweeperProps> = ({ className = "" }) => {
 
       {(status === "won" || status === "lost") && (
         <div
-          className={`font-mono text-sm text-center ${
+          className={`font-sans tabular-nums text-sm text-center ${
             status === "won"
               ? "text-flexoki-green-600 dark:text-flexoki-green-400"
               : "text-flexoki-red-600 dark:text-flexoki-red-400"
@@ -503,7 +503,7 @@ const Minesweeper: React.FC<MinesweeperProps> = ({ className = "" }) => {
         </div>
       )}
 
-      <div className="text-xs font-mono text-flexoki-base-500 dark:text-flexoki-base-500 text-center max-w-md space-y-1">
+      <div className="text-xs font-sans tabular-nums text-flexoki-base-500 dark:text-flexoki-base-500 text-center max-w-md space-y-1">
         <p>
           Clic para destapar • Clic derecho (o mayúsculas + clic) para poner
           bandera • En el móvil, mantén pulsado para poner bandera

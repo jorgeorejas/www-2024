@@ -3,7 +3,6 @@ import PenArrow from "@components/margin/PenArrow.astro";
 import FormattedDate from "@components/FormattedDate.astro";
 import Flags from "@components/margin/Flags.astro";
 import ListRow from "@components/margin/ListRow.astro";
-import MarginNote from "@components/margin/MarginNote.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
 import SectionHead from "@components/margin/SectionHead.astro";
@@ -66,7 +65,6 @@ const breadcrumbSchema = generateBreadcrumbSchema(
   breadcrumbs={crumbs}
 >
   <Row>
-    <MarginNote slot="margin" text={project.data.note} />
     <article class="m-article">
       <header class="grid gap-3">
         <Flags title={project.data.titleCorrection ?? project.data.title} size={22} class="m-h1-flags" />
@@ -180,7 +178,7 @@ const breadcrumbSchema = generateBreadcrumbSchema(
 
   {
     articles.length > 0 && (
-      <Row as="aside" label="blog" aria-labelledby="written-about-it">
+      <Row as="aside" aria-labelledby="written-about-it">
         <SectionHead id="written-about-it" title="Escribí sobre esto" />
         <ul class="m-list">
           {articles.map((post) => (
@@ -201,7 +199,7 @@ const breadcrumbSchema = generateBreadcrumbSchema(
 
   {
     others.length > 0 && (
-      <Row as="aside" label="más" aria-labelledby="other-projects">
+      <Row as="aside" aria-labelledby="other-projects">
         <SectionHead id="other-projects" title="Otros proyectos" href="/projects" linkLabel="Ver todos los proyectos" />
         <ul class="m-more-list">
           {others.map((p) => (

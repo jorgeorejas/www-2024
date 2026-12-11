@@ -7,12 +7,14 @@
   --font-sans:
     "Onest Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* Náutico has two faces: Unbounded for titles, Onest for everything else.
+     The old serif points at the display face; mono is only for code, in the
+     system's own monospace. */
   --font-serif:
-    Instrument Serif, ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
+    "Unbounded Variable", "Onest Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono:
-    Ioskeley Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    "Liberation Mono", "Courier New", monospace;
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
   --font-display:
     "Unbounded Variable", "Onest Variable", ui-sans-serif, system-ui, sans-serif;
   --font-handwritten:
@@ -32,8 +34,8 @@
   --text-title-3: 26px;
   --text-title-4: 20px;
 
-  /* Legacy accent. The Margin design does not use it (see "Margin" below). */
-  --color-international-orange: #ff4f00;
+  /* Legacy accent name, now the signal red */
+  --color-international-orange: #c8102e;
 
   /* Margin design tokens (all Flexoki):
      signal = orange-500 (current markers, NEW, ◆, vertical labels),
@@ -409,10 +411,6 @@
   --m-pen-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.5C18 3 30 6.8 48 4.6S82 2.8 98 5.2 112 4 119 3.6' fill='none' stroke='%23205ea6' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
-/* Paper grain: a very light warm noise over the paper (fixed, behind <main>) */
-@utility paper-grain {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E");
-}
 
 /* Pen underline: hand-drawn blue squiggle (use on hover) */
 @utility pen-underline {
@@ -620,34 +618,12 @@
   }
   .m-eyebrow {
     margin: 0;
-    font-family: var(--font-handwritten);
-    font-weight: 700;
-    font-size: 21px;
-    color: var(--color-pen);
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--color-signal-ink);
   }
 
-  /* ---------- vertical section labels: ↱ above, letters stacked (line heights in "Dot grid") ---------- */
-  .m-vert {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-family: var(--font-mono);
-    font-size: var(--text-meta);
-    color: var(--color-signal);
-    text-transform: uppercase;
-  }
-  .m-vert-up {
-    display: block;
-    margin: 0 0 0 9px;
-    color: var(--color-signal);
-  }
-  /* a section that opens with a title (two rows): the tip, drawn 5.6px into
-     the 18px box, lands on the title's middle line, one row down, and the
-     letters start on the half row below */
-  .m-row:has(> .m-col > :first-child:is(.m-sec-h, header)) .m-vert-up {
-    margin-top: calc(var(--g) - 5.6px);
-    margin-bottom: 1.1px;
-  }
 
   /* ---------- hand notes (Caveat, pen blue; line height in "Dot grid") ---------- */
   .hn {
@@ -660,54 +636,9 @@
     display: block;
     font-weight: 700;
   }
-  .m-note :where(p, ul, ol) {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .m-note :where(ul, ol) {
-    display: grid;
-    gap: 2px;
-    margin-top: 4px;
-  }
-  .m-note a {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-  /* placement="margin": in the flow of the margin column */
-  .m-note--margin {
-    margin-top: 6px;
-    transform: rotate(-3deg);
-  }
   /* any element that carries an attached note */
   .m-anchor {
     position: relative;
-  }
-  /* placement="item": at the item's height, outside the vertical-label lane */
-  .m-note--item {
-    position: absolute;
-    right: calc(100% + var(--m-gap) + var(--m-lane));
-    top: 50%;
-    width: calc(var(--m-mw) - var(--m-lane));
-    text-align: right;
-    transform: translateY(-50%) rotate(-3deg);
-  }
-  /* placement="beside": top-aligned, right against the ruler (work roles) */
-  .m-note--beside {
-    position: absolute;
-    right: calc(100% + 44px);
-    top: -0.1em;
-    width: max-content;
-    max-width: var(--m-mw);
-    text-align: right;
-    transform: rotate(-3deg);
-  }
-  .m-note small {
-    display: block;
-    margin-top: 2px;
-    font-size: 16px;
-    opacity: 0.75;
   }
   /* pen arrow at the end of a note (HandArrow.astro): right in the margin, down on phones */
   .hn-arrow {
@@ -1460,33 +1391,6 @@
     .m-nav--row ul {
       gap: 14px;
     }
-    .m-vert {
-      flex-direction: row;
-      gap: 0.55em;
-    }
-    .m-vert-up {
-      display: none;
-    }
-    /* notes drop into the flow on phones: no extra space around them, so
-       whatever follows stays on the grid (line heights in "Dot grid") */
-    .m-note--margin {
-      margin-top: 0;
-      transform: rotate(-2deg);
-    }
-    .m-note :where(ul, ol) {
-      gap: 0;
-      margin-top: 0;
-    }
-    .m-note--item,
-    .m-note--beside {
-      position: static;
-      display: block;
-      width: auto;
-      max-width: none;
-      margin: 0 0 0 4px;
-      text-align: left;
-      transform: rotate(-2deg);
-    }
     /* drops below the line without making it taller */
     .hn-arrow {
       position: relative;
@@ -1497,11 +1401,6 @@
     }
     .hn-arrow-down {
       display: inline;
-    }
-    .m-note--beside small {
-      display: inline;
-      margin-left: 6px;
-      font-size: 15px;
     }
     .m-prose > .hn {
       position: static;
@@ -1539,10 +1438,6 @@
       width: max-content;
       max-width: calc(100vw - 96px);
       white-space: normal;
-    }
-    /* the pen goes in the row above the title: under a note, that row is kept free */
-    .m-anchor:has(> .m-note--item) > .m-card:has(.m-corr) {
-      margin-top: var(--g);
     }
   }
 
@@ -1723,6 +1618,20 @@ body.margin-ui {
   --text-title-3: 22px;
   --text-title-4: 18px;
   --m-col: 760px;
+  /* the warm Flexoki greys turn cool, tinted toward the navy ink */
+  --color-flexoki-base-50: #f1f2f5;
+  --color-flexoki-base-100: #e5e7ec;
+  --color-flexoki-base-150: #d9dce3;
+  --color-flexoki-base-200: #cdd1d9;
+  --color-flexoki-base-300: #b3b8c3;
+  --color-flexoki-base-400: #999fac;
+  --color-flexoki-base-500: #7f8696;
+  --color-flexoki-base-600: #5f6675;
+  --color-flexoki-base-700: #4a5165;
+  --color-flexoki-base-800: #363d52;
+  --color-flexoki-base-850: #2e3650;
+  --color-flexoki-base-900: #222a42;
+  --color-flexoki-base-950: #14213d;
   background-color: var(--color-flexoki-paper);
 }
 body.margin-ui .m-main {
@@ -1812,10 +1721,6 @@ body.margin-ui .m-card-title :is(.m-new, .m-pick) {
 body.margin-ui .m-new {
   color: var(--color-signal);
 }
-/* no margin: its notes, vertical labels and hand arrows stay out */
-body.margin-ui :is(.m-note, .m-vert, .m-vert-up) {
-  display: none;
-}
 /* reading: Onest at a comfortable measure */
 body.margin-ui .m-prose {
   max-width: 680px;
@@ -1852,9 +1757,6 @@ body.margin-ui .m-main :is(p, li, dd, dt, td, th, blockquote) {
 }
 body.margin-ui .m-main :is(code, kbd, pre) {
   font-family: var(--font-mono);
-}
-body.margin-ui .paper-grain {
-  display: none;
 }
 body.margin-ui .m-h1-flags {
   margin-bottom: 4px;

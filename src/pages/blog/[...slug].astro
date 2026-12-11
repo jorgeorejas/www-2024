@@ -2,7 +2,6 @@
 import FormattedDate from "@components/FormattedDate.astro";
 import Flags from "@components/margin/Flags.astro";
 import ListRow from "@components/margin/ListRow.astro";
-import MarginNote from "@components/margin/MarginNote.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
 import SectionHead from "@components/margin/SectionHead.astro";
@@ -52,7 +51,6 @@ const breadcrumbSchema = generateBreadcrumbSchema(
   breadcrumbs={crumbs}
 >
   <Row>
-    <MarginNote slot="margin" text={post.data.note} />
     <article class="m-article">
       <header class="grid gap-3">
         <Flags title={post.data.titleCorrection ?? post.data.title} size={22} class="m-h1-flags" />
@@ -83,7 +81,7 @@ const breadcrumbSchema = generateBreadcrumbSchema(
 
   {
     related.length > 0 && (
-      <Row as="aside" label="proyectos" aria-labelledby="about-project">
+      <Row as="aside" aria-labelledby="about-project">
         <SectionHead id="about-project" title="Sobre el proyecto" />
         <ul class="m-list">
           {related.map((project) => (
@@ -104,7 +102,7 @@ const breadcrumbSchema = generateBreadcrumbSchema(
 
   {
     more.length > 0 && (
-      <Row as="aside" label="más" aria-labelledby="more-writing">
+      <Row as="aside" aria-labelledby="more-writing">
         <SectionHead id="more-writing" title="Más cosas que escribí" href="/blog" linkLabel="Ver todos los posts" />
         <ul class="m-more-list">
           {more.map((p) => (

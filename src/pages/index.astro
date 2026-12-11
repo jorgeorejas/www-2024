@@ -3,7 +3,6 @@ import ContentBlock from "@components/ContentBlock.astro";
 import Legend from "@components/margin/Legend.astro";
 import ListRow from "@components/margin/ListRow.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
-import NowNote from "@components/margin/NowNote.astro";
 import NowPlayingMini from "@components/margin/NowPlayingMini.astro";
 import Row from "@components/margin/Row.astro";
 import SectionHead from "@components/margin/SectionHead.astro";
@@ -75,20 +74,7 @@ const layout: HomeSection[] = homeSections.length
       { path: "/work", title: "Dónde trabajé", link: "Ver toda la trayectoria" },
     ];
 
-// Vertical label in the margin of each section
-const LABELS: Record<string, string> = {
-  "/blog": "blog",
-  "/projects": "proyectos",
-  "/work": "trabajo",
-  "/cocina": "cocina",
-  "/games": "juegos",
-};
 const headingId = (path: string) => `home-${path.replace(/[^a-z0-9]+/gi, "") || "section"}`;
-
-// The "now" text block (Bloques, slug "now") is a hand note in the margin of
-// the work section, or of the first section when work isn't on the home page
-const hasNow = (blocks.entries ?? []).some((b) => b.id === "now");
-const nowPath = layout.some((s) => s.path === "/work") ? "/work" : layout[0]?.path;
 
 const bioBlocks = (home?.blocks.length ? home.blocks : ["bio"]).filter((slug) => slug !== "now");
 
@@ -124,8 +110,7 @@ const personSchema = generatePersonSchema(Astro.site!.toString());
 
   {
     layout.map((section) => (
-      <Row label={LABELS[section.path]} as="section" aria-labelledby={headingId(section.path)}>
-        {hasNow && section.path === nowPath && <NowNote slot="margin" />}
+      <Row as="section" aria-labelledby={headingId(section.path)}>
         <SectionHead
           id={headingId(section.path)}
           title={section.title}
@@ -145,7 +130,6 @@ const personSchema = generatePersonSchema(Astro.site!.toString());
                   description={post.data.description}
                   pick={post.data.pick}
                   isNew={isNew(post.data.date)}
-                  note={post.data.note}
                 />
               ))}
             </ul>
@@ -165,7 +149,6 @@ const personSchema = generatePersonSchema(Astro.site!.toString());
                   description={project.data.description}
                   pick={project.data.pick}
                   isNew={isNew(project.data.date)}
-                  note={project.data.note}
                 />
               ))}
             </ul>
@@ -197,7 +180,6 @@ const personSchema = generatePersonSchema(Astro.site!.toString());
                   description={recipe.data.description}
                   pick={recipe.data.pick}
                   pickLabel="la favorita"
-                  note={recipe.data.note}
                 />
               ))}
             </ul>

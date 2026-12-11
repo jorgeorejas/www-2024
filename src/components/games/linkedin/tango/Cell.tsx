@@ -70,7 +70,7 @@ function CellImpl({
       data-constraint-right={rightConstraint ?? ""}
       data-constraint-down={bottomConstraint ?? ""}
       className={
-        "tango-cell relative flex items-center justify-center font-serif select-none transition-colors disabled:cursor-default " +
+        "tango-cell relative flex items-center justify-center font-sans select-none transition-colors disabled:cursor-default " +
         (locked
           ? "bg-flexoki-base-100 dark:bg-flexoki-base-900"
           : "bg-flexoki-paper dark:bg-flexoki-base-950 hover:bg-flexoki-base-50 dark:hover:bg-flexoki-base-900")
@@ -147,7 +147,7 @@ function ConstraintBadge({ kind, position }: ConstraintBadgeProps) {
         };
   return (
     <span
-      className="absolute z-20 flex items-center justify-center bg-flexoki-paper dark:bg-flexoki-base-950 text-flexoki-base-800 dark:text-flexoki-base-200 font-mono text-xs font-semibold leading-none"
+      className="absolute z-20 flex items-center justify-center bg-flexoki-paper dark:bg-flexoki-base-950 text-flexoki-base-800 dark:text-flexoki-base-200 font-sans tabular-nums text-xs font-semibold leading-none"
       style={{
         ...style,
         width: "16px",
