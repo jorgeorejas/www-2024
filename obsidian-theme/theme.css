@@ -1,16 +1,18 @@
 /*
-  Margin: Obsidian theme drawn from jorgeorejas.com (the Margin design).
+  Náutico: Obsidian theme drawn from jorgeorejas.com (docs/brand/sistema.md).
   Source of truth for the tokens: src/styles/global.css. Fonts are inlined by
   build.mjs where the @fonts marker sits; this file alone has none.
 
   The pieces carried over from the site:
-  - Flexoki paper and ink, signal orange for "current", pen blue for hand notes.
-  - Ioskeley Mono body on a 27px dot grid (15px text = 9px per character,
-    one line per row), Instrument Serif titles, Caveat for handwriting.
-  - The measuring ruler beside the text and the faint paper grain.
-  - Numbered nav (file explorer, tabs) with the current number in orange.
+  - Navy ink on white sailcloth; signal red for "current", signal blue for
+    accents, pen blue for corrections and ticks.
+  - Onest to read and for the interface, Unbounded for titles, the system
+    monospace for code, Caveat only for the pen.
+  - Numbered nav (file explorer, tabs) with the current number in red.
   - Pen corrections (strikethrough), marker highlights, pen ticks on tasks,
-    the "> [!margen]" callout as a hand note in the margin.
+    and the "> [!margen]" callout as a note.
+  - The old notebook (dot grid, ruler, paper grain) is still there, off by
+    default: turn it on with Style Settings.
   The grid follows the editor font size: one row = font size × 1.8.
 */
 
@@ -18,8 +20,8 @@
 
 /* @settings
 
-name: Margin
-id: margin-theme
+name: Náutico
+id: nautico-theme
 settings:
   -
     id: m-paper
@@ -28,19 +30,19 @@ settings:
     level: 2
     collapsed: false
   -
-    id: m-no-dots
-    title: Sin puntos
-    description: Quita la cuadrícula de puntos de las notas
+    id: m-dots
+    title: Libreta punteada
+    description: Pone la cuadrícula de puntos de la web antigua
     type: class-toggle
   -
-    id: m-no-ruler
-    title: Sin regla
-    description: Quita la regla que va junto al texto
+    id: m-ruler
+    title: Regla
+    description: Pone la regla junto al texto
     type: class-toggle
   -
-    id: m-no-grain
-    title: Papel liso
-    description: Quita el grano del papel
+    id: m-grain
+    title: Grano
+    description: Pone grano de papel
     type: class-toggle
   -
     id: m-no-numbers
@@ -54,8 +56,9 @@ settings:
    ========================================================================== */
 
 body {
-  --m-mono: "Ioskeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --m-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --m-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
+  --m-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --m-serif: "Unbounded", "Onest", ui-sans-serif, sans-serif; /* titles */
   --m-hand: "Caveat", "Bradley Hand", cursive;
 
   /* one row of the dot grid: a line of body text */
@@ -64,8 +67,8 @@ body {
   --m-mw: 170px;
   --m-gap: 64px;
 
-  --font-text-theme: var(--m-mono);
-  --font-interface-theme: var(--m-mono);
+  --font-text-theme: var(--m-sans);
+  --font-interface-theme: var(--m-sans);
   --font-monospace-theme: var(--m-mono);
 
   --line-height-normal: 1.8;
@@ -78,10 +81,10 @@ body {
   --bold-weight: 600;
   --bold-modifier: 200;
 
-  /* titles: serif, never bold; h5 is a section label, h6 a pen eyebrow */
+  /* titles: Unbounded bold, tight; h5 is a section label, h6 a pen eyebrow */
   --inline-title-font: var(--m-serif);
   --inline-title-size: 2.933em;
-  --inline-title-weight: 400;
+  --inline-title-weight: 700;
   --inline-title-line-height: calc(var(--m-g) * 2);
   --inline-title-margin-bottom: var(--m-g);
   --inline-title-color: var(--m-ink);
@@ -90,7 +93,7 @@ body {
   --h2-font: var(--m-serif);
   --h3-font: var(--m-serif);
   --h4-font: var(--m-serif);
-  --h5-font: var(--m-mono);
+  --h5-font: var(--m-sans);
   --h6-font: var(--m-hand);
   --h1-size: 2.133em;
   --h2-size: 1.733em;
@@ -98,10 +101,10 @@ body {
   --h4-size: 1.333em;
   --h5-size: 0.8em;
   --h6-size: 1.4em;
-  --h1-weight: 400;
-  --h2-weight: 400;
-  --h3-weight: 400;
-  --h4-weight: 400;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
   --h5-weight: 500;
   --h6-weight: 700;
   --h1-line-height: calc(var(--m-g) * 2);
@@ -110,13 +113,13 @@ body {
   --h4-line-height: var(--m-g);
   --h5-line-height: var(--m-g);
   --h6-line-height: var(--m-g);
-  --h1-letter-spacing: 0;
-  --h2-letter-spacing: 0;
-  --h3-letter-spacing: 0;
-  --h4-letter-spacing: 0;
+  --h1-letter-spacing: -0.02em;
+  --h2-letter-spacing: -0.02em;
+  --h3-letter-spacing: -0.02em;
+  --h4-letter-spacing: -0.02em;
   --h5-letter-spacing: 0.08em;
   --h6-letter-spacing: 0;
-  --h4-style: italic;
+  --h4-style: normal;
   --h1-color: var(--m-ink);
   --h2-color: var(--m-ink);
   --h3-color: var(--m-ink);
@@ -141,8 +144,8 @@ body {
 
   --blockquote-border-thickness: 2px;
   --blockquote-border-color: var(--m-tick-soft);
-  --blockquote-font-style: italic;
-  --blockquote-style: italic; /* the name Live Preview reads */
+  --blockquote-font-style: normal;
+  --blockquote-style: normal; /* the name Live Preview reads */
   --blockquote-color: var(--m-mute-ink);
 
   --hr-color: var(--m-rule);
@@ -190,10 +193,10 @@ body {
   --callout-blend-mode: normal;
   --callout-title-weight: 500;
 
-  --metadata-label-font: var(--m-mono);
+  --metadata-label-font: var(--m-sans);
   --metadata-label-font-size: 0.8em;
   --metadata-label-text-color: var(--m-mute);
-  --metadata-input-font: var(--m-mono);
+  --metadata-input-font: var(--m-sans);
   --metadata-input-font-size: 0.8em;
   --metadata-input-text-color: var(--m-ink-soft);
   --metadata-input-height: var(--m-g);
@@ -225,40 +228,40 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Day: the site's paper (Flexoki light, paper a touch paler than spec)
+   Day: the site's sailcloth and navy ink
    (repeated with .is-mobile: Obsidian's phone styles redefine some of these)
    -------------------------------------------------------------------------- */
 .theme-light,
 .is-mobile.theme-light {
-  --m-paper: #fbfaf6;
-  --m-ink: #100f0f;
-  --m-ink-soft: #403e3c;
-  --m-mute: #6f6e69;
-  --m-mute-ink: #575653;
-  --m-rule: #dad8ce;
-  --m-rule-soft: #e6e4d9;
-  --m-wash: #f2f0e5;
-  --m-tick: #9f9d96;
-  --m-tick-soft: #cecdc3;
-  --m-signal: #cb6120;
-  --m-signal-ink: #bc5215;
+  --m-paper: #fbfaf7;
+  --m-ink: #14213d;
+  --m-ink-soft: #2e3650;
+  --m-mute: #5f6675;
+  --m-mute-ink: #4a5165;
+  --m-rule: #dfe1e6;
+  --m-rule-soft: #eceef1;
+  --m-wash: #f1f2f5;
+  --m-tick: #999fac;
+  --m-tick-soft: #cdd1d9;
+  --m-signal: #c8102e;
+  --m-signal-ink: #1d3f8f;
   --m-pen: #205ea6;
-  --m-dot: rgb(16 15 15 / 0.14);
+  --m-dot: rgb(20 33 61 / 0.14);
   --m-pen-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.5C18 3 30 6.8 48 4.6S82 2.8 98 5.2 112 4 119 3.6' fill='none' stroke='%23205ea6' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --m-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .3  0 0 0 0 .22  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.11'/%3E%3C/svg%3E");
 
-  --color-base-00: #fbfaf6;
-  --color-base-05: #f6f5ee;
-  --color-base-10: #f2f0e5;
-  --color-base-20: #f2f0e5;
-  --color-base-25: #e6e4d9;
-  --color-base-30: #dad8ce;
-  --color-base-35: #cecdc3;
-  --color-base-40: #b7b5ac;
-  --color-base-50: #9f9d96;
-  --color-base-60: #878580;
-  --color-base-70: #6f6e69;
-  --color-base-100: #403e3c;
+  --color-base-00: #fbfaf7;
+  --color-base-05: #f6f7f9;
+  --color-base-10: #f1f2f5;
+  --color-base-20: #f1f2f5;
+  --color-base-25: #e5e7ec;
+  --color-base-30: #d9dce3;
+  --color-base-35: #cdd1d9;
+  --color-base-40: #b3b8c3;
+  --color-base-50: #999fac;
+  --color-base-60: #7f8696;
+  --color-base-70: #5f6675;
+  --color-base-100: #2e3650;
 
   --color-red: #af3029;
   --color-orange: #bc5215;
@@ -277,9 +280,9 @@ body {
   --color-purple-rgb: 94, 64, 157;
   --color-pink-rgb: 160, 47, 111;
 
-  --accent-h: 23;
-  --accent-s: 73%;
-  --accent-l: 46%;
+  --accent-h: 350;
+  --accent-s: 85%;
+  --accent-l: 42%;
 
   --background-primary: var(--m-paper);
   --background-primary-alt: var(--m-wash);
@@ -288,18 +291,18 @@ body {
   --background-modifier-border: var(--m-rule);
   --background-modifier-border-hover: var(--m-tick-soft);
   --background-modifier-border-focus: var(--m-tick);
-  --background-modifier-hover: rgb(16 15 15 / 0.045);
-  --background-modifier-active-hover: rgb(203 97 32 / 0.12);
-  --background-modifier-form-field: #fffefa;
+  --background-modifier-hover: rgb(20 33 61 / 0.045);
+  --background-modifier-active-hover: rgb(29 63 143 / 0.1);
+  --background-modifier-form-field: #ffffff;
   --text-normal: var(--m-ink-soft);
   --text-muted: var(--m-mute);
   --text-faint: var(--m-tick);
   --text-accent: var(--m-signal-ink);
-  --text-accent-hover: #9d4310;
+  --text-accent-hover: #14213d;
   --text-on-accent: var(--m-paper);
-  --text-selection: rgb(203 97 32 / 0.28);
+  --text-selection: rgb(29 63 143 / 0.2);
   --interactive-accent: var(--m-signal);
-  --interactive-accent-hover: var(--m-signal-ink);
+  --interactive-accent-hover: #a50d26;
   --caret-color: var(--m-ink);
   --tag-background: transparent;
 
@@ -336,39 +339,39 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   Night: the same paper with the lights off (Flexoki dark, 400 accents)
+   Night: navy with the lights off
    -------------------------------------------------------------------------- */
 .theme-dark,
 .is-mobile.theme-dark {
-  --m-paper: #100f0f;
-  --m-ink: #e6e4d9;
-  --m-ink-soft: #cecdc3;
-  --m-mute: #878580;
-  --m-mute-ink: #9f9d96;
-  --m-rule: #343331;
-  --m-rule-soft: #282726;
-  --m-wash: #1c1b1a;
-  --m-tick: #575653;
-  --m-tick-soft: #403e3c;
-  --m-signal: #da702c;
-  --m-signal-ink: #da702c;
+  --m-paper: #0e1626;
+  --m-ink: #eef0f5;
+  --m-ink-soft: #cfd4df;
+  --m-mute: #8b93a5;
+  --m-mute-ink: #a3aabb;
+  --m-rule: #263049;
+  --m-rule-soft: #1c2538;
+  --m-wash: #151e31;
+  --m-tick: #4a5570;
+  --m-tick-soft: #36405a;
+  --m-signal: #e5484d;
+  --m-signal-ink: #7fa4f0;
   --m-pen: #4385be;
-  --m-dot: rgb(206 205 195 / 0.13);
+  --m-dot: rgb(207 212 223 / 0.12);
   --m-pen-underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 8' preserveAspectRatio='none'%3E%3Cpath d='M1 5.5C18 3 30 6.8 48 4.6S82 2.8 98 5.2 112 4 119 3.6' fill='none' stroke='%234385be' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
   --m-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .9  0 0 0 0 .88  0 0 0 0 .8  0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
 
-  --color-base-00: #100f0f;
-  --color-base-05: #161514;
-  --color-base-10: #1c1b1a;
-  --color-base-20: #1c1b1a;
-  --color-base-25: #282726;
-  --color-base-30: #343331;
-  --color-base-35: #403e3c;
-  --color-base-40: #575653;
-  --color-base-50: #6f6e69;
-  --color-base-60: #6f6e69;
-  --color-base-70: #878580;
-  --color-base-100: #cecdc3;
+  --color-base-00: #0e1626;
+  --color-base-05: #121a2c;
+  --color-base-10: #151e31;
+  --color-base-20: #151e31;
+  --color-base-25: #1c2538;
+  --color-base-30: #263049;
+  --color-base-35: #36405a;
+  --color-base-40: #4a5570;
+  --color-base-50: #5f6982;
+  --color-base-60: #6f7891;
+  --color-base-70: #8b93a5;
+  --color-base-100: #cfd4df;
 
   --color-red: #d14d41;
   --color-orange: #da702c;
@@ -387,9 +390,9 @@ body {
   --color-purple-rgb: 139, 126, 200;
   --color-pink-rgb: 206, 93, 151;
 
-  --accent-h: 23;
-  --accent-s: 70%;
-  --accent-l: 51%;
+  --accent-h: 358;
+  --accent-s: 75%;
+  --accent-l: 59%;
 
   --background-primary: var(--m-paper);
   --background-primary-alt: var(--m-wash);
@@ -398,8 +401,8 @@ body {
   --background-modifier-border: var(--m-rule);
   --background-modifier-border-hover: var(--m-tick-soft);
   --background-modifier-border-focus: var(--m-tick);
-  --background-modifier-hover: rgb(206 205 195 / 0.06);
-  --background-modifier-active-hover: rgb(218 112 44 / 0.16);
+  --background-modifier-hover: rgb(207 212 223 / 0.06);
+  --background-modifier-active-hover: rgb(127 164 240 / 0.16);
   --background-modifier-form-field: var(--m-wash);
   --interactive-normal: var(--m-wash);
   --interactive-hover: var(--m-rule-soft);
@@ -407,11 +410,11 @@ body {
   --text-muted: var(--m-mute);
   --text-faint: var(--m-tick);
   --text-accent: var(--m-signal-ink);
-  --text-accent-hover: #ec8b49;
+  --text-accent-hover: #a9c1f5;
   --text-on-accent: var(--m-paper);
-  --text-selection: rgb(218 112 44 / 0.3);
+  --text-selection: rgb(127 164 240 / 0.28);
   --interactive-accent: var(--m-signal);
-  --interactive-accent-hover: #ec8b49;
+  --interactive-accent-hover: #f0676b;
   --caret-color: var(--m-ink);
   --tag-background: transparent;
 
@@ -443,8 +446,8 @@ body {
   --graph-node-attachment: #d0a215;
   --graph-text: var(--m-ink-soft);
   --canvas-dot-pattern: var(--m-tick-soft);
-  --scrollbar-thumb-bg: rgb(206 205 195 / 0.12);
-  --scrollbar-active-thumb-bg: rgb(206 205 195 / 0.22);
+  --scrollbar-thumb-bg: rgb(207 212 223 / 0.12);
+  --scrollbar-active-thumb-bg: rgb(207 212 223 / 0.22);
 }
 
 /* ==========================================================================
@@ -455,7 +458,7 @@ body {
    scroller clips them.
    ========================================================================== */
 
-body:not(.m-no-grain) .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.mod-cm6 .cm-scroller, .markdown-preview-view) {
+body.m-grain .workspace-leaf-content[data-type="markdown"] :is(.markdown-source-view.mod-cm6 .cm-scroller, .markdown-preview-view) {
   background-image: var(--m-grain);
 }
 
@@ -471,8 +474,8 @@ body:not(.m-no-grain) .workspace-leaf-content[data-type="markdown"] :is(.markdow
 }
 
 /* the paper: dots on the row lines, a dot column on the text's left edge */
-body:not(.m-no-dots) .workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-contentContainer > .cm-content::before,
-body:not(.m-no-dots) .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer::before {
+body.m-dots .workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-contentContainer > .cm-content::before,
+body.m-dots .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -487,8 +490,8 @@ body:not(.m-no-dots) .workspace-leaf-content[data-type="markdown"] .markdown-rea
 }
 
 /* the ruler: a long tick on every row, a short one every third of a row */
-body:not(.m-no-ruler):not(.is-phone) .workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-contentContainer > .cm-content::after,
-body:not(.m-no-ruler):not(.is-phone) .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer::after {
+body.m-ruler:not(.is-phone) .workspace-leaf-content[data-type="markdown"] .markdown-source-view.mod-cm6 .cm-contentContainer > .cm-content::after,
+body.m-ruler:not(.is-phone) .workspace-leaf-content[data-type="markdown"] .markdown-reading-view > .markdown-preview-view > .markdown-preview-sizer::after {
   content: "";
   position: absolute;
   z-index: -1;
@@ -619,7 +622,7 @@ body:not(.m-no-ruler):not(.is-phone) .workspace-leaf-content[data-type="markdown
 /* tags: small signal text, no pill */
 .markdown-rendered a.tag,
 .cm-s-obsidian span.cm-hashtag {
-  font-family: var(--m-mono);
+  font-family: var(--m-sans);
 }
 
 /* raised bits (footnote refs) can't make their line taller than a row */
