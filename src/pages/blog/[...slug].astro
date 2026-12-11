@@ -1,6 +1,6 @@
 ---
 import FormattedDate from "@components/FormattedDate.astro";
-import { AnimatedSignature } from "@components/AnimatedSignature";
+import Flags from "@components/margin/Flags.astro";
 import ListRow from "@components/margin/ListRow.astro";
 import MarginNote from "@components/margin/MarginNote.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
@@ -55,6 +55,7 @@ const breadcrumbSchema = generateBreadcrumbSchema(
     <MarginNote slot="margin" text={post.data.note} />
     <article class="m-article">
       <header class="grid gap-3">
+        <Flags title={post.data.titleCorrection ?? post.data.title} size={22} class="m-h1-flags" />
         <h1 class="m-h1">
           {
             post.data.titleCorrection ? (
@@ -77,8 +78,6 @@ const breadcrumbSchema = generateBreadcrumbSchema(
       <div class="m-prose">
         <Fragment set:html={post.rendered?.html} />
       </div>
-
-      <AnimatedSignature client:visible tone="pen" className="h-[54px] w-33" />
     </article>
   </Row>
 

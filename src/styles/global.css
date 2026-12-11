@@ -5,7 +5,7 @@
 
 @theme {
   --font-sans:
-    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Onest Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
   --font-serif:
     Instrument Serif, ui-serif, Georgia, Cambria, "Times New Roman", Times,
@@ -13,6 +13,8 @@
   --font-mono:
     Ioskeley Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
+  --font-display:
+    "Unbounded Variable", "Onest Variable", ui-sans-serif, system-ui, sans-serif;
   --font-handwritten:
     Caveat Variable, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
@@ -427,7 +429,7 @@
   .m-main {
     flex: 1 0 auto;
     padding: 54px 20px 72px;
-    overflow-x: clip; /* the dot paper (.m::after) spills a viewport wide on each side */
+    overflow-x: clip;
     font-family: var(--font-mono);
     font-size: var(--text-body);
     color: var(--color-ink-soft);
@@ -1598,15 +1600,9 @@
 }
 
 /* ==========================================================================
-   Dot grid (libreta punteada)
-   One cell = 27px = one line of the 15px mono body = three of its characters
-   (9px each). Every line of text sits between two rows of dots, the content
-   column starts on a column of dots, and titles take two rows.
-   The Margin components above are sized in rows (var(--g)); this block holds
-   the grid itself and the few rules that have to win over everything else.
-   src/lib/dot-grid.ts nudges any block that still lands between rows
-   (images, page-specific layouts) back onto the grid, before the first
-   paint, so nothing jumps.
+   Vertical rhythm
+   The Margin components above are spaced in steps of --g (27px). The dot
+   grid and its ruler are gone (Náutico, below), but the steps stay.
    Unlayered on purpose: it beats the component layer and also Tailwind
    utilities (@layer utilities), which the rules that override template
    classes need.
@@ -1615,54 +1611,6 @@
   --g: 27px;
   --g-half: 13.5px;
   --g-dot: rgb(16 15 15 / 0.14);
-}
-/* the paper: dots on cell corners, full width, anchored to the content column */
-body.margin-ui .m::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  top: -270px;
-  bottom: -270px;
-  left: -100vw;
-  right: -100vw;
-  pointer-events: none;
-  background-image: radial-gradient(circle, var(--g-dot) 0.85px, transparent 1.25px);
-  background-size: var(--g) var(--g);
-  background-position: calc(100vw + var(--m-mw) + var(--m-gap) - var(--g-half)) calc(-1 * var(--g-half));
-}
-/* the ruler between margin and content marks the rows: a long tick on every
-   row of dots, a short one every character */
-body.margin-ui .m::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: calc(var(--m-mw) + 20px);
-  width: 14px;
-  pointer-events: none;
-  background-image:
-    repeating-linear-gradient(to bottom, var(--color-flexoki-base-400) 0 1px, transparent 1px var(--g)),
-    repeating-linear-gradient(to bottom, var(--color-flexoki-base-200) 0 1px, transparent 1px 9px);
-  background-size: 14px 100%, 7px 100%;
-  background-repeat: no-repeat;
-  background-position: right top, right top;
-}
-/* one line = one row, everywhere; titles get two rows. This is why the
-   components above set no line heights: inside a Margin page this wins */
-body.margin-ui .m-main :where(*) {
-  line-height: var(--g);
-}
-body.margin-ui .m-main :where(.m-name, .m-h1, .m-prose h1, .m-prose h2, .m-section-title, .m-r-head h2, h1, h2) {
-  line-height: calc(var(--g) * 2);
-}
-body.margin-ui .m-main :where(.m-prose h3, .m-prose h4, h3, h4) {
-  line-height: var(--g);
-}
-/* small or raised inline bits (NEW, ◆, footnote refs, inline code) can't make
-   their line taller than a row */
-body.margin-ui .m-main :where(sup, sub, small, code, kbd, .m-new, .m-pick, .m-meta-x),
-body.margin-ui .m-main :where(sup, sub, small, code, kbd, .m-new, .m-pick, .m-meta-x) * {
-  line-height: 0;
 }
 /* page headers (title, date, lede) stack row after row; an empty row before
    the body. Pages lay them out with utilities (grid gap-3, mb-10), so the
@@ -1723,24 +1671,6 @@ body.margin-ui .pen-arrow--out {
 body.margin-ui .pen-arrow--left {
   transform: scaleX(-1);
 }
-/* square photo tiles (wishlist grid): the square rounded to whole rows. The
-   box stays a plain block, so the photo's height: 100% fills it and
-   object-contain keeps the whole product in view, as before the redesign */
-@supports (height: round(nearest, 1px, 1px)) {
-  body.margin-ui .m-tile-img {
-    aspect-ratio: auto;
-    height: round(nearest, 100cqi, var(--g));
-  }
-}
-/* photos in a fixed shape (cocina cards and hero): the box takes whole rows.
-   It sits inside an @container as wide as it is; --ratio is width / height.
-   --trim: var(--g-half) ends it half a row short, for a half-row gap below. */
-@supports (height: round(nearest, 1px, 1px)) {
-  body.margin-ui .m-photo {
-    aspect-ratio: auto;
-    height: calc(round(nearest, calc(100cqi / (var(--ratio, 1)) + var(--trim, 0px)), var(--g)) - var(--trim, 0px));
-  }
-}
 /* boxed buttons (square selectors, servings): 21px tall plus 3px above and
    below, so each one fills exactly a row and its label sits in the middle */
 body.margin-ui .m-main :is(.py-0\.5, .py-1).border {
@@ -1764,33 +1694,176 @@ body.margin-ui .np-mini {
 body.margin-ui .np-mini {
   align-items: center;
 }
-/* vertical section labels: the ↱ takes a row, each letter half a row */
-body.margin-ui .m-vert,
-body.margin-ui .m-vert :where(*) {
-  line-height: var(--g-half);
-}
-body.margin-ui .m-vert-up {
-  line-height: var(--g);
-}
 /* hand notes keep their own handwriting rhythm; they float over the grid */
 body.margin-ui .m-main :where(.hn, .hn *) {
   line-height: 1.02;
 }
-@media (max-width: 760px) {
-  /* section labels lie down in one row */
-  body.margin-ui .m-vert,
-  body.margin-ui .m-vert :where(*) {
-    line-height: var(--g);
-  }
-  /* notes drop into the flow here (margin row, or just above their item):
-     one row per line, so whatever follows them stays on the grid */
-  body.margin-ui .m-main :where(.m-note--margin, .m-note--item, .m-note--beside, .m-note .hn-h, .m-note li) {
-    line-height: var(--g);
-  }
-  body.margin-ui .m::before {
-    display: none;
-  }
-  body.margin-ui .m::after {
-    background-position: calc(100vw - var(--g-half)) calc(-1 * var(--g-half));
-  }
+
+/* ==========================================================================
+   Náutico (docs/brand/sistema.md)
+   The Margin structure (numbered nav on the left, one content column) dressed
+   in the nautical system: Unbounded for titles, Onest to read, navy ink on
+   white sailcloth, red and yellow only in the signal flags. No margin notes,
+   no vertical labels, no ruler, no dots: the margin column keeps the nav.
+   ========================================================================== */
+body.margin-ui {
+  --color-flexoki-paper: #fbfaf7;
+  --color-flexoki-ink: #14213d;
+  --color-ink-soft: #2e3650;
+  --color-mute: #5f6675;
+  --color-mute-ink: #4a5165;
+  --color-signal: #c8102e;
+  --color-signal-ink: #1d3f8f;
+  --color-rule: #dfe1e6;
+  --color-rule-soft: #eceef1;
+  --text-body: 17px;
+  --text-meta: 13px;
+  --text-title-1: 46px;
+  --text-title-2: 24px;
+  --text-title-3: 22px;
+  --text-title-4: 18px;
+  --m-col: 760px;
+  background-color: var(--color-flexoki-paper);
+}
+body.margin-ui .m-main {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+/* titles: Unbounded, tight */
+body.margin-ui :is(.m-name, .m-sec-h > :is(h1, h2, h3), .m-h1, .m-prose :is(h1, h2, h3, h4), .m-card-title) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-transform: none;
+}
+body.margin-ui .m-name a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+body.margin-ui .m-h1 {
+  line-height: 1.04;
+}
+/* everything that was mono reads in Onest now */
+body.margin-ui :is(.m-val, .m-pick, .m-new, .m-legend, .m-more-t, .m-more-s, .np-mini, .m-qty, .m-role, .m-crumbs, .m-nav, .m-date, .m-all) {
+  font-family: var(--font-sans);
+}
+body.margin-ui .m-steps > li::before {
+  font-family: var(--font-sans);
+}
+body.margin-ui .m-all {
+  color: var(--color-signal-ink);
+}
+/* flags: icon size, next to the title */
+.flags {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 2px;
+  vertical-align: -0.05em;
+}
+.flags .flag {
+  display: block;
+  box-shadow: 0 0 0 1px rgb(20 33 61 / 0.14);
+}
+/* list rows: flags + title ··· value, description below, a hairline under */
+body.margin-ui .m-card {
+  border-left: 0;
+  padding: 14px 0;
+  box-shadow: inset 0 -1px var(--color-rule);
+}
+body.margin-ui .m-card > .sketch,
+body.margin-ui .m-card .m-lead,
+body.margin-ui .m-card .m-arrow {
+  display: none;
+}
+body.margin-ui .m-card-t {
+  align-items: baseline;
+  justify-content: space-between;
+}
+body.margin-ui .m-card-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+body.margin-ui .m-card:hover .m-card-text,
+body.margin-ui .m-card:focus-visible .m-card-text {
+  background-image: none;
+  padding-bottom: 0;
+  color: var(--color-signal-ink);
+}
+body.margin-ui .m-val {
+  color: var(--color-mute);
+}
+body.margin-ui .m-card-d {
+  font-size: 15px;
+  line-height: 1.55;
+}
+body.margin-ui .m-card-title .flags {
+  margin-right: 10px;
+  vertical-align: 0.02em;
+}
+body.margin-ui .m-card-title :is(.m-new, .m-pick) {
+  margin-right: 8px;
+  white-space: nowrap;
+  vertical-align: 0.15em;
+}
+body.margin-ui .m-new {
+  color: var(--color-signal);
+}
+/* no margin: its notes, vertical labels and hand arrows stay out */
+body.margin-ui :is(.m-note, .m-vert, .m-vert-up) {
+  display: none;
+}
+/* reading: Onest at a comfortable measure */
+body.margin-ui .m-prose {
+  max-width: 680px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+/* annotations: yellow marker on the words, the comment in pen below its paragraph */
+body.margin-ui .anno-mark {
+  stroke: #f2b705;
+  stroke-opacity: 0.45;
+}
+body.margin-ui .anno-mark--2 {
+  stroke: #f2b705;
+  stroke-opacity: 0.2;
+}
+body.margin-ui .anno-pen {
+  display: none;
+}
+body.margin-ui .m-anno {
+  position: static;
+  display: block;
+  width: auto;
+  max-width: none;
+  margin: 8px 0 0;
+  padding-left: 14px;
+  box-shadow: inset 2px 0 var(--color-pen);
+  text-align: left;
+  text-wrap: pretty;
+  transform: none;
+}
+body.margin-ui .m-prose,
+body.margin-ui .m-main :is(p, li, dd, dt, td, th, blockquote) {
+  font-family: var(--font-sans);
+}
+body.margin-ui .m-main :is(code, kbd, pre) {
+  font-family: var(--font-mono);
+}
+body.margin-ui .paper-grain {
+  display: none;
+}
+body.margin-ui .m-h1-flags {
+  margin-bottom: 4px;
+}
+body.margin-ui .m-article .m-lede {
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--color-signal-ink);
+}
+body.margin-ui .m-h1 + .m-date {
+  margin-top: 6px;
 }

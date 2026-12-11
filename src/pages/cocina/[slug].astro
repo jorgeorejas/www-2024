@@ -1,5 +1,5 @@
 ---
-import { AnimatedSignature } from "@components/AnimatedSignature";
+import Flags from "@components/margin/Flags.astro";
 import Legend from "@components/margin/Legend.astro";
 import ListRow from "@components/margin/ListRow.astro";
 import MarginNote from "@components/margin/MarginNote.astro";
@@ -99,6 +99,7 @@ const button =
     <MarginNote slot="margin" text={data.note} />
 
     <div id="recipe" class="m-article" data-slug={recipe.id} data-servings={servings ?? ""}>
+      <Flags title={data.title} size={22} class="m-h1-flags" />
       <h1 class="m-h1">{data.title}</h1>
       {data.description && <p class="m-lede">{data.description}</p>}
 
@@ -240,11 +241,6 @@ const button =
           </section>
         )
       }
-
-      <div class="mt-(--g) flex flex-col items-start">
-        <p class="hn m-0 h-(--g) -rotate-2 text-2xl">¡Que aproveche!</p>
-        <AnimatedSignature client:visible tone="pen" className="h-[54px] w-33" aria-hidden="true" />
-      </div>
     </div>
   </Row>
 
