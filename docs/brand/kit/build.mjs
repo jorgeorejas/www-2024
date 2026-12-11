@@ -38,7 +38,7 @@ const C = {
 };
 
 const ME = {
-  name: "Jorge Orejas",
+  name: "Jorge Orejas Rojo",
   role: "Desarrollador y emprendedor",
   web: "jorgeorejas.com",
   email: "soy@jorgeorejas.com",
@@ -113,17 +113,14 @@ const cardFront = page(
   cardCss(C.paper, C.ink) +
     `
 .top { display: flex; justify-content: space-between; align-items: flex-start; }
-.name { font-size: 13.5pt; }
+.name { font-size: 13.5pt; white-space: nowrap; }
 .role { margin-top: 1.6mm; font-size: 7.4pt; font-weight: 500; color: ${C.inkSoft}; }
 .links { font-size: 7pt; line-height: 1.55; color: ${C.blue}; text-align: right; }
 .bottom { display: flex; justify-content: space-between; align-items: flex-end; }
 `,
   `<div class="safe">
-    <div class="top">${flags("JO", "7.5mm", "0.8mm")}</div>
-    <div class="bottom">
-      <div><div class="display name">${ME.name}</div><div class="role">${ME.role}</div></div>
-      <div class="links">${ME.email}<br>${ME.web}</div>
-    </div>
+    <div class="top">${flags("JOR", "7.5mm", "0.8mm")}<div class="links">${ME.email}<br>${ME.web}</div></div>
+    <div><div class="display name">${ME.name}</div><div class="role">${ME.role}</div></div>
   </div>`,
 );
 const cardBack = page(
@@ -134,7 +131,7 @@ const cardBack = page(
 .dress { color: ${C.paper}; }
 `,
   `<div class="safe">
-    ${flags("JO", "16mm", "1.6mm", "navy")}
+    ${flags("JOR", "16mm", "1.6mm", "navy")}
     <div class="web">${ME.web}</div>
   </div>`,
 );
@@ -152,7 +149,7 @@ png(
 .line { font-size: 46px; }
 .sub { margin-top: 14px; font-size: 20px; font-weight: 500; color: #cfd4df; }
 .sub b { color: ${C.paper}; font-weight: 600; }`,
-    `${dressingLine("JORGE OREJAS", { flag: "62px", gap: "12px", line: "2px", tie: "14px" })}
+    `${dressingLine("JORGE OREJAS ROJO", { flag: "62px", gap: "12px", line: "2px", tie: "14px" })}
     <div class="copy">
       <div class="display line">Desarrollador y emprendedor</div>
       <div class="sub">IA, growth y producto · <b>${ME.web}</b></div>
@@ -171,7 +168,7 @@ png(
 .copy { position: absolute; right: 64px; bottom: 58px; text-align: right; }
 .line { font-size: 40px; }
 .sub { margin-top: 12px; font-size: 20px; font-weight: 500; color: #cfd4df; }`,
-    `${dressingLine("JORGE OREJAS", { flag: "66px", gap: "12px", line: "2px", tie: "16px" })}
+    `${dressingLine("JORGE OREJAS ROJO", { flag: "66px", gap: "12px", line: "2px", tie: "16px" })}
     <div class="copy"><div class="display line">Desarrollador y emprendedor</div><div class="sub">${ME.web}</div></div>`,
   ),
 );
@@ -184,7 +181,7 @@ const avatar = (name, bg, ground) =>
     800,
     page(
       `body { background: ${bg}; display: grid; place-items: center; }`,
-      flags("JO", "236px", "22px", ground),
+      flags("JOR", "236px", "22px", ground),
     ),
   );
 avatar("avatar-marino", C.ink, "navy");
@@ -206,7 +203,7 @@ const post = (name, width, height, { titleSize, pad, flagW }) =>
 .meta { margin-top: 24px; font-size: 26px; color: ${C.mute}; }
 .foot { display: flex; justify-content: space-between; align-items: flex-end; font-size: 26px; color: ${C.mute}; }
 .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: ${C.ink}; }`,
-      `<div class="head">${flags("JO", "46px", "4px")}<span class="display">${ME.name}</span></div>
+      `<div class="head">${flags("JOR", "46px", "4px")}<span class="display">${ME.name}</span></div>
       <div>
         ${flags(callSign(article.title), `${flagW}px`, "8px")}
         <div class="display title">${article.title}</div>

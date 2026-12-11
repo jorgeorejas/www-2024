@@ -38,8 +38,8 @@ Rojo y amarillo no se usan en superficies grandes: viven en las banderas y en de
 
 - Cada entrada lleva su **indicativo**: las iniciales de las tres primeras palabras con contenido del título (sin artículos ni preposiciones, sin tildes). «Entre la idea y la ejecución» → E I E.
 - Tamaño icono: 12 px de ancho en filas de lista, 16–18 px en cabeceras de página. Sin borde ni filete: la bandera va tal cual sobre el papel.
-- Monograma: J + O (Juliett, Oscar). En horizontal junto al nombre; **izado** (J encima de O, como se iza un indicativo de verdad) en el favicon.
-- **Empavesado**: para piezas grandes, el nombre entero en banderas colgadas de un cabo (J O R G E · O R E J A S), como se engalana un barco. Solo sobre marino y solo una vez por pieza.
+- Monograma: J + O + R (Juliett, Oscar, Romeo), las iniciales de Jorge Orejas Rojo. En horizontal junto al nombre; **izado** (J, O y R una encima de otra, como se iza un indicativo de verdad) en el favicon.
+- **Empavesado**: para piezas grandes, el nombre entero en banderas colgadas de un cabo (J O R G E · O R E J A S · R O J O), como se engalana un barco. Solo sobre marino y solo una vez por pieza.
 - Se dibujan en SVG desde código: no hay que subir nada a Notion.
 
 ## Componentes
@@ -73,10 +73,10 @@ Todo sale de `docs/brand/kit/build.mjs` (`node docs/brand/kit/build.mjs`): plant
 
 Reglas:
 
-- **Tarjeta de visita**: frente en papel (banderas J O arriba, nombre en Unbounded, cargo en Onest, correo y web en azul); dorso entero en marino con J O grandes y la web. Papel mate sin estucar, de 350 g o más; el marino a sangre.
+- **Tarjeta de visita**: frente en papel (banderas J O R arriba, nombre en Unbounded, cargo en Onest, correo y web en azul); dorso entero en marino con J O R grandes y la web. Papel mate sin estucar, de 350 g o más; el marino a sangre.
 - **Banners**: fondo marino, el empavesado arriba y la frase a la derecha. LinkedIn y X tapan la esquina de abajo a la izquierda con la foto de perfil: ahí no va nada.
-- **Foto de perfil**: las banderas J O, no una foto mía. Marino por defecto; papel donde el fondo de la red ya es oscuro.
-- **Posts**: papel, membrete (J O + nombre), indicativo de la entrada en banderas, título en Unbounded, entradilla en azul, la dirección abajo y la raya marino al pie, como la tarjeta para compartir.
+- **Foto de perfil**: las banderas J O R, no una foto mía. Marino por defecto; papel donde el fondo de la red ya es oscuro.
+- **Posts**: papel, membrete (J O R + nombre), indicativo de la entrada en banderas, título en Unbounded, entradilla en azul, la dirección abajo y la raya marino al pie, como la tarjeta para compartir.
 - Nada de fotos mías ni de degradados, sombras o texturas: si una pieza pide algo más, son las banderas.
 
 <img src="kit/out/tarjeta-frente.png" width="360"> <img src="kit/out/tarjeta-dorso.png" width="360">

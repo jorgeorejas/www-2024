@@ -14,9 +14,9 @@ export const GET: APIRoute = async () => {
     return new Response("Error generating content", { status: 503, headers: { "Cache-Control": "no-store" } });
   }
 
-  let content = `# Jorge Orejas, web personal
+  let content = `# Jorge Orejas Rojo, web personal
 
-> Web personal y blog de Jorge Orejas: posts, proyectos y trayectoria. Es su portfolio y el sitio donde apunta lo que aprende sobre ingeniería creativa, indie hacking y crecimiento personal.
+> Web personal y blog de Jorge Orejas Rojo: posts, proyectos y trayectoria. Es su portfolio y el sitio donde apunta lo que aprende sobre ingeniería creativa, indie hacking y crecimiento personal.
 
 ## Sobre Jorge
 
