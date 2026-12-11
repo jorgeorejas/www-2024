@@ -8,6 +8,7 @@
 import { SITE, SITE_ES } from "@consts";
 import PageLayout from "@layouts/PageLayout.astro";
 import Crumbs from "./Crumbs.astro";
+import Flags from "./Flags.astro";
 import Row from "./Row.astro";
 import SideNav from "./SideNav.astro";
 import type { NavKey } from "./nav";
@@ -50,7 +51,7 @@ const Name = nameAsHeading ? "h1" : "p";
   <Row class="m-r-head">
     <SideNav slot="margin" variant="side" current={current} />
     <div class="m-head">
-      <Name class="m-name"><a href="/">{SITE.NAME}</a></Name>
+      <Name class="m-name"><a href="/"><Flags letters="JO" size={20} />{SITE.NAME}</a></Name>
       <p class="m-role">{es ? SITE_ES.POSITION : SITE.POSITION}</p>
       <SideNav variant="row" current={current} />
       {breadcrumbs && <Crumbs items={breadcrumbs} homeLabel={es ? "Inicio" : "Home"} />}
@@ -61,14 +62,12 @@ const Name = nameAsHeading ? "h1" : "p";
 </PageLayout>
 
 <script>
-  // Dot grid first (it moves blocks onto rows), then what's drawn over the
-  // page: the architect's pen rules (meta table, list cards) and the Notion
-  // annotations over the prose (each a no-op when the page has none)
+  // What's drawn over the page: the architect's pen rules (meta table, list
+  // cards) and the Notion annotations over the prose (each a no-op when the
+  // page has none)
   import { annotate } from "@lib/annotate";
-  import { dotGrid } from "@lib/dot-grid";
   import { sketchRules } from "@lib/sketch-rules";
   document.addEventListener("astro:page-load", () => {
-    dotGrid();
     sketchRules();
     annotate();
   });

@@ -1,12 +1,12 @@
 ---
 /*
- * A list row: TITLE IN MONO CAPS ____ value, description below, → on the
+ * A list row: call-sign flags + title ____ value, description below, → on the
  * right, pen squiggle under the title on hover. Renders an <li>, so put rows
- * inside <ul class="m-list">. A `note` hangs in the margin at the row's height.
+ * inside <ul class="m-list">.
  */
 import { formatShortDate } from "@lib/utils";
 import { CARD_ARROW_SVG } from "./hand-arrow";
-import MarginNote from "./MarginNote.astro";
+import Flags from "./Flags.astro";
 import Markers from "./Markers.astro";
 
 type Props = {
@@ -24,8 +24,6 @@ type Props = {
   pick?: boolean;
   isNew?: boolean;
   pickLabel?: string;
-  /** Margin note (from Notion "Nota al margen") */
-  note?: string;
   class?: string;
 };
 
@@ -40,7 +38,6 @@ const {
   pick = false,
   isNew = false,
   pickLabel,
-  note,
   class: className,
 } = Astro.props;
 
@@ -48,7 +45,6 @@ const showValue = Boolean(value || date);
 ---
 
 <li class:list={["m-anchor", className]}>
-  {note && <MarginNote placement="item" text={note} />}
   <a
     class="m-card"
     data-sketch="left"
@@ -58,6 +54,7 @@ const showValue = Boolean(value || date);
   >
     <span class="m-card-t">
       <span class="m-card-title">
+        <Flags title={titleCorrection ?? title} />
         <Markers pick={pick} isNew={isNew} pickLabel={pickLabel} />
         {
           titleCorrection ? (

@@ -1,39 +1,21 @@
 import satori from "satori";
 import sharp from "sharp";
-import {
-  arrowSvg,
-  Card,
-  OG_HEIGHT,
-  OG_PHOTO,
-  OG_WIDTH,
-  paperSvg,
-  signatureSvg,
-  type OgArt,
-  type OgCard,
-} from "./card";
+import { flagSvg } from "../flags";
+import { Card, OG_FLAG_WIDTH, OG_HEIGHT, OG_PHOTO, OG_WIDTH, type OgArt, type OgCard } from "./card";
 import { OG_FONTS } from "./fonts";
 
 const dataUri = (png: Buffer) =>
   `data:image/png;base64,${png.toString("base64")}`;
 
-/** The drawn pieces as PNGs, once per instance: they never change */
+/** The 26 signal flags as PNGs, once per instance: they never change */
 let art: Promise<OgArt> | undefined;
 function drawnArt(): Promise<OgArt> {
-  art ??= Promise.all([
-    sharp(Buffer.from(paperSvg())).png().toBuffer(),
-    // Drawn at 2× and scaled down by the card, so the pen strokes stay smooth
-    sharp(Buffer.from(signatureSvg(600)))
-      .png()
-      .toBuffer(),
-    sharp(Buffer.from(arrowSvg(76)))
-      .png()
-      .toBuffer(),
-  ])
-    .then(([paper, signature, arrow]) => ({
-      paper: dataUri(paper),
-      signature: dataUri(signature),
-      arrow: dataUri(arrow),
-    }))
+  const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+  art ??= Promise.all(
+    // Drawn at 2×, so they stay crisp when the card shows them smaller
+    letters.map((c) => sharp(Buffer.from(flagSvg(c, OG_FLAG_WIDTH * 2))).png().toBuffer()),
+  )
+    .then((pngs) => ({ flags: Object.fromEntries(letters.map((c, i) => [c, dataUri(pngs[i])])) }))
     .catch((error) => {
       art = undefined;
       throw error;

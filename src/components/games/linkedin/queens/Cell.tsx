@@ -84,7 +84,7 @@ function CellImpl({
       disabled={disabled}
       data-region={regionId}
       className={
-        "queens-cell relative flex items-center justify-center font-serif select-none transition-colors disabled:cursor-default " +
+        "queens-cell relative flex items-center justify-center font-sans select-none transition-colors disabled:cursor-default " +
         fill
       }
       style={{

@@ -1,7 +1,7 @@
 export function Rules() {
   return (
     <details className="mt-6 text-sm text-flexoki-base-700 dark:text-flexoki-base-300">
-      <summary className="cursor-pointer font-serif text-flexoki-ink dark:text-flexoki-base-50">
+      <summary className="cursor-pointer font-sans text-flexoki-ink dark:text-flexoki-base-50">
         Cómo se juega
       </summary>
       <ul className="mt-2 list-disc pl-5 space-y-1">

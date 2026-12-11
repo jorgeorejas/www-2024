@@ -1,5 +1,4 @@
 ---
-import MarginNote from "@components/margin/MarginNote.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
 import { navKeyFor } from "@components/margin/nav";
@@ -18,8 +17,8 @@ const inCocina = path.startsWith("/cocina");
   current={navKeyFor(path)}
 >
   <Row>
-    <MarginNote slot="margin" text="404" class="text-[40px]" />
     <header class="grid gap-6">
+      <p class="m-eyebrow">error 404</p>
       <h1 class="m-h1">
         {inCocina ? "Esta receta no existe" : "Esta página no existe"}
       </h1>

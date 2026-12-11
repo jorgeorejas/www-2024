@@ -12,15 +12,15 @@ export default function GameControls() {
   };
 
   const btn =
-    "px-3 py-1 border border-flexoki-base-200 dark:border-flexoki-base-800 text-sm font-mono text-flexoki-base-700 dark:text-flexoki-base-300 hover:text-flexoki-ink dark:hover:text-flexoki-base-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
+    "px-3 py-1 border border-flexoki-base-200 dark:border-flexoki-base-800 text-sm font-sans tabular-nums text-flexoki-base-700 dark:text-flexoki-base-300 hover:text-flexoki-ink dark:hover:text-flexoki-base-100 transition-colors disabled:opacity-40 disabled:cursor-not-allowed";
 
   return (
     <div className="col-span-7 space-y-4 min-h-[180px]">
       <div>
-        <h1 className="font-serif font-bold text-flexoki-ink dark:text-flexoki-base-50 text-2xl">
+        <h1 className="font-display font-bold text-flexoki-ink dark:text-flexoki-base-50 text-2xl">
           Solitario Klondike
         </h1>
-        <div className="flex gap-6 text-sm text-flexoki-base-600 dark:text-flexoki-base-400 font-mono">
+        <div className="flex gap-6 text-sm text-flexoki-base-600 dark:text-flexoki-base-400 font-sans tabular-nums">
           <span>Puntos: {stats.score}</span>
           <span>Movimientos: {stats.moves}</span>
           <span>Tiempo: {formatTime(stats.time)}</span>
@@ -73,7 +73,7 @@ export default function GameControls() {
         )}
       </div>
 
-      <div className="text-xs text-flexoki-base-500 dark:text-flexoki-base-500 font-mono">
+      <div className="text-xs text-flexoki-base-500 dark:text-flexoki-base-500 font-sans tabular-nums">
         Cartas en las bases: {stats.foundationProgress.total}/52
         <div className="flex gap-2 mt-1">
           <span>♠ {stats.foundationProgress.S}</span>

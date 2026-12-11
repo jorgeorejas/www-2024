@@ -14,7 +14,7 @@ export function StatsLine({ gameId, mode, difficulty }: StatsLineProps) {
     const { currentStreak, longestStreak, totalSolved } = stats.daily;
     if (totalSolved === 0) return null;
     return (
-      <div className="mt-1 text-xs text-flexoki-base-600 dark:text-flexoki-base-400 font-mono">
+      <div className="mt-1 text-xs text-flexoki-base-600 dark:text-flexoki-base-400 font-sans tabular-nums">
         Racha diaria: {currentStreak} (récord: {longestStreak}) · {totalSolved} en total
       </div>
     );
@@ -23,7 +23,7 @@ export function StatsLine({ gameId, mode, difficulty }: StatsLineProps) {
   const best = stats.random.bestTimes[difficulty];
   if (solved === 0) return null;
   return (
-    <div className="mt-1 text-xs text-flexoki-base-600 dark:text-flexoki-base-400 font-mono">
+    <div className="mt-1 text-xs text-flexoki-base-600 dark:text-flexoki-base-400 font-sans tabular-nums">
       {solved} {solved === 1 ? "resuelto" : "resueltos"} en {DIFFICULTY_LABEL[difficulty].toLowerCase()}
       {best != null ? ` · récord: ${formatDuration(best)}` : ""}
     </div>

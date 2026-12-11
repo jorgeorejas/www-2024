@@ -24,7 +24,7 @@ export function Numpad({ disabled, onPick, onClear }: NumpadProps) {
           type="button"
           disabled={disabled}
           onClick={() => onPick(d)}
-          className="font-serif text-lg w-8 h-8 hover:bg-flexoki-base-100 dark:hover:bg-flexoki-base-900 transition-colors disabled:cursor-not-allowed"
+          className="font-sans text-lg w-8 h-8 hover:bg-flexoki-base-100 dark:hover:bg-flexoki-base-900 transition-colors disabled:cursor-not-allowed"
           aria-label={`Poner un ${d}`}
         >
           {d}

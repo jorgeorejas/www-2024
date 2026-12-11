@@ -30,7 +30,7 @@ const legend =
   description={PROJECTS.DESCRIPTION}
   breadcrumbs={[{ href: "/projects", label: PROJECTS.TITLE }]}
 >
-  <Row label="proyectos">
+  <Row>
     <header class="grid gap-3">
       <h1 class="m-h1">{PROJECTS.TITLE}</h1>
       <p class="m-lede">{PROJECTS.DESCRIPTION}</p>
@@ -46,7 +46,6 @@ const legend =
             description={project.data.description}
             pick={project.data.pick}
             isNew={isNew(project.data.date)}
-            note={project.data.note}
           />
         ))
       }

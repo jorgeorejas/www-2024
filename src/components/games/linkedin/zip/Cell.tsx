@@ -45,7 +45,7 @@ function CellImpl({
       onClick={() => onClick(row, col)}
       disabled={disabled}
       className={
-        "zip-cell relative flex items-center justify-center font-serif select-none transition-colors disabled:cursor-default " +
+        "zip-cell relative flex items-center justify-center font-sans select-none transition-colors disabled:cursor-default " +
         (inPath
           ? "bg-flexoki-base-100 dark:bg-flexoki-base-900"
           : "bg-flexoki-paper dark:bg-flexoki-base-950 hover:bg-flexoki-base-50 dark:hover:bg-flexoki-base-900")

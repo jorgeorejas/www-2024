@@ -2,7 +2,7 @@ import type { LiveLoader } from "astro/loaders";
 import { cached } from "./notion/cache";
 import { notionRequest, queryDatabase, type NotionPage, type RichText } from "./notion/client";
 import { ALL_NOTION } from "./notion/databases";
-import { pageImageSource, pageImageUrl } from "./notion/images";
+import { cutoutImageUrl, cutoutSource, pageImageSource, pageImageUrl } from "./notion/images";
 
 /*
  * Wishlist loader. Unlike the other collections it reads columns by type
@@ -83,6 +83,7 @@ function mapPage(page: NotionPage, currency: string | undefined) {
   }
 
   const image = pageImageSource(page);
+  const cutout = cutoutSource(page);
 
   return {
     title: title || "Untitled",
@@ -96,6 +97,8 @@ function mapPage(page: NotionPage, currency: string | undefined) {
     date: date ?? page.created_time,
     hidden,
     image: image ? (image.hosted ? pageImageUrl(page.id, 640, page.last_edited_time) : image.url) : undefined,
+    /** "Recorte": the piece on a transparent background, for /armario */
+    cutout: cutout ? (cutout.hosted ? cutoutImageUrl(page.id, 640, page.last_edited_time) : cutout.url) : undefined,
   };
 }
 

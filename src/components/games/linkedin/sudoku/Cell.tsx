@@ -53,7 +53,7 @@ function CellImpl({
       onClick={() => onClick(row, col)}
       disabled={disabled}
       className={
-        "sudoku-cell relative flex items-center justify-center font-serif text-2xl select-none transition-colors disabled:cursor-default " +
+        "sudoku-cell relative flex items-center justify-center font-sans text-2xl select-none transition-colors disabled:cursor-default " +
         (locked ? LOCKED_BG_CLASS : EMPTY_BG_CLASS) +
         " " +
         (locked ? LOCKED_TEXT_CLASS : PLAYER_TEXT_CLASS)

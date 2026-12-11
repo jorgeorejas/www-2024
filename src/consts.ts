@@ -39,6 +39,11 @@ export const WISHLIST: Metadata = {
     "Ideas por si no sabes qué regalarme. Cada cosa lleva a la tienda donde comprarla, y lo que está marcado ya lo tengo.",
 };
 
+export const ARMARIO: Metadata = {
+  TITLE: "Armario",
+  DESCRIPTION: "Conjuntos con lo que ya tengo y con lo que me falta de la lista de deseos.",
+};
+
 export const GAMES: Metadata = {
   TITLE: "Juegos",
   DESCRIPTION:
@@ -81,14 +86,18 @@ const SETTING_KEYS: Record<string, keyof Site> = {
 
 const SOCIAL_ORDER = ["x", "github", "linkedin"];
 
-/** Spanish position, used on the Spanish pages */
-export const SITE_ES = { POSITION: "Desarrollador y emprendedor" };
+/**
+ * Spanish position, used on the Spanish pages, and the home's big line
+ * (Notion "Ajustes", key "tagline"; the home skips it while it's empty)
+ */
+export const SITE_ES = { POSITION: "Desarrollador y emprendedor", TAGLINE: "" };
 
 export function applySettings(settings: { key: string; value: string; social: boolean }[]) {
   const socials: Socials = [];
   for (const { key, value, social } of settings) {
     if (social) socials.push({ NAME: key, HREF: value });
     else if (key === "position_es") SITE_ES.POSITION = value;
+    else if (key === "tagline") SITE_ES.TAGLINE = value;
     else if (SETTING_KEYS[key]) Object.assign(SITE, { [SETTING_KEYS[key]]: value });
   }
   if (settings.some((s) => s.key === "name")) SITE.AUTHOR_NAME = SITE.NAME;

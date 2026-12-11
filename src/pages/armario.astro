@@ -1,0 +1,209 @@
+---
+/*
+ * /armario: outfits from Notion "Conjuntos". Each one is a set of pieces from
+ * the Wishlist; the ones I don't own yet are marked and link to the shop.
+ * Not linked from the nav, like the wishlist used to be. No photos of me:
+ * pieces show their cutout ("Recorte") or their product photo.
+ */
+import { ARMARIO } from "@consts";
+import Flags from "@components/margin/Flags.astro";
+import MarginPage from "@components/margin/MarginPage.astro";
+import Row from "@components/margin/Row.astro";
+import { cachePage } from "@lib/cache-headers";
+import { getLiveCollection } from "astro:content";
+
+const [outfitsResult, wishlistResult] = await Promise.all([
+  getLiveCollection("outfits"),
+  getLiveCollection("wishlist"),
+]);
+cachePage(Astro.response, ["wishlist"], outfitsResult.error ?? wishlistResult.error);
+
+const OWNED = "Lo tengo";
+const plain = (id: string) => id.replaceAll("-", "");
+const byId = new Map((wishlistResult.entries ?? []).map((e) => [plain(e.id), e.data]));
+
+const outfits = (outfitsResult.entries ?? []).map(({ data }) => {
+  const pieces = data.pieces.flatMap((id) => {
+    const item = byId.get(plain(id));
+    if (!item) return [];
+    const [brand, ...rest] = item.title.split(" · ");
+    return [
+      {
+        id,
+        brand: rest.length ? brand : undefined,
+        name: rest.length ? rest.join(" · ") : item.title,
+        image: item.cutout ?? item.image,
+        cutout: !!item.cutout,
+        url: item.url,
+        owned: !!item.fields["Estado"]?.includes(OWNED),
+      },
+    ];
+  });
+  const missing = pieces.filter((p) => !p.owned).length;
+  return { ...data, pieces, missing, meta: [data.occasion, ...data.seasons].filter(Boolean).join(" · ") };
+});
+
+const missingLabel = (n: number) =>
+  n === 0 ? "lo tengo todo" : `me ${n === 1 ? "falta 1 pieza" : `faltan ${n} piezas`}`;
+---
+
+<MarginPage
+  title={ARMARIO.TITLE}
+  description={ARMARIO.DESCRIPTION}
+  breadcrumbs={[{ href: "/armario", label: ARMARIO.TITLE }]}
+  current={null}
+>
+  <Row>
+    <header class="grid gap-2.5">
+      <h1 class="m-h1">{ARMARIO.TITLE}</h1>
+      <p class="m-lede">{ARMARIO.DESCRIPTION}</p>
+    </header>
+  </Row>
+
+  {
+    outfits.length === 0 ? (
+      <Row>
+        <p class="m-lede">Aún no monté ningún conjunto.</p>
+      </Row>
+    ) : (
+      outfits.map((outfit) => (
+        <Row as="section" aria-labelledby={`o-${outfit.slug}`}>
+          <article class="arm">
+            <header class="arm-head">
+              <h2 class="arm-title" id={`o-${outfit.slug}`}>
+                <Flags title={outfit.title} />
+                {outfit.title}
+              </h2>
+              <span class:list={["arm-missing", { "arm-missing--done": outfit.missing === 0 }]}>
+                {missingLabel(outfit.missing)}
+              </span>
+            </header>
+            {(outfit.meta || outfit.note) && (
+              <p class="arm-meta">
+                {outfit.meta}
+                {outfit.meta && outfit.note && " — "}
+                {outfit.note && <span class="arm-note">{outfit.note}</span>}
+              </p>
+            )}
+            <ul class="arm-pieces">
+              {outfit.pieces.map((piece) => {
+                const Tag = !piece.owned && piece.url ? "a" : "div";
+                const link =
+                  Tag === "a" ? { href: piece.url, target: "_blank", rel: "noopener noreferrer" } : {};
+                return (
+                  <li>
+                    <Tag class:list={["arm-piece", { "arm-piece--missing": !piece.owned }]} {...link}>
+                      <span class:list={["arm-img", { "arm-img--photo": !piece.cutout }]}>
+                        {piece.image && <img src={piece.image} alt="" loading="lazy" decoding="async" />}
+                      </span>
+                      <span class="arm-name">
+                        {piece.brand && <span class="arm-brand">{piece.brand}</span>}
+                        {piece.name}
+                      </span>
+                      <span class="arm-state">{piece.owned ? "lo tengo" : "me falta →"}</span>
+                    </Tag>
+                  </li>
+                );
+              })}
+            </ul>
+          </article>
+        </Row>
+      ))
+    )
+  }
+</MarginPage>
+
+<style>
+  .arm-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 18px;
+  }
+  .arm-title {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--color-flexoki-ink);
+  }
+  .arm-missing {
+    font-size: 13px;
+    color: var(--color-signal);
+  }
+  .arm-missing--done {
+    color: var(--color-mute);
+  }
+  .arm-meta {
+    margin: 6px 0 0;
+    font-size: 14px;
+    color: var(--color-mute);
+  }
+  .arm-note {
+    color: var(--color-ink-soft);
+  }
+  .arm-pieces {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+    gap: 14px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .arm-piece {
+    display: grid;
+    gap: 6px;
+    color: inherit;
+    text-decoration: none;
+  }
+  .arm-img {
+    display: block;
+    aspect-ratio: 1;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px var(--color-rule);
+  }
+  .arm-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+  /* product photos on white blend into the tile; cutouts don't need it */
+  .arm-img--photo img {
+    mix-blend-mode: multiply;
+  }
+  .arm-piece--missing .arm-img {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--color-signal);
+    background-image: repeating-linear-gradient(135deg, rgb(200 16 46 / 0.05) 0 6px, transparent 6px 12px);
+  }
+  .arm-name {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--color-flexoki-ink);
+  }
+  .arm-brand {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mute);
+  }
+  .arm-state {
+    font-size: 12px;
+    color: var(--color-mute);
+  }
+  .arm-piece--missing .arm-state {
+    color: var(--color-signal);
+  }
+  a.arm-piece:hover .arm-name {
+    color: var(--color-signal-ink);
+  }
+</style>

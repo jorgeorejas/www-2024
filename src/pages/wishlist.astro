@@ -115,7 +115,7 @@ const OWNED_LABEL = "ya lo tengo";
 
   {
     filterGroups.length > 0 && (
-      <Row label="filtros" as="section" aria-label="Filtros">
+      <Row as="section" aria-label="Filtros">
         <div class="text-meta" id="wishlist-filters">
           {filterGroups.map((group) => (
             <div
@@ -144,7 +144,7 @@ const OWNED_LABEL = "ya lo tengo";
     )
   }
 
-  <Row label="lista" as="section" aria-label={WISHLIST.TITLE}>
+  <Row as="section" aria-label={WISHLIST.TITLE}>
     {
       error ? (
         <p class="text-mute">
@@ -198,7 +198,7 @@ const OWNED_LABEL = "ya lo tengo";
                           {item.brand}
                         </span>
                       )}
-                      <span class="line-clamp-2 font-serif text-title-4 leading-[1.15] text-flexoki-ink">
+                      <span class="line-clamp-2 font-display text-title-4 leading-[1.15] text-flexoki-ink">
                         <Markers pick={item.owned} pickLabel={OWNED_LABEL} />
                         <span
                           class:list={[

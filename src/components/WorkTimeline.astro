@@ -7,7 +7,6 @@ import PenArrow from "@components/margin/PenArrow.astro";
  * On phones the note goes inline above the role title. The mono dates stay
  * in the markup for screen readers (the note is aria-hidden).
  */
-import MarginNote from "@components/margin/MarginNote.astro";
 import { PRESENT_LABEL, formatDuration, formatMonthYear, formatYear } from "@lib/utils";
 
 type Position = {
@@ -80,11 +79,8 @@ function noteYears(position: Position) {
             const duration = formatDuration(position.startDate, position.endDate);
             return (
               <li class="wtl-role m-anchor">
-                <MarginNote placement="beside" as="span" aria-hidden="true">
-                  {noteYears(position)}
-                  <small>{duration}</small>
-                </MarginNote>
                 <RoleHeading class="wtl-role-t">{position.title}</RoleHeading>
+                <span class="wtl-when" aria-hidden="true">{noteYears(position)} · {duration}</span>
                 <p class="sr-only">
                   <time datetime={isoMonth(position.startDate)}>{formatMonthYear(position.startDate)}</time>
                   {" – "}
@@ -112,8 +108,9 @@ function noteYears(position: Position) {
   }
   .wtl-co-n {
     margin: 0 0 14px;
-    font-family: var(--font-serif);
-    font-weight: 400;
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
     font-size: var(--text-title-3);
     line-height: 1.1;
     color: var(--color-flexoki-ink);
@@ -132,7 +129,7 @@ function noteYears(position: Position) {
   .wtl-co-x {
     display: inline-block;
     margin-left: 0.3em;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-size: var(--text-mark);
     vertical-align: baseline;
     text-decoration: none;
@@ -151,11 +148,18 @@ function noteYears(position: Position) {
   }
   .wtl-role-t {
     margin: 0;
-    font-family: var(--font-mono);
+    font-family: var(--font-sans);
     font-weight: 500;
     font-size: var(--text-body);
     line-height: 1.5;
     color: var(--color-flexoki-ink);
+  }
+  .wtl-when {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--text-meta);
+    color: var(--color-mute);
+    font-variant-numeric: tabular-nums;
   }
   .wtl-role-d {
     max-width: 68ch;
@@ -177,18 +181,5 @@ function noteYears(position: Position) {
   }
   :global(body.margin-ui) .wtl-role-d {
     margin-top: 0;
-  }
-  /* outside a Margin page (no margin column) the note just sits above the role */
-  :global(body:not(.margin-ui)) .wtl :global(.m-note--beside) {
-    position: static;
-    display: block;
-    width: auto;
-    margin: 0 0 4px;
-    text-align: left;
-    transform: rotate(-2deg);
-  }
-  :global(body:not(.margin-ui)) .wtl :global(.m-note--beside small) {
-    display: inline;
-    margin-left: 6px;
   }
 </style>

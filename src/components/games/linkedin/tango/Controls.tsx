@@ -38,7 +38,7 @@ export function Controls() {
           onChange={setMode}
         />
 
-        <div className="ml-auto flex items-center gap-2 text-sm text-flexoki-base-700 dark:text-flexoki-base-300 font-mono tabular-nums">
+        <div className="ml-auto flex items-center gap-2 text-sm text-flexoki-base-700 dark:text-flexoki-base-300 font-sans tabular-nums">
           <span>{formatDuration(finalElapsed)}</span>
           <span aria-hidden="true">·</span>
           <span>movimientos: {active?.moveCount ?? 0}</span>
