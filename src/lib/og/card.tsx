@@ -4,7 +4,7 @@ import { callSign } from "@lib/flags";
 /*
  * The share image (1200×630) of every page, drawn like the page itself in
  * Náutico (docs/brand/sistema.md): the numbered nav on the left with the
- * current section in red, the name with its J + O flags as letterhead, the
+ * current section in red, the name with its J + O + R flags as letterhead, the
  * entry's call sign in signal flags over its title in Unbounded, and Onest
  * for everything else. A title with "Corrección del título" is struck in pen
  * blue with the fix written above it.
@@ -135,7 +135,7 @@ function Letterhead({ name, role, art }: { name: string; role: string; art: OgAr
   return (
     <div style={{ position: "absolute", top: 56, left: CONTENT_X, display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <Flags letters="JO" width={26} art={art} />
+        <Flags letters="JOR" width={26} art={art} />
         <div style={{ fontFamily: DISPLAY, fontSize: 30, lineHeight: "40px", color: C.ink, letterSpacing: "-0.02em" }}>
           {name}
         </div>
@@ -232,12 +232,13 @@ function Home(card: OgCard, art: OgArt) {
         flexDirection: "column",
       }}
     >
-      <Flags letters="JO" width={OG_FLAG_WIDTH} art={art} />
+      <Flags letters="JOR" width={OG_FLAG_WIDTH} art={art} />
       <div
         style={{
           marginTop: 26,
           fontFamily: DISPLAY,
-          fontSize: 104,
+          // one line: "Jorge Orejas Rojo" fits at 76px
+          fontSize: card.name.length > 13 ? 76 : 104,
           lineHeight: 1,
           color: C.ink,
           letterSpacing: "-0.03em",

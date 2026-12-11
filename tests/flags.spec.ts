@@ -10,8 +10,8 @@ test("call sign: initials of the meaningful words, no accents", () => {
 });
 
 test("call sign falls back to the monogram", () => {
-  expect(callSign("2024")).toBe("JO");
-  expect(callSign("")).toBe("JO");
+  expect(callSign("2024")).toBe("JOR");
+  expect(callSign("")).toBe("JOR");
 });
 
 test("every letter has its own flag", () => {
