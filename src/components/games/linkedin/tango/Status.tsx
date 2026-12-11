@@ -9,10 +9,10 @@ export function Status() {
   const elapsed = Math.floor((active.solvedAt - active.startedAt) / 1000);
   return (
     <div
-      className="mt-4 text-center text-sm font-serif text-flexoki-ink dark:text-flexoki-base-50"
+      className="mt-4 text-center text-sm font-sans text-flexoki-ink dark:text-flexoki-base-50"
     >
       {mode === "daily" ? "Reto de hoy resuelto" : "Tablero resuelto"} en{" "}
-      <span className="font-mono">{formatDuration(elapsed)}</span> ·{" "}
+      <span className="font-sans tabular-nums">{formatDuration(elapsed)}</span> ·{" "}
       {active.moveCount} {active.moveCount === 1 ? "movimiento" : "movimientos"}.
       <StatsLine gameId="tango" mode={mode} difficulty={active.puzzle.difficulty} />
     </div>

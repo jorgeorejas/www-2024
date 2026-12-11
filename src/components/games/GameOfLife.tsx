@@ -197,12 +197,12 @@ const GameOfLife: React.FC<GameOfLifeProps> = ({ className = "" }) => {
     <div className={`flex flex-col items-center space-y-4 ${className}`}>
       <div className="flex flex-wrap items-center justify-center gap-4 text-sm">
         <div className="flex items-center space-x-2">
-          <label className="font-mono">Tamaño:</label>
+          <label className="font-sans tabular-nums">Tamaño:</label>
           <select
             value={gridSize}
             onChange={(e) => setGridSize(Number(e.target.value) as GridSize)}
             disabled={isRunning}
-            className="bg-flexoki-paper dark:bg-flexoki-base-50 border border-flexoki-base-200 dark:border-flexoki-base-800 rounded-sm px-2 py-1 font-mono"
+            className="bg-flexoki-paper dark:bg-flexoki-base-50 border border-flexoki-base-200 dark:border-flexoki-base-800 rounded-sm px-2 py-1 font-sans tabular-nums"
           >
             <option value={16}>16x16</option>
             <option value={32}>32x32</option>
@@ -212,7 +212,7 @@ const GameOfLife: React.FC<GameOfLifeProps> = ({ className = "" }) => {
         </div>
 
         <div className="flex items-center space-x-2">
-          <label className="font-mono">Velocidad (ms):</label>
+          <label className="font-sans tabular-nums">Velocidad (ms):</label>
           <input
             type="range"
             min="50"
@@ -221,12 +221,12 @@ const GameOfLife: React.FC<GameOfLifeProps> = ({ className = "" }) => {
             onChange={(e) => setSpeed(Number(e.target.value))}
             className="w-20"
           />
-          <span className="w-12 font-mono text-xs">{speed}</span>
+          <span className="w-12 font-sans tabular-nums text-xs">{speed}</span>
         </div>
 
         <div
           data-generation={generation}
-          className="font-mono text-xs tabular-nums text-flexoki-base-600 dark:text-flexoki-base-400"
+          className="font-sans tabular-nums text-xs tabular-nums text-flexoki-base-600 dark:text-flexoki-base-400"
         >
           gen. {generation}
         </div>
@@ -235,7 +235,7 @@ const GameOfLife: React.FC<GameOfLifeProps> = ({ className = "" }) => {
       <div className="flex flex-wrap items-center justify-center gap-2 text-sm">
         <button
           onClick={toggleRunning}
-          className="px-4 py-2 font-mono text-flexoki-ink dark:text-flexoki-base-50 border border-flexoki-ink dark:border-flexoki-base-100 font-semibold hover:border-flexoki-ink dark:hover:border-flexoki-base-50 transition-colors"
+          className="px-4 py-2 font-sans tabular-nums text-flexoki-ink dark:text-flexoki-base-50 border border-flexoki-ink dark:border-flexoki-base-100 font-semibold hover:border-flexoki-ink dark:hover:border-flexoki-base-50 transition-colors"
         >
           {isRunning ? "Pausa" : "Empezar"}
         </button>
@@ -243,7 +243,7 @@ const GameOfLife: React.FC<GameOfLifeProps> = ({ className = "" }) => {
         <button
           onClick={stepOnce}
           disabled={isRunning}
-          className="px-4 py-2 font-mono border border-flexoki-base-200 dark:border-flexoki-base-800 text-flexoki-base-700 dark:text-flexoki-base-300 hover:text-flexoki-ink dark:hover:text-flexoki-base-100 transition-colors disabled:opacity-40"
+          className="px-4 py-2 font-sans tabular-nums border border-flexoki-base-200 dark:border-flexoki-base-800 text-flexoki-base-700 dark:text-flexoki-base-300 hover:text-flexoki-ink dark:hover:text-flexoki-base-100 transition-colors disabled:opacity-40"
         >
           Paso
         </button>
@@ -251,7 +251,7 @@ const GameOfLife: React.FC<GameOfLifeProps> = ({ className = "" }) => {
         <button
           onClick={randomizeGrid}
           disabled={isRunning}
-          className="px-4 py-2 font-mono border border-flexoki-base-200 dark:border-flexoki-base-800 text-flexoki-base-700 dark:text-flexoki-base-300 hover:text-flexoki-ink dark:hover:text-flexoki-base-100 transition-colors disabled:opacity-40"
+          className="px-4 py-2 font-sans tabular-nums border border-flexoki-base-200 dark:border-flexoki-base-800 text-flexoki-base-700 dark:text-flexoki-base-300 hover:text-flexoki-ink dark:hover:text-flexoki-base-100 transition-colors disabled:opacity-40"
         >
           Aleatorio
         </button>
@@ -259,14 +259,14 @@ const GameOfLife: React.FC<GameOfLifeProps> = ({ className = "" }) => {
         <button
           onClick={clearGrid}
           disabled={isRunning}
-          className="px-4 py-2 font-mono border border-flexoki-base-200 dark:border-flexoki-base-800 text-flexoki-base-700 dark:text-flexoki-base-300 hover:text-flexoki-ink dark:hover:text-flexoki-base-100 transition-colors disabled:opacity-40"
+          className="px-4 py-2 font-sans tabular-nums border border-flexoki-base-200 dark:border-flexoki-base-800 text-flexoki-base-700 dark:text-flexoki-base-300 hover:text-flexoki-ink dark:hover:text-flexoki-base-100 transition-colors disabled:opacity-40"
         >
           Borrar
         </button>
       </div>
 
       <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
-        <span className="font-mono text-flexoki-base-600 dark:text-flexoki-base-400">Patrones:</span>
+        <span className="font-sans tabular-nums text-flexoki-base-600 dark:text-flexoki-base-400">Patrones:</span>
         {(Object.keys(PATTERNS) as PatternKey[]).map((key) => {
           const pattern = PATTERNS[key];
           const maxRow = Math.max(...pattern.cells.map(([r]) => r));
@@ -278,7 +278,7 @@ const GameOfLife: React.FC<GameOfLifeProps> = ({ className = "" }) => {
               onClick={() => loadPattern(key)}
               disabled={isRunning || !fits}
               title={!fits ? "Necesita una cuadrícula más grande" : pattern.label}
-              className="px-3 py-1 font-mono border border-flexoki-base-200 dark:border-flexoki-base-800 text-flexoki-base-600 dark:text-flexoki-base-400 hover:text-flexoki-ink dark:hover:text-flexoki-base-100 transition-colors disabled:opacity-40"
+              className="px-3 py-1 font-sans tabular-nums border border-flexoki-base-200 dark:border-flexoki-base-800 text-flexoki-base-600 dark:text-flexoki-base-400 hover:text-flexoki-ink dark:hover:text-flexoki-base-100 transition-colors disabled:opacity-40"
             >
               {pattern.label}
             </button>
@@ -317,7 +317,7 @@ const GameOfLife: React.FC<GameOfLifeProps> = ({ className = "" }) => {
         )}
       </div>
 
-      <div className="text-xs font-mono text-flexoki-base-500 dark:text-flexoki-base-500 text-center max-w-md">
+      <div className="text-xs font-sans tabular-nums text-flexoki-base-500 dark:text-flexoki-base-500 text-center max-w-md">
         <p className="mb-1">Toca una casilla para darle vida o quitársela • Prueba un patrón o dale a Aleatorio</p>
         <p>Una célula viva con 2 o 3 vecinas sobrevive; una muerta con 3 vecinas revive.</p>
       </div>

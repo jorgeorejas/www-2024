@@ -56,7 +56,7 @@ const suitVariants = cva("text-sm", {
   },
 });
 
-const rankVariants = cva("font-mono", {
+const rankVariants = cva("font-sans tabular-nums", {
   variants: {
     size: {
       sm: "text-lg",

@@ -12,7 +12,7 @@ function Inner() {
   useRecordSolveOnWin("zip", active);
   if (!hydrated) {
     return (
-      <div className="text-sm text-flexoki-base-500 dark:text-flexoki-base-500 font-serif text-center py-12">
+      <div className="text-sm text-flexoki-base-500 dark:text-flexoki-base-500 font-sans text-center py-12">
         Generando tablero…
       </div>
     );

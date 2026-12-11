@@ -39,7 +39,7 @@ export default function StockWaste() {
   return (
     <>
       <div className="flex flex-col items-center gap-2">
-        <div className="text-xs text-flexoki-base-700 dark:text-flexoki-base-300 font-medium font-mono select-none">
+        <div className="text-xs text-flexoki-base-700 dark:text-flexoki-base-300 font-medium font-sans tabular-nums select-none">
           Mazo
         </div>
         <div
@@ -60,7 +60,7 @@ export default function StockWaste() {
         </div>
       </div>
       <div className="flex flex-col items-center gap-2">
-        <div className="text-xs text-flexoki-base-700 dark:text-flexoki-base-300 font-medium font-mono select-none">
+        <div className="text-xs text-flexoki-base-700 dark:text-flexoki-base-300 font-medium font-sans tabular-nums select-none">
           Descarte
         </div>
         <div
