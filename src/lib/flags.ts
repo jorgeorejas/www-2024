@@ -64,8 +64,15 @@ const SHAPES: Record<string, string> = {
 };
 
 /** One flag as an SVG string, `width` px wide (height is 4/5 of it) */
-export function flagSvg(letter: string, width = 15): string {
-  const shape = SHAPES[letter.toUpperCase()] ?? rect(0, 0, 10, 8, "#d9dbe0");
+/**
+ * White on paper: the flags' white is tinted navy so their outline reads on
+ * the paper without a border. On navy grounds pass W (pure white).
+ */
+export const PAPER_WHITE = "#dfe3ec";
+export const FLAG_WHITE = W;
+
+export function flagSvg(letter: string, width = 12, white = PAPER_WHITE): string {
+  const shape = (SHAPES[letter.toUpperCase()] ?? rect(0, 0, 10, 8, "#d9dbe0")).replaceAll(W, white);
   const h = Math.round(width * 0.8 * 10) / 10;
   return `<svg xmlns="http://www.w3.org/2000/svg" class="flag" width="${width}" height="${h}" viewBox="0 0 10 8" aria-hidden="true">${shape}</svg>`;
 }

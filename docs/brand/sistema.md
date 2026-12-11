@@ -37,7 +37,7 @@ Rojo y amarillo no se usan en superficies grandes: viven en las banderas y en de
 ## Banderas (código internacional de señales)
 
 - Cada entrada lleva su **indicativo**: las iniciales de las tres primeras palabras con contenido del título (sin artículos ni preposiciones, sin tildes). «Entre la idea y la ejecución» → E I E.
-- Tamaño icono: 15 px de ancho en filas de lista, 20–22 px en cabeceras de página.
+- Tamaño icono: 12 px de ancho en filas de lista, 16–18 px en cabeceras de página. Sin borde ni filete: la bandera va tal cual sobre el papel.
 - Monograma: J + O (Juliett, Oscar). En horizontal junto al nombre; **izado** (J encima de O, como se iza un indicativo de verdad) en el favicon.
 - **Empavesado**: para piezas grandes, el nombre entero en banderas colgadas de un cabo (J O R G E · O R E J A S), como se engalana un barco. Solo sobre marino y solo una vez por pieza.
 - Se dibujan en SVG desde código: no hay que subir nada a Notion.

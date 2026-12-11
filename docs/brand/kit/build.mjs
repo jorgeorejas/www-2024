@@ -20,7 +20,7 @@ const out = join(here, "out");
 const tmp = join(out, ".html");
 mkdirSync(tmp, { recursive: true });
 
-const { callSign, flagSvg } = await import(pathToFileURL(join(root, "src/lib/flags.ts")).href);
+const { callSign, flagSvg, PAPER_WHITE, FLAG_WHITE } = await import(pathToFileURL(join(root, "src/lib/flags.ts")).href);
 
 const CHROME =
   process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
@@ -52,13 +52,14 @@ const FONTS = `
 @font-face { font-family: "Onest"; font-weight: 100 900; src: url(${font("onest", "onest-latin-ext-wght-normal.woff2")}) format("woff2"); unicode-range: U+0100-024F, U+1E00-1EFF; }
 `;
 
-/** A row of flags; `gap` and `width` in any CSS unit */
-const flags = (letters, width, gap = "0.12em", edge = "rgb(20 33 61 / 0.16)") =>
+/** A row of flags; `gap` and `width` in any CSS unit. No border: on paper
+ * the flags' white is tinted so they read; on navy it stays pure white. */
+const flags = (letters, width, gap = "0.12em", ground = "paper") =>
   `<span class="flags" style="gap:${gap}">${[...letters]
     .map((c) =>
       c === " "
         ? `<span style="width:${width}"></span>`
-        : `<span class="flag" style="width:${width};box-shadow:0 0 0 1px ${edge}">${flagSvg(c, 10).replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"')}</span>`,
+        : `<span class="flag" style="width:${width}">${flagSvg(c, 10, ground === "navy" ? FLAG_WHITE : PAPER_WHITE).replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"')}</span>`,
     )
     .join("")}</span>`;
 
@@ -70,7 +71,7 @@ const dressingLine = (letters, { flag, gap, line, tie }) => `
     .map((c) =>
       c === " "
         ? `<span class="dress-space"></span>`
-        : `<span class="dress-flag"><i></i>${flagSvg(c, 10).replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"')}</span>`,
+        : `<span class="dress-flag"><i></i>${flagSvg(c, 10, FLAG_WHITE).replace(/width="\d+" height="\d+"/, 'width="100%" height="100%"')}</span>`,
     )
     .join("")}</div>
 </div>`;
@@ -89,7 +90,7 @@ body { font-family: "Onest", sans-serif; color: ${C.ink}; -webkit-font-smoothing
 .dress-flags { display: flex; justify-content: center; gap: var(--gap); }
 .dress-flag { position: relative; display: block; width: var(--flag); aspect-ratio: 10 / 8; margin-top: var(--tie); }
 .dress-flag i { position: absolute; left: 0; top: calc(var(--tie) * -1); width: var(--line); height: var(--tie); background: currentColor; opacity: 0.55; }
-.dress-flag svg { display: block; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.12); }
+.dress-flag svg { display: block; }
 .dress-space { width: calc(var(--flag) * 0.6); }
 `;
 
@@ -133,7 +134,7 @@ const cardBack = page(
 .dress { color: ${C.paper}; }
 `,
   `<div class="safe">
-    ${flags("JO", "16mm", "1.6mm", "rgb(255 255 255 / 0.12)")}
+    ${flags("JO", "16mm", "1.6mm", "navy")}
     <div class="web">${ME.web}</div>
   </div>`,
 );
@@ -176,18 +177,18 @@ png(
 );
 
 // Profile picture, 800 × 800, safe inside the circle crop
-const avatar = (name, bg, edge) =>
+const avatar = (name, bg, ground) =>
   png(
     name,
     800,
     800,
     page(
       `body { background: ${bg}; display: grid; place-items: center; }`,
-      flags("JO", "236px", "22px", edge),
+      flags("JO", "236px", "22px", ground),
     ),
   );
-avatar("avatar-marino", C.ink, "rgb(255 255 255 / 0.12)");
-avatar("avatar-papel", C.paper, "rgb(20 33 61 / 0.16)");
+avatar("avatar-marino", C.ink, "navy");
+avatar("avatar-papel", C.paper, "paper");
 
 // Post templates: an article as it would be shared, with its call sign
 const article = { title: "Entre la idea y la ejecución", lede: "El valor escondido entre pensar y hacer, y cómo acortar esa distancia.", meta: "Blog · 2 min de lectura" };

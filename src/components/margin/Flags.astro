@@ -12,7 +12,7 @@ type Props = {
   class?: string;
 };
 
-const { title = "", letters, size = 15, class: className } = Astro.props;
+const { title = "", letters, size = 12, class: className } = Astro.props;
 const sign = letters ?? callSign(title);
 ---
 
