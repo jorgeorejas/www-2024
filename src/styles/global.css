@@ -5,18 +5,17 @@
 
 @theme {
   --font-sans:
-    "Onest Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  /* Náutico has two faces: Unbounded for titles, Onest for everything else.
-     The old serif points at the display face; mono is only for code, in the
-     system's own monospace. */
   --font-serif:
-    "Unbounded Variable", "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+    Instrument Serif, ui-serif, Georgia, Cambria, "Times New Roman", Times,
+    serif;
   --font-mono:
-    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-    "Courier New", monospace;
+    Ioskeley Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
   --font-display:
-    "Unbounded Variable", "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+    Instrument Serif, ui-serif, Georgia, Cambria, "Times New Roman", Times,
+    serif;
   --font-handwritten:
     Caveat Variable, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
@@ -34,8 +33,8 @@
   --text-title-3: 26px;
   --text-title-4: 20px;
 
-  /* Legacy accent name, now the signal red */
-  --color-international-orange: #c8102e;
+  /* Legacy accent name, now the Flexoki signal orange */
+  --color-international-orange: #cb6120;
 
   /* Margin design tokens (all Flexoki):
      signal = orange-500 (current markers, NEW, ◆, vertical labels),
@@ -1595,136 +1594,119 @@ body.margin-ui .m-main :where(.hn, .hn *) {
 }
 
 /* ==========================================================================
-   Náutico (docs/brand/sistema.md)
-   The Margin structure (numbered nav on the left, one content column) dressed
-   in the nautical system: Unbounded for titles, Onest to read, navy ink on
-   white sailcloth, red and yellow only in the signal flags. No margin notes,
-   no vertical labels, no ruler, no dots: the margin column keeps the nav.
+   Octubre
+   The Margin structure (numbered nav on the left, one content column) with
+   the look the site had in October 2026: Instrument Serif titles, Ioskeley
+   Mono to read, Flexoki paper, and list cards with a rule on the left, the
+   title in serif – date, the description below and the → that slides in.
+   No ruler, no dots, no margin notes, no vertical labels, no flags.
    ========================================================================== */
-body.margin-ui {
-  --color-flexoki-paper: #fbfaf7;
-  --color-flexoki-ink: #14213d;
-  --color-ink-soft: #2e3650;
-  --color-mute: #5f6675;
-  --color-mute-ink: #4a5165;
-  --color-signal: #c8102e;
-  --color-signal-ink: #1d3f8f;
-  --color-rule: #dfe1e6;
-  --color-rule-soft: #eceef1;
-  --text-body: 17px;
-  --text-meta: 13px;
-  --text-title-1: 46px;
-  --text-title-2: 24px;
-  --text-title-3: 22px;
-  --text-title-4: 18px;
-  --m-col: 760px;
-  /* the warm Flexoki greys turn cool, tinted toward the navy ink */
-  --color-flexoki-base-50: #f1f2f5;
-  --color-flexoki-base-100: #e5e7ec;
-  --color-flexoki-base-150: #d9dce3;
-  --color-flexoki-base-200: #cdd1d9;
-  --color-flexoki-base-300: #b3b8c3;
-  --color-flexoki-base-400: #999fac;
-  --color-flexoki-base-500: #7f8696;
-  --color-flexoki-base-600: #5f6675;
-  --color-flexoki-base-700: #4a5165;
-  --color-flexoki-base-800: #363d52;
-  --color-flexoki-base-850: #2e3650;
-  --color-flexoki-base-900: #222a42;
-  --color-flexoki-base-950: #14213d;
-  background-color: var(--color-flexoki-paper);
+/* list cards (ListRow.astro) */
+body.margin-ui .m-list {
+  row-gap: 16px;
 }
-body.margin-ui .m-main {
-  font-family: var(--font-sans);
-  line-height: 1.6;
-}
-/* titles: Unbounded, tight */
-body.margin-ui :is(.m-name, .m-sec-h > :is(h1, h2, h3), .m-h1, .m-prose :is(h1, h2, h3, h4), .m-card-title) {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.15;
-  text-transform: none;
-}
-body.margin-ui .m-name a {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-}
-body.margin-ui .m-h1 {
-  line-height: 1.04;
-}
-/* everything that was mono reads in Onest now */
-body.margin-ui :is(.m-val, .m-pick, .m-new, .m-legend, .m-more-t, .m-more-s, .np-mini, .m-qty, .m-role, .m-crumbs, .m-nav, .m-date, .m-all) {
-  font-family: var(--font-sans);
-}
-body.margin-ui .m-steps > li::before {
-  font-family: var(--font-sans);
-}
-body.margin-ui .m-all {
-  color: var(--color-signal-ink);
-}
-/* flags: icon size, next to the title */
-.flags {
-  display: inline-flex;
-  flex-shrink: 0;
-  gap: 2px;
-  vertical-align: -0.05em;
-}
-.flags .flag {
-  display: block;
-}
-/* list rows: flags + title ··· value, description below, a hairline under */
 body.margin-ui .m-card {
-  border-left: 0;
-  padding: 14px 0;
-  box-shadow: inset 0 -1px var(--color-rule);
+  padding: 12px 40px 12px 16px;
+  border-left: 1px solid var(--color-flexoki-base-200);
+}
+body.margin-ui .m-card::before {
+  inset: 0;
 }
 body.margin-ui .m-card > .sketch,
-body.margin-ui .m-card .m-lead,
-body.margin-ui .m-card .m-arrow {
+body.margin-ui .m-card .m-lead {
   display: none;
 }
 body.margin-ui .m-card-t {
+  flex-wrap: wrap;
   align-items: baseline;
-  justify-content: space-between;
+  column-gap: 8px;
+  row-gap: 2px;
 }
 body.margin-ui .m-card-title {
-  display: block;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-body.margin-ui .m-card:hover .m-card-text,
-body.margin-ui .m-card:focus-visible .m-card-text {
-  background-image: none;
-  padding-bottom: 0;
-  color: var(--color-signal-ink);
-}
-body.margin-ui .m-val {
-  color: var(--color-mute);
-}
-body.margin-ui .m-card-d {
-  font-size: 15px;
-  line-height: 1.55;
-}
-body.margin-ui .m-card-title .flags {
-  margin-right: 10px;
-  vertical-align: 0.02em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
 }
 body.margin-ui .m-card-title :is(.m-new, .m-pick) {
-  margin-right: 8px;
+  margin-right: 6px;
   white-space: nowrap;
   vertical-align: 0.15em;
 }
-body.margin-ui .m-new {
-  color: var(--color-signal);
+/* hover: a thin pen line grows under the title */
+body.margin-ui .m-card-text {
+  background-image: linear-gradient(var(--color-pen), var(--color-pen));
+  background-size: 0 1px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  padding-bottom: 0;
+  transition: background-size 0.3s ease;
 }
-/* reading: Onest at a comfortable measure */
-body.margin-ui .m-prose {
-  max-width: 680px;
-  font-size: 18px;
-  line-height: 1.7;
+body.margin-ui .m-card:is(:hover, :focus-visible) .m-card-text {
+  background-image: linear-gradient(var(--color-pen), var(--color-pen));
+  background-size: 100% 1px;
+  padding-bottom: 0;
+}
+body.margin-ui .m-val {
+  font-size: 13px;
+  color: var(--color-mute);
+}
+body.margin-ui .m-val::before {
+  content: "– ";
+}
+body.margin-ui .m-card-d {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+/* the October arrow: it slides in from the left on hover */
+body.margin-ui .m-card .m-arrow {
+  top: 50%;
+  right: 8px;
+  left: auto;
+  width: 20px;
+  height: 20px;
+  opacity: 1;
+  transform: translateY(-50%);
+  fill: currentColor;
+}
+body.margin-ui .m-arrow-svg {
+  display: block;
+  fill: currentColor;
+  stroke: none;
+  width: 100%;
+  height: 100%;
+}
+body.margin-ui .m-card:is(:hover, :focus-visible) .m-arrow {
+  transform: translateY(-50%);
+}
+body.margin-ui .m-arrow path {
+  transform: translateX(-3px);
+  transition: transform 0.3s ease;
+}
+body.margin-ui .m-card:is(:hover, :focus-visible) .m-arrow path {
+  transform: translateX(0);
+}
+/* the same arrow inline in links (PenArrow.astro) */
+body.margin-ui .pen-arrow {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: currentColor;
+  stroke: none;
+}
+body.margin-ui :is(a, button):is(:hover, :focus-visible) .pen-arrow path {
+  transform: translateX(0);
+}
+body.margin-ui .pen-arrow path {
+  transform: translateX(-3px);
+  transition: transform 0.3s ease;
+}
+body.margin-ui .pen-arrow--out path,
+body.margin-ui :is(a, button):is(:hover, :focus-visible) .pen-arrow--out path {
+  transform: none;
 }
 /* annotations: yellow marker on the words, the comment in pen below its paragraph */
 body.margin-ui .anno-mark {
@@ -1750,33 +1732,17 @@ body.margin-ui .m-anno {
   text-wrap: pretty;
   transform: none;
 }
-body.margin-ui .m-prose,
-body.margin-ui .m-main :is(p, li, dd, dt, td, th, blockquote) {
-  font-family: var(--font-sans);
-}
-body.margin-ui .m-main :is(code, kbd, pre) {
-  font-family: var(--font-mono);
-}
-body.margin-ui .m-h1-flags {
-  margin-bottom: 4px;
-}
-body.margin-ui .m-article .m-lede {
-  font-size: 21px;
-  line-height: 1.45;
-  color: var(--color-signal-ink);
-}
-body.margin-ui .m-h1 + .m-date {
-  margin-top: 6px;
-}
 /* the home's big line, written in Notion (Ajustes → tagline) */
 body.margin-ui .m-tagline {
   margin: 0 0 var(--g);
   max-width: 720px;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: clamp(30px, 5vw, 46px);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.1;
   color: var(--color-flexoki-ink);
   text-wrap: balance;
+}
+body.margin-ui .m-article .m-lede {
+  margin-top: 10px;
 }

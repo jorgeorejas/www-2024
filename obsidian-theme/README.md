@@ -1,6 +1,6 @@
-# Náutico para Obsidian
+# Margin para Obsidian
 
-El tema de la web (Náutico) llevado a Obsidian: tinta marino sobre lona blanca, Unbounded para los títulos, Onest para leer y boli azul para las correcciones.
+El tema de la web (Margin) llevado a Obsidian: papel Flexoki, mono para el texto, Instrument Serif para los títulos y boli azul para las notas a mano.
 
 ## Instalar
 
@@ -8,13 +8,15 @@ El tema de la web (Náutico) llevado a Obsidian: tinta marino sobre lona blanca,
 node obsidian-theme/build.mjs --install "<carpeta de la bóveda>"
 ```
 
-Luego, en Obsidian: Ajustes → Apariencia → Temas → **Náutico**. Funciona en claro y en oscuro (marino de noche).
+Luego, en Obsidian: Ajustes → Apariencia → Temas → **Margin**. Funciona en claro y en oscuro.
 
 ## Lo que trae
 
-- **Títulos**: `#` a `####` en Unbounded, `#####` es una etiqueta de sección (mayúsculas en rojo) y `######` va a boli.
+- **Cuadrícula** (opcional): puntos cada fila y regla junto al texto. Una fila = tamaño de letra × 1,8, así que cuadra con cualquier tamaño.
+- **Títulos**: `#` a `####` en serif, `#####` es una etiqueta de sección (mayúsculas naranjas) y `######` va a boli.
 - `~~tachado~~` en azul, como las correcciones de la web, y `==subrayado==` de rotulador.
-- **Notas**: `> [!margen] esto lo escribí a mano`. Al editar va en línea; en lectura se sale al margen si la ventana es ancha.
+- **Notas al margen**: `> [!margen] esto lo escribí a mano`. Al editar va en línea; en lectura se sale al margen si la ventana es ancha.
 - **Tareas**: la marca y el tachado, a boli.
-- **Explorador y pestañas numerados** (`01 Nota`), el actual en rojo.
-- **La libreta de antes** (puntos, regla y grano) sigue ahí, apagada: se enciende con el plugin Style Settings, que también quita los números.
+- **Explorador y pestañas numerados** (`01 Nota`), el actual en naranja.
+
+Como en la web, van sin puntos, sin regla y sin grano. Con el plugin Style Settings se pueden poner, y quitar los números.

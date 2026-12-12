@@ -1,31 +1,11 @@
 import satori from "satori";
 import sharp from "sharp";
-import { flagSvg } from "../flags";
-import { Card, OG_FLAG_WIDTH, OG_HEIGHT, OG_PHOTO, OG_WIDTH, type OgArt, type OgCard } from "./card";
+import { Card, OG_HEIGHT, OG_PHOTO, OG_WIDTH, type OgCard } from "./card";
 import { OG_FONTS } from "./fonts";
-
-const dataUri = (png: Buffer) =>
-  `data:image/png;base64,${png.toString("base64")}`;
-
-/** The 26 signal flags as PNGs, once per instance: they never change */
-let art: Promise<OgArt> | undefined;
-function drawnArt(): Promise<OgArt> {
-  const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-  art ??= Promise.all(
-    // Drawn at 2×, so they stay crisp when the card shows them smaller
-    letters.map((c) => sharp(Buffer.from(flagSvg(c, OG_FLAG_WIDTH * 2))).png().toBuffer()),
-  )
-    .then((pngs) => ({ flags: Object.fromEntries(letters.map((c, i) => [c, dataUri(pngs[i])])) }))
-    .catch((error) => {
-      art = undefined;
-      throw error;
-    });
-  return art;
-}
 
 /** The card as SVG (satori's output, before rasterizing) */
 export async function cardSvg(card: OgCard): Promise<string> {
-  return satori(Card(card, await drawnArt()), {
+  return satori(Card(card), {
     width: OG_WIDTH,
     height: OG_HEIGHT,
     fonts: OG_FONTS,

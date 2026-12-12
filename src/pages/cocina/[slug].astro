@@ -1,5 +1,5 @@
 ---
-import Flags from "@components/margin/Flags.astro";
+import { AnimatedSignature } from "@components/AnimatedSignature";
 import Legend from "@components/margin/Legend.astro";
 import ListRow from "@components/margin/ListRow.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
@@ -97,7 +97,6 @@ const button =
   <Row>
 
     <div id="recipe" class="m-article" data-slug={recipe.id} data-servings={servings ?? ""}>
-      <Flags title={data.title} size={18} class="m-h1-flags" />
       <h1 class="m-h1">{data.title}</h1>
       {data.description && <p class="m-lede">{data.description}</p>}
 
@@ -239,6 +238,11 @@ const button =
           </section>
         )
       }
+
+      <div class="mt-(--g) flex flex-col items-start">
+        <p class="hn m-0 h-(--g) -rotate-2 text-2xl">¡Que aproveche!</p>
+        <AnimatedSignature client:visible tone="pen" className="h-[54px] w-33" aria-hidden="true" />
+      </div>
     </div>
   </Row>
 

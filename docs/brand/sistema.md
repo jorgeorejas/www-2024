@@ -1,3 +1,5 @@
+> **Retirado el 2026-12-12.** La web volvió al look de octubre (Instrument Serif, Ioskeley Mono, Flexoki) sobre la estructura de Margin. Se quedan el índice numerado, ◆/NUEVO, las anotaciones y las imágenes para compartir. Este documento queda como historia.
+
 # Sistema de diseño: Náutico
 
 Sale de la entrevista (`entrevista.md`). Sustituye a Margin.
