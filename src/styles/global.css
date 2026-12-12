@@ -7,15 +7,15 @@
   --font-sans:
     ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  /* Titles in Unbounded (the face picked for Náutico); the old serif name
+     points at it so templates keep working */
   --font-serif:
-    Instrument Serif, ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
+    "Unbounded Variable", "Ioskeley Mono", ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     Ioskeley Mono, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
   --font-display:
-    Instrument Serif, ui-serif, Georgia, Cambria, "Times New Roman", Times,
-    serif;
+    "Unbounded Variable", "Ioskeley Mono", ui-sans-serif, system-ui, sans-serif;
   --font-handwritten:
     Caveat Variable, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
@@ -195,7 +195,7 @@
 
 /* Prevent flash of invisible text (FOIT) */
 @font-face {
-  font-family: "Instrument Serif";
+  font-family: "Unbounded Variable";
   font-display: swap;
 }
 
@@ -1596,11 +1596,29 @@ body.margin-ui .m-main :where(.hn, .hn *) {
 /* ==========================================================================
    Octubre
    The Margin structure (numbered nav on the left, one content column) with
-   the look the site had in October 2026: Instrument Serif titles, Ioskeley
-   Mono to read, Flexoki paper, and list cards with a rule on the left, the
-   title in serif – date, the description below and the → that slides in.
+   the look the site had in October 2026 with the titles in Unbounded (the
+   face picked for Náutico): Ioskeley Mono to read, Flexoki paper, and list cards with a rule on the left, the
+   title – date, the description below and the → that slides in.
    No ruler, no dots, no margin notes, no vertical labels, no flags.
    ========================================================================== */
+/* titles: Unbounded bold, tight. It's much wider than a serif, so the steps
+   are smaller */
+body.margin-ui {
+  --text-title-1: 40px;
+  --text-title-2: 24px;
+  --text-title-3: 22px;
+  --text-title-4: 18px;
+}
+body.margin-ui :is(.m-name, .m-sec-h > :is(h1, h2, h3), .m-h1, .m-prose :is(h1, h2, h3, h4), .m-card-title, .m-more-t, .m-tagline) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  text-transform: none;
+}
+body.margin-ui .m-h1 {
+  line-height: 1.05;
+}
 /* list cards (ListRow.astro) */
 body.margin-ui .m-list {
   row-gap: 16px;
@@ -1623,12 +1641,9 @@ body.margin-ui .m-card-t {
   row-gap: 2px;
 }
 body.margin-ui .m-card-title {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 1.25;
-  letter-spacing: 0;
-  text-transform: none;
+  font-size: 16px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 body.margin-ui .m-card-title :is(.m-new, .m-pick) {
   margin-right: 6px;
@@ -1736,13 +1751,16 @@ body.margin-ui .m-anno {
 body.margin-ui .m-tagline {
   margin: 0 0 var(--g);
   max-width: 720px;
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(30px, 5vw, 44px);
-  line-height: 1.1;
+  font-size: clamp(28px, 5vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   color: var(--color-flexoki-ink);
   text-wrap: balance;
 }
 body.margin-ui .m-article .m-lede {
   margin-top: 10px;
+}
+body.margin-ui .m-more-t {
+  font-size: 16px;
+  letter-spacing: -0.01em;
 }

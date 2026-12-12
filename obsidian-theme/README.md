@@ -1,6 +1,6 @@
 # Margin para Obsidian
 
-El tema de la web (Margin) llevado a Obsidian: papel Flexoki, mono para el texto, Instrument Serif para los títulos y boli azul para las notas a mano.
+El tema de la web (Margin) llevado a Obsidian: papel Flexoki, mono para el texto, Unbounded para los títulos y boli azul para las notas a mano.
 
 ## Instalar
 

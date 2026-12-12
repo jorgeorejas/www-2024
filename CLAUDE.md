@@ -111,13 +111,13 @@ The site displays currently playing Spotify tracks in the footer via:
 Setup instructions are in `SPOTIFY_SETUP.md`.
 
 ### Dynamic OG Images
-Every page shares a 1200×630 card drawn like the page: the numbered nav with the current section in orange, the name as letterhead, the title in Instrument Serif and the rest in Ioskeley Mono on Flexoki paper. A title with "Corrección del título" is struck with the pen correction above it, recipes and projects with a photo show it on the right, and section cards list their latest 3 entries as list cards.
+Every page shares a 1200×630 card drawn like the page: the numbered nav with the current section in orange, the name as letterhead, the title in Unbounded and the rest in Ioskeley Mono on Flexoki paper. A title with "Corrección del título" is struck with the pen correction above it, recipes and projects with a photo show it on the right, and section cards list their latest 3 entries as list cards.
 
 - `src/pages/og/[...path].png.ts` draws them on request from Notion: `/og/home.png`, `/og/blog.png` (a section), `/og/blog/<slug>.png` (an entry; also projects, work, cocina, cocina/etiqueta, games). It's cached and purged by the same tags as the pages, and the old `/og/<post>.png` still works.
 - `PageLayout` points each page at its card (`ogImageFor()` in `src/lib/og/paths.ts`). Pages without one (/cv, /404) share the home card.
 - `src/lib/og/card.tsx` is the layout (satori: flexbox, inline styles), and `src/lib/og/render.ts` rasterizes it with sharp as a 256-colour PNG (~35 KB, ~100 KB with a photo).
 - Satori gotcha: fixed-width boxes positioned with `right` land off the canvas, so place everything from the left.
-- Fonts: WOFF copies of the site's fonts in `src/lib/og/fonts/` (Instrument Serif, Ioskeley Mono 400/500, Caveat 700), inlined with `?inline` (satori can't read WOFF2).
+- Fonts: WOFF copies of the site's fonts in `src/lib/og/fonts/` (Unbounded 700, Ioskeley Mono 400/500, Caveat 700; Unbounded pinned from its variable WOFF2 with fontTools), inlined with `?inline` (satori can't read WOFF2).
 - In `pnpm dev`, add `?svg` to a card URL to get satori's SVG.
 
 ### Constants & Configuration
@@ -130,13 +130,13 @@ This is the single source of truth for site configuration.
 
 ### Styling
 - **Tailwind CSS 4** with `@tailwindcss/typography` for prose content
-- Fonts: Instrument Serif (`font-serif`, `font-display`; Fontsource) for titles, Ioskeley Mono (`font-mono`, self-hosted in `public/fonts/IoskeleyMono`, `src/styles/ioskeley-mono.css`) for everything else, Caveat for the pen corrections, notes and ticks
+- Fonts: Unbounded (`font-display`, and `font-serif` points at it; Fontsource variable) for titles, bold and tight, Ioskeley Mono (`font-mono`, self-hosted in `public/fonts/IoskeleyMono`, `src/styles/ioskeley-mono.css`) for everything else, Caveat for the pen corrections, notes and ticks
 - Global styles in `src/styles/global.css`
 - Light only (dark mode code is kept but disabled)
 
 ### Design: Margin structure, October look
-Since 2026-12-12 the site looks like it did in October 2026 (before the Margin redesign), on top of the structure Margin brought: the numbered nav on the left and one content column. Instrument Serif titles, Ioskeley Mono body, Flexoki paper and ink, signal orange for "current"/NUEVO/◆, pen blue for corrections, the signature and hover underlines. Jorge picked what stays and goes in https://claude.ai/artifact/6tFZ1856GKBxANtBPbKge3. Gone for good: the ruler, the dot grid, margin notes, vertical section labels, signal flags (Náutico, see `docs/brand/`, kept as history), pen-drawn arrows and the `TITLE ···· value` rows. Below 760px it collapses to one column and the nav becomes a scrolling row.
-- Components: `src/components/margin/` (the folder keeps its old name): `MarginPage` (page shell, wraps `PageLayout` with `variant="margin"`), `Row` (nav slot + content), `SideNav`, `SectionHead`, `ListRow` (the October card: rule on the left, serif title – value, description below, the → that slides in on hover), `Markers` (◆ pick / NEW), `Legend`, `Crumbs`, `NowPlayingMini`, `MarginFooter`, `PenArrow` (the same October arrow inline in links); `classes.ts` has the square selector buttons used on /wishlist.
+Since 2026-12-12 the site looks like it did in October 2026 (before the Margin redesign), on top of the structure Margin brought: the numbered nav on the left and one content column. Unbounded titles (the face picked for Náutico; Jorge dropped Instrument Serif), Ioskeley Mono body, Flexoki paper and ink, signal orange for "current"/NUEVO/◆, pen blue for corrections, the signature and hover underlines. Jorge picked what stays and goes in https://claude.ai/artifact/6tFZ1856GKBxANtBPbKge3. Gone for good: the ruler, the dot grid, margin notes, vertical section labels, signal flags (Náutico, see `docs/brand/`, kept as history), pen-drawn arrows and the `TITLE ···· value` rows. Below 760px it collapses to one column and the nav becomes a scrolling row.
+- Components: `src/components/margin/` (the folder keeps its old name): `MarginPage` (page shell, wraps `PageLayout` with `variant="margin"`), `Row` (nav slot + content), `SideNav`, `SectionHead`, `ListRow` (the October card: rule on the left, title – value, description below, the → that slides in on hover), `Markers` (◆ pick / NEW), `Legend`, `Crumbs`, `NowPlayingMini`, `MarginFooter`, `PenArrow` (the same October arrow inline in links); `classes.ts` has the square selector buttons used on /wishlist.
 - CSS: the `Margin` block in `global.css` (`.m-*` classes, `.m-prose` for reading views incl. footnotes and corrections) and the `Octubre` block at its end, which restyles the list cards and arrows and puts annotations under their paragraph. Tokens: paper `#fbfaf6`, `signal` orange `#cb6120`, `signal-ink` `#bc5215`, `pen` blue `#205ea6`, `rule`, `mute` (the lightest grey allowed for text, passes AA), all Flexoki.
 - Classic element rules (`header`, `main`, `article` prose…) skip Margin pages (`body.margin-ui`), so /cv (the only page on the classic layout) keeps working with `Container` + `Footer`.
 - No margin notes: Notion's "Nota al margen" isn't shown. Picks are content from Notion ("Destacado"/"Destacada"), never copy in code.

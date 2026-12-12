@@ -3,7 +3,7 @@ import type { NavItem, NavKey } from "@components/margin/nav";
 /*
  * The share image (1200×630) of every page, drawn like the page itself: the
  * numbered nav on the left with the current section in orange, the name as
- * letterhead, the title in Instrument Serif and Ioskeley Mono for everything
+ * letterhead, the title in Unbounded and Ioskeley Mono for everything
  * else, on Flexoki paper. A title with "Corrección del título" is struck in
  * pen blue with the fix written above it.
  *
@@ -48,15 +48,15 @@ const C = {
   rule: "#cecdc3",
 };
 
-const DISPLAY = "Instrument Serif";
+const DISPLAY = "Unbounded";
 const MARGIN_RIGHT = 250; // right edge of the nav column
 const CONTENT_X = 310;
 const CONTENT_RIGHT = 1140;
 
-/** Title size that fits ~2 lines in the width (Instrument Serif is ~0.42em per char) */
+/** Title size that fits ~2 lines in the width (Unbounded bold is ~0.68em per char) */
 function titleSize(title: string, width: number, max: number) {
-  const fit = Math.floor((width * 2) / (Math.max(title.length, 1) * 0.42));
-  return Math.max(48, Math.min(max, fit));
+  const fit = Math.floor((width * 2) / (Math.max(title.length, 1) * 0.68));
+  return Math.max(40, Math.min(max, fit));
 }
 
 // No ↗ on outward items here: the mono subset has no arrows
@@ -110,7 +110,7 @@ function Host({ host }: { host: string }) {
 function Letterhead({ name, role }: { name: string; role: string }) {
   return (
     <div style={{ position: "absolute", top: 50, left: CONTENT_X, display: "flex", flexDirection: "column" }}>
-      <div style={{ fontFamily: DISPLAY, fontSize: 40, lineHeight: "48px", color: C.ink }}>{name}</div>
+      <div style={{ fontFamily: DISPLAY, fontSize: 30, lineHeight: "40px", color: C.ink, letterSpacing: "-0.02em" }}>{name}</div>
       <div style={{ fontSize: 18, lineHeight: "26px", color: C.inkSoft }}>{role}</div>
     </div>
   );
@@ -123,8 +123,9 @@ function Title({ text, correction, size }: { text: string; correction?: string; 
         style={{
           fontFamily: DISPLAY,
           fontSize: size,
-          lineHeight: 1.05,
+          lineHeight: 1.08,
           color: C.ink,
+          letterSpacing: "-0.025em",
           lineClamp: 3,
           textDecoration: correction ? "line-through" : "none",
           textDecorationColor: C.pen,
@@ -174,7 +175,8 @@ function Rows({ rows }: { rows: NonNullable<OgCard["rows"]> }) {
               whiteSpace: "nowrap",
               textOverflow: "ellipsis",
               fontFamily: DISPLAY,
-              fontSize: 28,
+              fontSize: 20,
+              letterSpacing: "-0.01em",
               color: C.ink,
             }}
           >
@@ -202,9 +204,11 @@ function Home(card: OgCard) {
       <div
         style={{
           fontFamily: DISPLAY,
-          fontSize: 120,
+          // one line: "Jorge Orejas Rojo" fits at 76px
+          fontSize: card.name.length > 13 ? 76 : 104,
           lineHeight: 1,
           color: C.ink,
+          letterSpacing: "-0.03em",
         }}
       >
         {card.name}
@@ -223,7 +227,7 @@ function Page(card: OgCard) {
   const photo = Boolean(card.photo);
   const width = (photo ? CONTENT_RIGHT - OG_PHOTO.width - 56 : CONTENT_RIGHT) - CONTENT_X;
   const shown = card.correction ?? card.title;
-  const size = titleSize(shown, width, card.rows?.length ? 64 : photo ? 72 : 88);
+  const size = titleSize(shown, width, card.rows?.length ? 56 : photo ? 60 : 76);
   // A section with its list starts higher, to fit it
   const top = card.rows?.length ? 168 : 210;
   return [

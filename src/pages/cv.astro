@@ -281,12 +281,12 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     border-bottom-color: rgba(255, 255, 255, 0.2);
   }
   .cv-name {
-    font-family: "Instrument Serif", ui-serif, Georgia, serif !important;
-    font-size: calc(36pt * var(--cv-scale));
+    font-family: var(--font-display) !important;
+    font-size: calc(26pt * var(--cv-scale));
     line-height: 1;
     margin: 0;
-    font-weight: 400;
-    letter-spacing: -0.01em;
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
   .cv-position {
     margin: calc(8px * var(--cv-density)) 0 0;
@@ -311,9 +311,9 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     page-break-inside: auto;
   }
   .cv-section-title {
-    font-family: "Instrument Serif", ui-serif, Georgia, serif !important;
-    font-size: calc(14pt * var(--cv-scale));
-    font-weight: 600;
+    font-family: var(--font-display) !important;
+    font-size: calc(11pt * var(--cv-scale));
+    font-weight: 700;
     margin: 0 0 calc(8px * var(--cv-density));
     padding-bottom: 3px;
     border-bottom: 1px solid #cecdc3;

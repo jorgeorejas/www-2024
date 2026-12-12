@@ -6,7 +6,7 @@
 //                                                    <vault>/.obsidian/themes/Margin
 //
 // Fonts: Ioskeley Mono is the site's Latin subset (public/fonts); a full copy
-// installed on the machine wins through local(). Instrument Serif and Caveat
+// installed on the machine wins through local(). Unbounded and Caveat
 // come from their @fontsource packages.
 
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -40,10 +40,10 @@ const faces = [
   // real italics only where the full font is installed; elsewhere it's slanted
   { family: "Ioskeley Mono", weight: "400", style: "italic", locals: ["Ioskeley Mono Italic", "Ioskeley-Mono-Italic"] },
   {
-    family: "Instrument Serif",
-    weight: "400",
-    file: "node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
-    locals: ["Instrument Serif", "InstrumentSerif-Regular"],
+    family: "Unbounded",
+    weight: "200 900",
+    file: "node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2",
+    locals: [],
   },
   {
     family: "Caveat",

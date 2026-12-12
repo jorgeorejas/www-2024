@@ -5,7 +5,7 @@
 
   The pieces carried over from the site:
   - Flexoki paper and ink, signal orange for "current", pen blue for hand notes.
-  - Ioskeley Mono body, Instrument Serif titles, Caveat for handwriting, as
+  - Ioskeley Mono body, Unbounded titles, Caveat for handwriting, as
     the site looks since it went back to its October style.
   - Optional (Style Settings, off by default, as on the site): a 27px dot
     grid (15px text = 9px per character, one line per row), the measuring
@@ -57,7 +57,7 @@ settings:
 
 body {
   --m-mono: "Ioskeley Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --m-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --m-serif: "Unbounded", "Ioskeley Mono", ui-sans-serif, sans-serif; /* titles */
   --m-hand: "Caveat", "Bradley Hand", cursive;
 
   /* one row of the dot grid: a line of body text */
@@ -83,7 +83,7 @@ body {
   /* titles: serif, never bold; h5 is a section label, h6 a pen eyebrow */
   --inline-title-font: var(--m-serif);
   --inline-title-size: 2.933em;
-  --inline-title-weight: 400;
+  --inline-title-weight: 700;
   --inline-title-line-height: calc(var(--m-g) * 2);
   --inline-title-margin-bottom: var(--m-g);
   --inline-title-color: var(--m-ink);
@@ -100,10 +100,10 @@ body {
   --h4-size: 1.333em;
   --h5-size: 0.8em;
   --h6-size: 1.4em;
-  --h1-weight: 400;
-  --h2-weight: 400;
-  --h3-weight: 400;
-  --h4-weight: 400;
+  --h1-weight: 700;
+  --h2-weight: 700;
+  --h3-weight: 700;
+  --h4-weight: 700;
   --h5-weight: 500;
   --h6-weight: 700;
   --h1-line-height: calc(var(--m-g) * 2);
@@ -112,13 +112,13 @@ body {
   --h4-line-height: var(--m-g);
   --h5-line-height: var(--m-g);
   --h6-line-height: var(--m-g);
-  --h1-letter-spacing: 0;
-  --h2-letter-spacing: 0;
-  --h3-letter-spacing: 0;
-  --h4-letter-spacing: 0;
+  --h1-letter-spacing: -0.02em;
+  --h2-letter-spacing: -0.02em;
+  --h3-letter-spacing: -0.02em;
+  --h4-letter-spacing: -0.02em;
   --h5-letter-spacing: 0.08em;
   --h6-letter-spacing: 0;
-  --h4-style: italic;
+  --h4-style: normal;
   --h1-color: var(--m-ink);
   --h2-color: var(--m-ink);
   --h3-color: var(--m-ink);
