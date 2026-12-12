@@ -6,7 +6,6 @@
  * pieces show their cutout ("Recorte") or their product photo.
  */
 import { ARMARIO } from "@consts";
-import Flags from "@components/margin/Flags.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
 import { cachePage } from "@lib/cache-headers";
@@ -71,7 +70,6 @@ const missingLabel = (n: number) =>
           <article class="arm">
             <header class="arm-head">
               <h2 class="arm-title" id={`o-${outfit.slug}`}>
-                <Flags title={outfit.title} />
                 {outfit.title}
               </h2>
               <span class:list={["arm-missing", { "arm-missing--done": outfit.missing === 0 }]}>

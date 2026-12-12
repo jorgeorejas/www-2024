@@ -1,4 +1,5 @@
 ---
+import { AnimatedSignature } from "@components/AnimatedSignature";
 import ContentBlock from "@components/ContentBlock.astro";
 import Legend from "@components/margin/Legend.astro";
 import ListRow from "@components/margin/ListRow.astro";
@@ -106,6 +107,7 @@ const personSchema = generatePersonSchema(Astro.site!.toString());
       {bioBlocks.map((slug) => <ContentBlock slug={slug} as="none" />)}
     </div>
     <NowPlayingMini class="mt-4.5" />
+    <AnimatedSignature client:visible tone="pen" className="mt-(--g) h-[54px] w-33" aria-hidden="true" />
   </div>
 
   {

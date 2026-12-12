@@ -1,5 +1,4 @@
 ---
-import Flags from "@components/margin/Flags.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import { SITE, SITE_ES, SOCIALS } from "@consts";
 import { cachePage } from "@lib/cache-headers";
@@ -50,7 +49,7 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
   >
     <div class="cv-header">
       <div class="cv-header-main">
-        <h1 class="cv-name"><Flags letters="JOR" size={18} />{SITE.NAME}</h1>
+        <h1 class="cv-name">{SITE.NAME}</h1>
         <p class="cv-position">{SITE_ES.POSITION}</p>
       </div>
       <ul class="cv-contact">
@@ -219,14 +218,6 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     margin: 0;
   }
 
-  /* Náutico paper behind the sheet, on screen */
-  body:has(.cv-sheet) {
-    background: #fbfaf7;
-  }
-  .cv-sheet :is(p, li, span, a, h3) {
-    font-family: inherit;
-  }
-
   /* Neutralize the global `main { py-32 }` rule for the CV page */
   body:has(.cv-sheet) main {
     padding-top: 0 !important;
@@ -269,8 +260,7 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     margin: 0 auto;
     padding: 0 14mm;
     background: transparent;
-    color: #14213d;
-    font-family: var(--font-sans) !important;
+    color: inherit;
     font-size: calc(9.5pt * var(--cv-scale));
     line-height: 1.55;
   }
@@ -291,16 +281,12 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     border-bottom-color: rgba(255, 255, 255, 0.2);
   }
   .cv-name {
-    display: flex;
-    align-items: center;
-    gap: 12px;
     font-family: var(--font-display) !important;
-    font-size: calc(28pt * var(--cv-scale));
+    font-size: calc(26pt * var(--cv-scale));
     line-height: 1;
     margin: 0;
     font-weight: 700;
     letter-spacing: -0.025em;
-    color: #14213d;
   }
   .cv-position {
     margin: calc(8px * var(--cv-density)) 0 0;
@@ -326,13 +312,12 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
   }
   .cv-section-title {
     font-family: var(--font-display) !important;
-    font-size: calc(11.5pt * var(--cv-scale));
+    font-size: calc(11pt * var(--cv-scale));
     font-weight: 700;
-    color: #14213d;
     margin: 0 0 calc(8px * var(--cv-density));
     padding-bottom: 3px;
-    border-bottom: 1px solid #dfe1e6;
-    letter-spacing: -0.01em;
+    border-bottom: 1px solid #cecdc3;
+    letter-spacing: 0.02em;
     break-after: avoid;
     page-break-after: avoid;
   }
@@ -367,21 +352,20 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     font-weight: 600;
   }
   .cv-entry-date {
-    font-family: var(--font-sans) !important;
-    font-variant-numeric: tabular-nums;
+    font-family: "Ioskeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
     font-size: calc(8.5pt * var(--cv-scale));
-    color: #4a5165;
+    color: #575653;
     white-space: nowrap;
   }
   .cv-entry-context {
     margin: 2px 0 calc(6px * var(--cv-density));
     font-size: calc(9.5pt * var(--cv-scale));
-    color: #4a5165;
+    color: #575653;
+    font-style: italic;
   }
   .cv-entry-website,
   .cv-project-link {
-    font-family: var(--font-sans) !important;
-    font-variant-numeric: tabular-nums;
+    font-family: "Ioskeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
     font-size: calc(8pt * var(--cv-scale));
     color: inherit;
     text-decoration: none !important;
@@ -403,7 +387,7 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     display: none;
     margin: 2px 0 0;
     font-size: calc(9.5pt * var(--cv-scale));
-    color: #2e3650;
+    color: #403e3c;
   }
 
   /* Drop priority rules — print-only. The on-screen /cv view always
@@ -437,16 +421,15 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     font-size: calc(10pt * var(--cv-scale));
   }
   .cv-role-date {
-    font-family: var(--font-sans) !important;
-    font-variant-numeric: tabular-nums;
+    font-family: "Ioskeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
     font-size: calc(8pt * var(--cv-scale));
-    color: #5f6675;
+    color: #6f6e69;
     white-space: nowrap;
   }
   .cv-role-desc {
     margin: 2px 0 0;
     font-size: calc(9.5pt * var(--cv-scale));
-    color: #14213d;
+    color: #282726;
   }
 
   /* Education */
@@ -455,7 +438,7 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     font-size: calc(10pt * var(--cv-scale));
   }
   .cv-edu-field {
-    color: #4a5165;
+    color: #575653;
   }
 
   /* Projects */
@@ -486,10 +469,9 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     font-size: calc(10.5pt * var(--cv-scale));
   }
   .cv-project-date {
-    font-family: var(--font-sans) !important;
-    font-variant-numeric: tabular-nums;
+    font-family: "Ioskeley Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
     font-size: calc(8.5pt * var(--cv-scale));
-    color: #4a5165;
+    color: #575653;
   }
   .cv-project-desc {
     margin: 1px 0 0;
@@ -501,7 +483,7 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     :root { color-scheme: light; }
     html, body {
       background: #ffffff !important;
-      color: #14213d !important;
+      color: #100f0f !important;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -520,7 +502,7 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
       margin: 0;
       padding: 10mm 12mm;
       background: #ffffff;
-      color: #14213d;
+      color: #100f0f;
       font-size: 8.5pt;
       line-height: 1.35;
     }
@@ -658,10 +640,10 @@ const x = SOCIALS.find((s) => s.NAME === "x")?.HREF;
     .cv-role-date,
     .cv-project-date,
     .cv-edu-field {
-      color: #2e3650;
+      color: #403e3c;
       opacity: 1;
     }
-    .cv-header { border-bottom-color: #14213d; }
+    .cv-header { border-bottom-color: #100f0f; }
     .cv-section-title { border-bottom-color: #cecdc3; }
     .cv-roles { border-left-color: #cecdc3; }
   }

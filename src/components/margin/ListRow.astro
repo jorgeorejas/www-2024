@@ -1,12 +1,11 @@
 ---
 /*
- * A list row: call-sign flags + title ____ value, description below, → on the
- * right, pen squiggle under the title on hover. Renders an <li>, so put rows
+ * A list row, the October card: a rule on the left, the title in serif – the
+ * value, the description below and a → on the right that slides in on hover. Renders an <li>, so put rows
  * inside <ul class="m-list">.
  */
 import { formatShortDate } from "@lib/utils";
 import { CARD_ARROW_SVG } from "./hand-arrow";
-import Flags from "./Flags.astro";
 import Markers from "./Markers.astro";
 
 type Props = {
@@ -16,7 +15,7 @@ type Props = {
   title: string;
   /** Title correction: the title is struck through and this is written above in pen */
   titleCorrection?: string;
-  /** Text after the leader line (year, minutes…) */
+  /** Text after the title, after a dash (year, minutes…) */
   value?: string;
   /** Shown as dd/mm/yyyy in a <time> when no `value` is given */
   date?: Date;
@@ -47,14 +46,12 @@ const showValue = Boolean(value || date);
 <li class:list={["m-anchor", className]}>
   <a
     class="m-card"
-    data-sketch="left"
     href={href}
     target={external ? "_blank" : undefined}
     rel={external ? "noopener noreferrer" : undefined}
   >
     <span class="m-card-t">
       <span class="m-card-title">
-        <Flags title={titleCorrection ?? title} />
         <Markers pick={pick} isNew={isNew} pickLabel={pickLabel} />
         {
           titleCorrection ? (
@@ -70,7 +67,6 @@ const showValue = Boolean(value || date);
       {
         showValue && (
           <>
-            <span class="m-lead" data-sketch="under" aria-hidden="true" />
             <span class="m-val">
               {value ?? (date && <time datetime={date.toISOString()}>{formatShortDate(date)}</time>)}
             </span>

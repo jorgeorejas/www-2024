@@ -1,12 +1,13 @@
-// Builds the Náutico Obsidian theme: inlines the site's fonts into theme.css
-// and writes dist/Nautico/{theme.css,manifest.json}.
+// Builds the Margin Obsidian theme: inlines the site's fonts into theme.css
+// and writes dist/Margin/{theme.css,manifest.json}.
 //
 //   node obsidian-theme/build.mjs                    build only
 //   node obsidian-theme/build.mjs --install <vault>  build and copy into
-//                                                    <vault>/.obsidian/themes/Náutico
+//                                                    <vault>/.obsidian/themes/Margin
 //
-// Fonts come from the site's @fontsource packages (Latin): Unbounded and
-// Onest variable, and Caveat for the pen. Code uses the system monospace.
+// Fonts: Ioskeley Mono is the site's Latin subset (public/fonts); a full copy
+// installed on the machine wins through local(). Unbounded and Caveat
+// come from their @fontsource packages.
 
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -14,27 +15,42 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
-const out = join(here, "dist", "Nautico");
+const out = join(here, "dist", "Margin");
 
 const manifest = {
-  name: "Náutico",
-  version: "2.0.0",
+  name: "Margin",
+  version: "1.0.0",
   minAppVersion: "1.9.0",
   author: "Jorge Orejas",
   authorUrl: "https://jorgeorejas.com",
 };
 
-const fontsource = (pkg, file) => `node_modules/@fontsource-variable/${pkg}/files/${file}`;
+const ioskeley = (weight, file, ...locals) => ({
+  family: "Ioskeley Mono",
+  weight,
+  file: `public/fonts/IoskeleyMono/${file}`,
+  locals,
+});
 
 const faces = [
-  { family: "Onest", weight: "100 900", file: fontsource("onest", "onest-latin-wght-normal.woff2"), locals: [] },
+  ioskeley("400", "IoskeleyMono-Regular.woff2", "Ioskeley Mono", "Ioskeley-Mono"),
+  ioskeley("500", "IoskeleyMono-Medium.woff2", "Ioskeley Mono Medium", "Ioskeley-Mono-Medium"),
+  ioskeley("600", "IoskeleyMono-SemiBold.woff2", "Ioskeley Mono Semibold", "Ioskeley-Mono-Semibold"),
+  ioskeley("700", "IoskeleyMono-Bold.woff2", "Ioskeley Mono Bold", "Ioskeley-Mono-Bold"),
+  // real italics only where the full font is installed; elsewhere it's slanted
+  { family: "Ioskeley Mono", weight: "400", style: "italic", locals: ["Ioskeley Mono Italic", "Ioskeley-Mono-Italic"] },
   {
     family: "Unbounded",
     weight: "200 900",
-    file: fontsource("unbounded", "unbounded-latin-wght-normal.woff2"),
+    file: "node_modules/@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2",
     locals: [],
   },
-  { family: "Caveat", weight: "400 700", file: fontsource("caveat", "caveat-latin-wght-normal.woff2"), locals: [] },
+  {
+    family: "Caveat",
+    weight: "400 700",
+    file: "node_modules/@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2",
+    locals: [],
+  },
 ];
 
 function fontFace({ family, weight, style = "normal", file, locals }) {
@@ -67,7 +83,7 @@ const i = process.argv.indexOf("--install");
 if (i !== -1) {
   const vault = process.argv[i + 1];
   if (!vault) throw new Error("--install needs the vault folder");
-  const target = join(resolve(vault), ".obsidian", "themes", "Náutico");
+  const target = join(resolve(vault), ".obsidian", "themes", "Margin");
   mkdirSync(target, { recursive: true });
   cpSync(out, target, { recursive: true });
   console.log(`Installed in ${target}`);

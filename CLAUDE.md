@@ -111,13 +111,13 @@ The site displays currently playing Spotify tracks in the footer via:
 Setup instructions are in `SPOTIFY_SETUP.md`.
 
 ### Dynamic OG Images
-Every page shares a 1200×630 card drawn like the page in Náutico: the numbered nav with the current section in red, the name with its J + O + R flags as letterhead, the entry's call sign in signal flags over its title in Unbounded, and a navy line along the bottom. A title with "Corrección del título" is struck with the pen correction above it, recipes and projects with a photo show it on the right, and section cards list their latest 3 entries with their flags.
+Every page shares a 1200×630 card drawn like the page: the numbered nav with the current section in orange, the name as letterhead, the title in Unbounded and the rest in Ioskeley Mono on Flexoki paper. A title with "Corrección del título" is struck with the pen correction above it, recipes and projects with a photo show it on the right, and section cards list their latest 3 entries as list cards.
 
 - `src/pages/og/[...path].png.ts` draws them on request from Notion: `/og/home.png`, `/og/blog.png` (a section), `/og/blog/<slug>.png` (an entry; also projects, work, cocina, cocina/etiqueta, games). It's cached and purged by the same tags as the pages, and the old `/og/<post>.png` still works.
 - `PageLayout` points each page at its card (`ogImageFor()` in `src/lib/og/paths.ts`). Pages without one (/cv, /404) share the home card.
 - `src/lib/og/card.tsx` is the layout (satori: flexbox, inline styles), and `src/lib/og/render.ts` rasterizes it with sharp as a 256-colour PNG (~35 KB, ~100 KB with a photo).
-- Satori gotchas: sharp skips SVGs nested as images, so the flags (`src/lib/flags.ts`) are rasterized to PNGs first. Fixed-width boxes positioned with `right` land off the canvas, so place everything from the left.
-- Fonts: WOFF copies of the site's fonts in `src/lib/og/fonts/` (Unbounded 700, Onest 400/500, Caveat 700), pinned from the variable WOFF2s with fontTools and inlined with `?inline` (satori can't read WOFF2).
+- Satori gotcha: fixed-width boxes positioned with `right` land off the canvas, so place everything from the left.
+- Fonts: WOFF copies of the site's fonts in `src/lib/og/fonts/` (Unbounded 700, Ioskeley Mono 400/500, Caveat 700; Unbounded pinned from its variable WOFF2 with fontTools), inlined with `?inline` (satori can't read WOFF2).
 - In `pnpm dev`, add `?svg` to a card URL to get satori's SVG.
 
 ### Constants & Configuration
@@ -130,20 +130,19 @@ This is the single source of truth for site configuration.
 
 ### Styling
 - **Tailwind CSS 4** with `@tailwindcss/typography` for prose content
-- Fonts (Fontsource): Unbounded (`font-display`, and `font-serif` points at it) for titles, Onest (`font-sans`) for everything else, Caveat only for the pen corrections and ticks. `font-mono` is the system monospace, for code only; numbers in UI use `tabular-nums`
+- Fonts: Unbounded (`font-display`, and `font-serif` points at it; Fontsource variable) for titles, bold and tight, Ioskeley Mono (`font-mono`, self-hosted in `public/fonts/IoskeleyMono`, `src/styles/ioskeley-mono.css`) for everything else, Caveat for the pen corrections, notes and ticks
 - Global styles in `src/styles/global.css`
 - Light only (dark mode code is kept but disabled)
 
-### Náutico design system
-The look is **Náutico** (brief and decisions in `docs/brand/entrevista.md`, the system in `docs/brand/sistema.md`): navy ink on white sailcloth, Unbounded titles, Onest text, and signal flags (International Code of Signals) as the only colour. It sits on the structure inherited from Margin: the numbered nav on the left and one content column (max 760px). Below 760px it collapses to one column and the nav becomes a scrolling row.
-- Components: `src/components/margin/` (the folder keeps its old name): `MarginPage` (page shell, wraps `PageLayout` with `variant="margin"`), `Row` (nav slot + content), `SideNav`, `SectionHead`, `ListRow` (flags · title ··· value rows), `Flags`, `Markers` (◆ pick / NEW), `Legend`, `Crumbs`, `NowPlayingMini`, `MarginFooter`; `classes.ts` has the square selector buttons used on /wishlist.
-- Flags: `src/lib/flags.ts` draws the 26 letter flags as inline SVG. `callSign(title)` gives an entry its call sign (initials of up to 3 meaningful words, stop words out); `<Flags title=… />` or `<Flags letters="JOR" />`. Jorge's own sign is J + O + R (Jorge Orejas Rojo). Flags are icon-sized next to titles and never decoration elsewhere.
-- CSS: the `Margin` block in `global.css` (`.m-*` classes, `.m-prose` for reading views incl. footnotes and corrections) and the `Náutico` block at its end, which sets the tokens on `body.margin-ui`: paper `#fbfaf7`, ink `#14213d`, `signal` red `#c8102e`, `signal-ink` blue `#1d3f8f`, `pen` blue, `rule`, `mute` (the lightest grey allowed for text), and the Flexoki base greys remapped to cool navy greys, so `flexoki-base-*` classes follow the system. `international-orange` is the signal red now.
+### Design: Margin structure, October look
+Since 2026-12-12 the site looks like it did in October 2026 (before the Margin redesign), on top of the structure Margin brought: the numbered nav on the left and one content column. Unbounded titles (the face picked for Náutico; Jorge dropped Instrument Serif), Ioskeley Mono body, Flexoki paper and ink, signal orange for "current"/NUEVO/◆, pen blue for corrections, the signature and hover underlines. Jorge picked what stays and goes in https://claude.ai/artifact/6tFZ1856GKBxANtBPbKge3. Gone for good: the ruler, the dot grid, margin notes, vertical section labels, signal flags (Náutico, see `docs/brand/`, kept as history), pen-drawn arrows and the `TITLE ···· value` rows. Below 760px it collapses to one column and the nav becomes a scrolling row.
+- Components: `src/components/margin/` (the folder keeps its old name): `MarginPage` (page shell, wraps `PageLayout` with `variant="margin"`), `Row` (nav slot + content), `SideNav`, `SectionHead`, `ListRow` (the October card: rule on the left, title – value, description below, the → that slides in on hover), `Markers` (◆ pick / NEW), `Legend`, `Crumbs`, `NowPlayingMini`, `MarginFooter`, `PenArrow` (the same October arrow inline in links); `classes.ts` has the square selector buttons used on /wishlist.
+- CSS: the `Margin` block in `global.css` (`.m-*` classes, `.m-prose` for reading views incl. footnotes and corrections) and the `Octubre` block at its end, which restyles the list cards and arrows and puts annotations under their paragraph. Tokens: paper `#fbfaf6`, `signal` orange `#cb6120`, `signal-ink` `#bc5215`, `pen` blue `#205ea6`, `rule`, `mute` (the lightest grey allowed for text, passes AA), all Flexoki.
 - Classic element rules (`header`, `main`, `article` prose…) skip Margin pages (`body.margin-ui`), so /cv (the only page on the classic layout) keeps working with `Container` + `Footer`.
-- No margin notes: Notion's "Nota al margen" isn't shown anymore. Picks are content from Notion ("Destacado"/"Destacada"), never copy in code.
+- No margin notes: Notion's "Nota al margen" isn't shown. Picks are content from Notion ("Destacado"/"Destacada"), never copy in code.
 - Annotations: in a Notion body, give words the yellow background colour and leave a comment on them. The site marks the words and shows the comment below its paragraph (`src/lib/notion/annotations.ts` reads the comments, `src/lib/annotate.ts` draws). Only Jorge's open comments show: resolving a comment hides it, and a highlight without a comment is just the marker. The site's Notion token is read-only, and it only asks for comments on blocks that have a highlight.
-- Spacing: the dot grid is gone, but templates still use `--g` multiples (`mt-(--g)`) for vertical rhythm. Notion images carry `width`/`height` read from their file headers (`src/lib/notion/image-size.ts`), so they never push text when they load.
-- The brand outside the site (share cards, business cards, social banners) follows the same system: see `docs/brand/sistema.md`.
+- The blue pen signature (`AnimatedSignature`) closes the home bio, posts, projects and recipes.
+- Spacing: templates use `--g` multiples (`mt-(--g)`) for vertical rhythm. Notion images carry `width`/`height` read from their file headers (`src/lib/notion/image-size.ts`), so they never push text when they load.
 
 ### Code Style
 - ESLint configured for Astro and TypeScript
@@ -176,5 +175,5 @@ API routes go in `src/pages/api/` and must return a `Response` object. The site 
 - **Custom Remark Plugin**: The `remarkCorrection` plugin is registered in `markdown.processor` in `astro.config.mjs` and again in `src/lib/notion/render.ts` for Notion bodies. Astro 7 defaults Markdown to the native Sätteri pipeline, so the config opts back into the remark/rehype processor via `unified()` from `@astrojs/markdown-remark` to keep the correction plugin working.
 - **Vercel Configuration**: The site uses Vercel Web Analytics, enabled in the adapter config. A push that only changes docs, screenshots, tests or tool settings doesn't deploy: `vercel.json` runs `scripts/vercel-ignore-build.sh` as the Ignored Build Step (each deployment is ~60 MB of storage). Add a path to its `SITE_FREE` list only if it never reaches the site
 - **ngrok Configuration**: Vite server is configured to allow ngrok domains for local testing with Spotify OAuth callbacks
-- **Obsidian theme**: `obsidian-theme/` ports Margin to Obsidian (tokens copied from `global.css`, fonts inlined at build). Rebuild and install with `node obsidian-theme/build.mjs --install <vault>`; keep it in sync when Margin tokens change. Never reaches the site (listed in `SITE_FREE`)
+- **Obsidian theme**: `obsidian-theme/` ports the site's look to Obsidian (tokens copied from `global.css`, fonts inlined at build; dots, ruler and grain are opt-in Style Settings). Rebuild and install with `node obsidian-theme/build.mjs --install <vault>`; keep it in sync when Margin tokens change. Never reaches the site (listed in `SITE_FREE`)
 - **Git Worktrees**: The project uses git worktrees (see `worktree/` directory) - avoid touching these

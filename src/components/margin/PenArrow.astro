@@ -1,8 +1,8 @@
 ---
 /*
- * A small pen-drawn arrow for links in text: → (right), ← (left) or ↗ (out,
- * a link that leaves the page). Same stroke as the hand notes' arrow; sizes
- * with the text and never makes its line taller.
+ * A small arrow for links in text: → (right), ← (left) or ↗ (out, a link
+ * that leaves the page). The October arrow; sizes with the text and never
+ * makes its line taller.
  */
 import { PEN_ARROW_PATHS } from "./hand-arrow";
 
@@ -13,7 +13,7 @@ const paths = dir === "out" ? PEN_ARROW_PATHS.out : PEN_ARROW_PATHS.right;
 
 <svg
   class:list={["pen-arrow", `pen-arrow--${dir}`, className]}
-  viewBox={dir === "out" ? "0 0 26 26" : "0 0 30 22"}
+  viewBox="-2 -2 28 28"
   aria-hidden="true"
   focusable="false"
   set:html={paths}

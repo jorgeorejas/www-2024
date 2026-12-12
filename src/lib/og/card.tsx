@@ -1,19 +1,15 @@
 import type { NavItem, NavKey } from "@components/margin/nav";
-import { callSign } from "@lib/flags";
 
 /*
- * The share image (1200×630) of every page, drawn like the page itself in
- * Náutico (docs/brand/sistema.md): the numbered nav on the left with the
- * current section in red, the name with its J + O + R flags as letterhead, the
- * entry's call sign in signal flags over its title in Unbounded, and Onest
- * for everything else. A title with "Corrección del título" is struck in pen
- * blue with the fix written above it.
+ * The share image (1200×630) of every page, drawn like the page itself: the
+ * numbered nav on the left with the current section in orange, the name as
+ * letterhead, the title in Unbounded and Ioskeley Mono for everything
+ * else, on Flexoki paper. A title with "Corrección del título" is struck in
+ * pen blue with the fix written above it.
  *
  * Satori lays it out (flexbox, inline styles) and sharp rasterizes it
- * (src/lib/og/render.ts). sharp's SVG renderer skips SVGs nested as images,
- * so the flags are PNGs made once by render.ts and passed in as `art`.
- * Satori also misplaces fixed-width boxes positioned with `right`, so every
- * box is placed from the left.
+ * (src/lib/og/render.ts). Satori misplaces fixed-width boxes positioned with
+ * `right`, so every box is placed from the left.
  */
 
 export type OgCard = {
@@ -33,28 +29,23 @@ export type OgCard = {
   description?: string;
   /** Photo as a data URI (recipes, projects), shown on the right */
   photo?: string;
-  /** A section's latest entries, as the site's list rows: flags, title, value */
+  /** A section's latest entries, as the site's list cards: title – value */
   rows?: { title: string; value?: string }[];
 };
-
-/** One PNG data URI per flag letter, A–Z (see render.ts) */
-export type OgArt = { flags: Record<string, string> };
 
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 export const OG_PHOTO = { width: 330, height: 420 };
-/** Width the flags are drawn at; the card shows them at this or smaller */
-export const OG_FLAG_WIDTH = 64;
 
+// Flexoki, as on the site
 const C = {
-  paper: "#fbfaf7",
-  ink: "#14213d",
-  inkSoft: "#2e3650",
-  mute: "#5f6675",
-  signal: "#c8102e",
-  blue: "#1d3f8f",
+  paper: "#fbfaf6",
+  ink: "#100f0f",
+  inkSoft: "#403e3c",
+  mute: "#6f6e69",
+  signal: "#cb6120",
   pen: "#205ea6",
-  rule: "#dfe1e6",
+  rule: "#cecdc3",
 };
 
 const DISPLAY = "Unbounded";
@@ -68,22 +59,7 @@ function titleSize(title: string, width: number, max: number) {
   return Math.max(40, Math.min(max, fit));
 }
 
-function Flags({ letters, width, art }: { letters: string; width: number; art: OgArt }) {
-  return (
-    <div style={{ display: "flex", gap: Math.max(2, Math.round(width / 12)) }}>
-      {[...letters].map((c) => (
-        <img
-          src={art.flags[c]}
-          width={width}
-          height={Math.round(width * 0.8)}
-          style={{ boxShadow: "0 0 0 1px rgba(20, 33, 61, 0.14)" }}
-        />
-      ))}
-    </div>
-  );
-}
-
-// No ↗ on outward items here: the card's Onest subset has no arrows
+// No ↗ on outward items here: the mono subset has no arrows
 function Nav({ items, current }: { items: NavItem[]; current: NavKey | null }) {
   return (
     <div
@@ -100,7 +76,7 @@ function Nav({ items, current }: { items: NavItem[]; current: NavKey | null }) {
       {items.map((item) => {
         const on = item.key === current;
         return (
-          <div style={{ display: "flex", height: 30, alignItems: "center", fontSize: 19 }}>
+          <div style={{ display: "flex", height: 30, alignItems: "center", fontSize: 18 }}>
             <span style={{ color: on ? C.ink : C.inkSoft, fontWeight: on ? 500 : 400 }}>{item.label}</span>
             <span style={{ color: on ? C.signal : C.mute, marginLeft: 12, width: 24 }}>{item.n}</span>
           </div>
@@ -131,16 +107,11 @@ function Host({ host }: { host: string }) {
   );
 }
 
-function Letterhead({ name, role, art }: { name: string; role: string; art: OgArt }) {
+function Letterhead({ name, role }: { name: string; role: string }) {
   return (
-    <div style={{ position: "absolute", top: 56, left: CONTENT_X, display: "flex", flexDirection: "column" }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <Flags letters="JOR" width={26} art={art} />
-        <div style={{ fontFamily: DISPLAY, fontSize: 30, lineHeight: "40px", color: C.ink, letterSpacing: "-0.02em" }}>
-          {name}
-        </div>
-      </div>
-      <div style={{ fontSize: 18, fontWeight: 500, lineHeight: "26px", color: C.inkSoft }}>{role}</div>
+    <div style={{ position: "absolute", top: 50, left: CONTENT_X, display: "flex", flexDirection: "column" }}>
+      <div style={{ fontFamily: DISPLAY, fontSize: 30, lineHeight: "40px", color: C.ink, letterSpacing: "-0.02em" }}>{name}</div>
+      <div style={{ fontSize: 18, lineHeight: "26px", color: C.inkSoft }}>{role}</div>
     </div>
   );
 }
@@ -183,44 +154,42 @@ function Title({ text, correction, size }: { text: string; correction?: string; 
   );
 }
 
-/** The site's list rows (ListRow): flags, title in Unbounded, the value on the right */
-function Rows({ rows, art }: { rows: NonNullable<OgCard["rows"]>; art: OgArt }) {
+/** The site's list cards (ListRow): a rule on the left, title in serif – value */
+function Rows({ rows }: { rows: NonNullable<OgCard["rows"]> }) {
   return (
-    <div style={{ marginTop: 26, display: "flex", flexDirection: "column" }}>
+    <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 10 }}>
       {rows.map((r) => (
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            height: 46,
-            boxShadow: `inset 0 -1px ${C.rule}`,
+            alignItems: "baseline",
+            height: 42,
+            paddingLeft: 16,
+            borderLeft: `1px solid ${C.rule}`,
           }}
         >
-          <Flags letters={callSign(r.title)} width={20} art={art} />
           <div
             style={{
-              marginLeft: 14,
-              flexGrow: 1,
-              maxWidth: 600,
+              maxWidth: 620,
               overflow: "hidden",
               whiteSpace: "nowrap",
               textOverflow: "ellipsis",
               fontFamily: DISPLAY,
-              fontSize: 19,
+              fontSize: 20,
               letterSpacing: "-0.01em",
               color: C.ink,
             }}
           >
             {r.title}
           </div>
-          {r.value && <div style={{ marginLeft: "auto", fontSize: 17, color: C.mute }}>{r.value}</div>}
+          {r.value && <div style={{ marginLeft: 12, fontSize: 16, color: C.mute }}>{`– ${r.value}`}</div>}
         </div>
       ))}
     </div>
   );
 }
 
-function Home(card: OgCard, art: OgArt) {
+function Home(card: OgCard) {
   return (
     <div
       style={{
@@ -232,10 +201,8 @@ function Home(card: OgCard, art: OgArt) {
         flexDirection: "column",
       }}
     >
-      <Flags letters="JOR" width={OG_FLAG_WIDTH} art={art} />
       <div
         style={{
-          marginTop: 26,
           fontFamily: DISPLAY,
           // one line: "Jorge Orejas Rojo" fits at 76px
           fontSize: card.name.length > 13 ? 76 : 104,
@@ -246,9 +213,9 @@ function Home(card: OgCard, art: OgArt) {
       >
         {card.name}
       </div>
-      <div style={{ marginTop: 18, fontSize: 26, fontWeight: 500, color: C.inkSoft }}>{card.role}</div>
+      <div style={{ marginTop: 18, fontSize: 24, color: C.inkSoft }}>{card.role}</div>
       {card.description && (
-        <div style={{ marginTop: 22, width: 760, fontSize: 22, lineHeight: 1.45, color: C.inkSoft, lineClamp: 3 }}>
+        <div style={{ marginTop: 22, width: 780, fontSize: 20, lineHeight: 1.5, color: C.inkSoft, lineClamp: 3 }}>
           {card.description}
         </div>
       )}
@@ -256,7 +223,7 @@ function Home(card: OgCard, art: OgArt) {
   );
 }
 
-function Page(card: OgCard, art: OgArt) {
+function Page(card: OgCard) {
   const photo = Boolean(card.photo);
   const width = (photo ? CONTENT_RIGHT - OG_PHOTO.width - 56 : CONTENT_RIGHT) - CONTENT_X;
   const shown = card.correction ?? card.title;
@@ -264,7 +231,7 @@ function Page(card: OgCard, art: OgArt) {
   // A section with its list starts higher, to fit it
   const top = card.rows?.length ? 168 : 210;
   return [
-    <Letterhead name={card.name} role={card.role} art={art} />,
+    <Letterhead name={card.name} role={card.role} />,
     <div
       style={{
         position: "absolute",
@@ -275,8 +242,7 @@ function Page(card: OgCard, art: OgArt) {
         flexDirection: "column",
       }}
     >
-      <Flags letters={callSign(shown)} width={card.rows?.length ? 32 : 44} art={art} />
-      <div style={{ display: "flex", marginTop: 20 }}>
+      <div style={{ display: "flex" }}>
         <Title text={card.title} correction={card.correction} size={size} />
       </div>
       {card.meta && <div style={{ marginTop: 12, fontSize: 18, color: C.mute }}>{card.meta}</div>}
@@ -284,16 +250,16 @@ function Page(card: OgCard, art: OgArt) {
         <div
           style={{
             marginTop: 14,
-            fontSize: 22,
-            lineHeight: 1.4,
-            color: C.blue,
+            fontSize: 20,
+            lineHeight: 1.5,
+            color: C.inkSoft,
             lineClamp: photo ? 4 : 2,
           }}
         >
           {card.description}
         </div>
       )}
-      {card.rows?.length ? <Rows rows={card.rows} art={art} /> : null}
+      {card.rows?.length ? <Rows rows={card.rows} /> : null}
     </div>,
     card.photo && (
       <img
@@ -305,14 +271,14 @@ function Page(card: OgCard, art: OgArt) {
           top: 150,
           left: CONTENT_RIGHT - OG_PHOTO.width,
           objectFit: "cover",
-          boxShadow: "0 0 0 1px rgba(20, 33, 61, 0.12)",
+          boxShadow: "0 0 0 1px rgba(16, 15, 15, 0.12)",
         }}
       />
     ),
   ];
 }
 
-export function Card(card: OgCard, art: OgArt) {
+export function Card(card: OgCard) {
   return (
     <div
       style={{
@@ -321,15 +287,13 @@ export function Card(card: OgCard, art: OgArt) {
         display: "flex",
         position: "relative",
         backgroundColor: C.paper,
-        fontFamily: "Onest",
+        fontFamily: "Ioskeley Mono",
         color: C.ink,
       }}
     >
       <Nav items={card.nav} current={card.current} />
       <Host host={card.host} />
-      {card.kind === "home" ? Home(card, art) : Page(card, art)}
-      {/* the navy hoist line along the bottom, like the site's footer rule */}
-      <div style={{ position: "absolute", left: 0, top: OG_HEIGHT - 10, width: OG_WIDTH, height: 10, backgroundColor: C.ink }} />
+      {card.kind === "home" ? Home(card) : Page(card)}
     </div>
   );
 }
