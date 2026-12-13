@@ -1,6 +1,9 @@
 import type { HomeFormat } from "./notion/collections";
 import type { TextRun } from "./notion/properties";
 
+/** A section shown inside a mixed block */
+export type HomePart = { path: string; link?: string; count: number };
+
 /** One block of the home page, in the grid design */
 export type HomeBlock = {
   path: string;
@@ -15,6 +18,11 @@ export type HomeBlock = {
   format: Exclude<HomeFormat, "none">;
   /** How many entries it shows ("Elementos en inicio") */
   count: number;
+  /**
+   * "Mezcla": the sections in a row with that format share one block, their
+   * entries mixed by date. The block takes the first one's title and phrase.
+   */
+  parts?: HomePart[];
 };
 
 type SectionLike = {
@@ -44,6 +52,7 @@ const DEFAULT_COUNT: Record<Exclude<HomeFormat, "none">, number> = {
   photos: 4,
   stair: 3,
   list: 3,
+  mix: 3,
 };
 
 // Without Notion (first run, or Notion down) the home still has its blocks
@@ -60,21 +69,29 @@ const FALLBACK: SectionLike[] = [
  */
 export function homeBlocks(sections: SectionLike[]): HomeBlock[] {
   const onHome = sections.filter((s) => s.onHome);
-  return (onHome.length ? onHome : FALLBACK).flatMap((s) => {
+  const blocks: HomeBlock[] = [];
+  for (const s of onHome.length ? onHome : FALLBACK) {
     const format = s.homeFormat ?? DEFAULT_FORMAT[s.path] ?? "list";
-    if (format === "none") return [];
-    return [
-      {
-        path: s.path,
-        title: s.homeTitle || s.title || s.name,
-        link: s.homeLink || undefined,
-        phrase: s.homePhrase || undefined,
-        intro: s.description || undefined,
-        format,
-        count: s.homeCount ?? DEFAULT_COUNT[format],
-      },
-    ];
-  });
+    if (format === "none") continue;
+    const block: HomeBlock = {
+      path: s.path,
+      title: s.homeTitle || s.title || s.name,
+      link: s.homeLink || undefined,
+      phrase: s.homePhrase || undefined,
+      intro: s.description || undefined,
+      format,
+      count: s.homeCount ?? DEFAULT_COUNT[format],
+    };
+    const part = { path: block.path, link: block.link, count: block.count };
+    const last = blocks.at(-1);
+    if (format === "mix" && last?.format === "mix") {
+      last.parts!.push(part);
+      last.count += part.count;
+    } else {
+      blocks.push(format === "mix" ? { ...block, parts: [part] } : block);
+    }
+  }
+  return blocks;
 }
 
 /** The first word on its own line, the rest below: "Jorge" / "Orejas Rojo" */

@@ -461,13 +461,14 @@ export type Section = {
   blocks: string[];
 };
 
-export type HomeFormat = "columns" | "photos" | "stair" | "list" | "none";
+export type HomeFormat = "columns" | "photos" | "stair" | "list" | "mix" | "none";
 
 const HOME_FORMATS: Record<string, HomeFormat> = {
   Columnas: "columns",
   Fotos: "photos",
   Escalera: "stair",
   Lista: "list",
+  Mezcla: "mix",
   Ninguno: "none",
 };
 

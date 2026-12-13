@@ -7,6 +7,9 @@
  *   stair    a grey band: the intro in the first column, and each entry one
  *            column further and one row lower over the other three
  *   list     the phrase on the left and the entries in the last column
+ *   mix      several sections in one index: the intro on the left, and a row
+ *            per entry over the other three (kind and date, title, description
+ *            or picture), newest first
  */
 import Markers from "@components/margin/Markers.astro";
 import { imageSrcset } from "@lib/notion/images";
@@ -26,6 +29,10 @@ export type GridItem = {
   pickLabel?: string;
   isNew?: boolean;
   tags?: string[];
+  /** "Artículo", "Proyecto"…: shown when sections are mixed */
+  kind?: string;
+  /** To mix sections by date */
+  date?: Date;
 };
 
 type Props = { block: HomeBlock; items: GridItem[]; id: string };
@@ -40,12 +47,14 @@ const n = (i: number) => String(i + 1).padStart(2, "0");
     {block.phrase && <p class="g-phrase">{block.phrase}</p>}
     {block.format === "stair" && block.intro && <p class="g-intro">{block.intro}</p>}
     {
-      block.link && (
-        <a class="g-go" href={block.path}>
-          <span class="g-sq" aria-hidden="true" />
-          {block.link}
-        </a>
-      )
+      (block.parts ?? [{ path: block.path, link: block.link }])
+        .filter((part) => part.link)
+        .map((part) => (
+          <a class="g-go" href={part.path}>
+            <span class="g-sq" aria-hidden="true" />
+            {part.link}
+          </a>
+        ))
     }
   </div>
 
@@ -118,6 +127,60 @@ const n = (i: number) => String(i + 1).padStart(2, "0");
           </li>
         ))}
       </ol>
+    )
+  }
+
+  {
+    block.format === "mix" && (
+      <ul class="g-mix">
+        {items.map((item, i) => (
+          <li>
+            <a href={item.href}>
+              <span class="g-mix-k">
+                <span class="g-n">{n(i)}</span>
+                {item.kind && <span class="g-mix-kind">{item.kind}</span>}
+                {item.meta && (
+                  <time class="g-meta" datetime={item.datetime}>
+                    {item.meta}
+                  </time>
+                )}
+              </span>
+              <span class="g-mix-main">
+                <span class="g-mix-t">
+                  <Markers pick={item.pick} isNew={item.isNew} pickLabel={item.pickLabel} />
+                  {item.titleCorrection ? (
+                    <span class="m-corr">
+                      <s>{item.title}</s>
+                      <span class="m-corr-new">{item.titleCorrection}</span>
+                    </span>
+                  ) : (
+                    item.title
+                  )}
+                </span>
+                {item.tags && item.tags.length > 0 && (
+                  <span class="g-tags">
+                    {item.tags.map((tag) => (
+                      <span class="g-tag">
+                        <span class="g-sq" aria-hidden="true" />
+                        {tag}
+                      </span>
+                    ))}
+                  </span>
+                )}
+              </span>
+              <span class="g-mix-side">
+                {item.image ? (
+                  <span class="g-mix-img">
+                    <img src={item.image} srcset={imageSrcset(item.image)} sizes="(max-width: 760px) 40vw, 12vw" alt="" loading="lazy" decoding="async" />
+                  </span>
+                ) : (
+                  item.description && <span class="g-desc">{item.description}</span>
+                )}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     )
   }
 

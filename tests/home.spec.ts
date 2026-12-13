@@ -42,6 +42,24 @@ test.describe("home blocks", () => {
     expect(blocks.map((b) => b.path)).toEqual(["/projects"]);
   });
 
+  test("sections in a row with Mezcla share one block", () => {
+    const blocks = homeBlocks([
+      section("/blog", { homeFormat: "mix", homeTitle: "Lo último", homeLink: "Todos los artículos" }),
+      section("/projects", { homeFormat: "mix", homeCount: 2, homeLink: "Todos los proyectos" }),
+      section("/work"),
+    ]);
+    expect(blocks.map((b) => b.path)).toEqual(["/blog", "/work"]);
+    expect(blocks[0]).toMatchObject({
+      title: "Lo último",
+      format: "mix",
+      count: 5,
+      parts: [
+        { path: "/blog", link: "Todos los artículos", count: 3 },
+        { path: "/projects", link: "Todos los proyectos", count: 2 },
+      ],
+    });
+  });
+
   test("without Notion the home keeps blog, projects and work", () => {
     expect(homeBlocks([]).map((b) => b.path)).toEqual(["/blog", "/projects", "/work"]);
   });

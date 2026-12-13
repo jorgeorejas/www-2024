@@ -20,7 +20,7 @@ import { getLiveCollection, getLiveEntry } from "astro:content";
 const sections = Astro.locals.sections ?? [];
 const home = sections.find((s) => s.path === "/");
 const blocks = homeBlocks(sections);
-const has = (path: string) => blocks.some((b) => b.path === path);
+const has = (path: string) => blocks.some((b) => b.path === path || b.parts?.some((p) => p.path === path));
 const none = Promise.resolve({ entries: [], error: undefined });
 
 const [blog, projects, work, recipes] = await Promise.all([
@@ -67,6 +67,8 @@ const itemsFor: Record<string, () => GridItem[]> = {
       href: `/blog/${post.id}`,
       title: post.data.title,
       titleCorrection: post.data.titleCorrection,
+      kind: "Artículo",
+      date: post.data.date,
       meta: formatShortDate(post.data.date),
       datetime: post.data.date.toISOString(),
       description: post.data.description,
@@ -79,6 +81,8 @@ const itemsFor: Record<string, () => GridItem[]> = {
       href: `/projects/${project.id}`,
       title: project.data.title,
       titleCorrection: project.data.titleCorrection,
+      kind: "Proyecto",
+      date: project.data.date,
       meta: formatYear(project.data.date),
       description: project.data.description,
       image: project.data.image,
@@ -91,6 +95,8 @@ const itemsFor: Record<string, () => GridItem[]> = {
       .map((job) => ({
         href: `/work/${job.slug}`,
         title: job.name,
+        kind: "Trabajo",
+        date: job.startDate,
         meta: years(job.startDate, job.endDate),
         description: job.positions[0]?.title,
       })),
@@ -98,6 +104,8 @@ const itemsFor: Record<string, () => GridItem[]> = {
     (recipes.entries ?? []).map((recipe) => ({
       href: `/cocina/${recipe.id}`,
       title: recipe.data.title,
+      kind: "Receta",
+      date: recipe.data.date,
       meta: formatMinutes(totalMinutes(recipe.data)),
       description: recipe.data.description,
       image: recipe.data.image,
@@ -135,7 +143,12 @@ const personSchema = generatePersonSchema(Astro.site!.toString());
 
   {
     blocks.map((block) => {
-      let items = itemsFor[block.path]?.() ?? [];
+      let items = block.parts
+        ? // Mezcla: each section's latest, then all of them by date
+          block.parts
+            .flatMap((part) => (itemsFor[part.path]?.() ?? []).slice(0, part.count))
+            .sort((a, b) => (b.date?.valueOf() ?? 0) - (a.date?.valueOf() ?? 0))
+        : (itemsFor[block.path]?.() ?? []);
       // A strip of photos shows the entries that have one first
       if (block.format === "photos") items = [...items.filter((i) => i.image), ...items.filter((i) => !i.image)];
       items = items.slice(0, block.count);

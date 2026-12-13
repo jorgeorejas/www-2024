@@ -2294,3 +2294,112 @@ body.grid-ui {
     hyphens: manual;
   }
 }
+
+/* mix: several sections in one index. The intro sits on the left, sticky,
+   and each entry is a row over the other three columns */
+.grid-ui .g-block--mix .g-head {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 72px;
+  align-self: start;
+  gap: 14px;
+}
+.grid-ui .g-block--mix .g-phrase {
+  font-size: clamp(22px, 1.9vw, 30px);
+  margin-bottom: 8px;
+}
+.grid-ui .g-mix {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--g-line);
+}
+.grid-ui .g-mix a {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  padding-block: 22px 26px;
+  border-bottom: 1px solid var(--g-line);
+}
+.grid-ui .g-mix a:hover {
+  background: rgb(16 15 15 / 0.025);
+}
+.grid-ui .g-mix a > span {
+  padding-inline: 8px;
+}
+.grid-ui .g-mix-k {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-top: 6px;
+}
+.grid-ui .g-mix-kind {
+  font-size: var(--text-meta);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-signal-ink);
+}
+.grid-ui .g-mix-main {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.grid-ui .g-mix-t {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: clamp(20px, 1.9vw, 28px);
+  line-height: 1.08;
+  text-wrap: pretty;
+}
+.grid-ui a:hover .g-mix-t {
+  text-decoration: underline;
+  text-decoration-color: var(--color-pen);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.grid-ui .g-mix-side {
+  padding-top: 4px;
+}
+.grid-ui .g-mix-img {
+  display: block;
+  width: 56%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-flexoki-base-50);
+}
+.grid-ui .g-mix-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 760px) {
+  .grid-ui .g-block--mix .g-head {
+    grid-column: 1 / -1;
+    position: static;
+  }
+  .grid-ui .g-mix {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .grid-ui .g-mix a {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .grid-ui .g-mix-k {
+    padding-top: 0;
+  }
+  .grid-ui .g-mix-img {
+    width: 40%;
+  }
+}
+.grid-ui .g-mix .g-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+}
