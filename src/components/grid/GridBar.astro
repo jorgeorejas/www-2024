@@ -1,0 +1,50 @@
+---
+/*
+ * The bar on top of grid pages: the name in the first column, on grey, and the
+ * numbered sections spread over the other three. The current one gets the
+ * orange square. On phones the sections scroll sideways under the name.
+ */
+import { SITE } from "@consts";
+import { navKeyFor, orderedNav, type NavKey } from "@components/margin/nav";
+
+type Props = { current?: NavKey | null };
+
+const { current } = Astro.props;
+const active = current === undefined ? navKeyFor(Astro.url.pathname) : current;
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const items = orderedNav(Astro.locals.sections ?? []);
+
+// Three columns, the extra ones go to the last: 7 → 2, 2, 3
+const base = Math.floor(items.length / 3);
+const extra = items.length % 3;
+const sizes = [0, 1, 2].map((i) => base + (i >= 3 - extra ? 1 : 0));
+const columns = sizes.map((size, i) => {
+  const start = sizes.slice(0, i).reduce((a, b) => a + b, 0);
+  return items.slice(start, start + size);
+});
+---
+
+<header class="g-bar">
+  <div class="g">
+    <a class="g-bar-me" href="/">{SITE.NAME}</a>
+    <nav class="g-bar-nav" aria-label="Secciones">
+      {
+        columns.map((column) => (
+          <ul>
+            {column.map((item) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={item.key === active ? (path === item.href ? "page" : "true") : undefined}
+                >
+                  {item.key === active ? <span class="g-sq" aria-hidden="true" /> : <span class="g-n">{item.n}</span>}
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))
+      }
+    </nav>
+  </div>
+</header>

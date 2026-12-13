@@ -1,41 +1,41 @@
 ---
 import { AnimatedSignature } from "@components/AnimatedSignature";
-import ContentBlock from "@components/ContentBlock.astro";
-import Legend from "@components/margin/Legend.astro";
-import ListRow from "@components/margin/ListRow.astro";
-import MarginPage from "@components/margin/MarginPage.astro";
-import NowPlayingMini from "@components/margin/NowPlayingMini.astro";
-import Row from "@components/margin/Row.astro";
-import SectionHead from "@components/margin/SectionHead.astro";
-import { HOME, SITE, SITE_ES } from "@consts";
+import GridBlock, { type GridItem } from "@components/grid/GridBlock.astro";
+import GridHero from "@components/grid/GridHero.astro";
+import GridPage from "@components/grid/GridPage.astro";
+import { HOME, SITE_ES } from "@consts";
 import { cachePage } from "@lib/cache-headers";
 import { formatMinutes, totalMinutes } from "@lib/cocina";
+import { homeBlocks, runsToHtml } from "@lib/home";
 import { generatePersonSchema } from "@lib/seo-utils";
-import { formatYear, isNew, processWorkEntry } from "@lib/utils";
-import { getLiveCollection } from "astro:content";
+import { formatShortDate, formatYear, isNew, PRESENT_LABEL, processWorkEntry } from "@lib/utils";
+import { getLiveCollection, getLiveEntry } from "astro:content";
 
-// Which blocks show on the home page, in which order and with which titles,
-// comes from the "Secciones" database in Notion (En inicio, Orden…)
+/*
+ * The home page in the grid design. What shows, in which order and how comes
+ * from Notion: "Ajustes" (name, facts under it), the Inicio blocks (the bio) and
+ * "Secciones" (En inicio, Orden, Formato en inicio, Título/Frase/Enlace en
+ * inicio, Elementos en inicio). See lib/home.ts.
+ */
 const sections = Astro.locals.sections ?? [];
 const home = sections.find((s) => s.path === "/");
-const homeSections = sections.filter((s) => s.onHome);
+const blocks = homeBlocks(sections);
+const has = (path: string) => blocks.some((b) => b.path === path);
+const none = Promise.resolve({ entries: [], error: undefined });
 
-const [blog, projects, work, recipes, blocks] = await Promise.all([
-  getLiveCollection("blog"),
-  getLiveCollection("projects"),
-  getLiveCollection("work"),
-  homeSections.some((s) => s.path === "/cocina")
-    ? getLiveCollection("recipes")
-    : Promise.resolve({ entries: [], error: undefined }),
-  getLiveCollection("blocks"),
+const [blog, projects, work, recipes] = await Promise.all([
+  has("/blog") ? getLiveCollection("blog") : none,
+  has("/projects") ? getLiveCollection("projects") : none,
+  has("/work") ? getLiveCollection("work") : none,
+  has("/cocina") ? getLiveCollection("recipes") : none,
 ]);
 cachePage(
   Astro.response,
   ["blog", "projects", "work", "recipes"],
-  blog.error ?? projects.error ?? work.error ?? recipes.error ?? blocks.error,
+  blog.error ?? projects.error ?? work.error ?? recipes.error,
 );
 
-const games = [
+const games: GridItem[] = [
   {
     title: "Solitario Klondike",
     description: "El solitario de toda la vida, con modo fácil (1 carta) y difícil (3 cartas).",
@@ -53,150 +53,93 @@ const games = [
   },
 ];
 
-const count = (path: string, fallback: number) =>
-  sections.find((s) => s.path === path)?.homeCount ?? fallback;
+/** "2024 – actualidad", "2022 – 2024", or one year when it started and ended the same year */
+const years = (start: Date, end: Date | string) => {
+  const from = formatYear(start);
+  const to = end instanceof Date ? formatYear(end) : PRESENT_LABEL;
+  return from === to ? from : `${from} – ${to}`;
+};
 
-const posts = (blog.entries ?? []).slice(0, count("/blog", SITE.NUM_POSTS_ON_HOMEPAGE));
-const recentProjects = (projects.entries ?? []).slice(0, count("/projects", SITE.NUM_PROJECTS_ON_HOMEPAGE));
-const processedWork = (work.entries ?? [])
-  .slice(0, count("/work", SITE.NUM_WORKS_ON_HOMEPAGE))
-  .map((entry) => processWorkEntry({ id: entry.id, data: entry.data, body: entry.data.body }));
-const homeGames = games.slice(0, count("/games", SITE.NUM_GAMES_ON_HOMEPAGE));
-const homeRecipes = (recipes.entries ?? []).slice(0, count("/cocina", 3));
-
-type HomeSection = { path: string; title: string; link?: string };
-
-// Without Notion sections (first run, or Notion down) show the classic layout
-const layout: HomeSection[] = homeSections.length
-  ? homeSections.map((s) => ({ path: s.path, title: s.homeTitle ?? s.title ?? s.name, link: s.homeLink }))
-  : [
-      { path: "/blog", title: "Lo último que escribí", link: "Ver todos los posts" },
-      { path: "/projects", title: "Últimos proyectos", link: "Ver todos los proyectos" },
-      { path: "/work", title: "Dónde trabajé", link: "Ver toda la trayectoria" },
-    ];
+// Every section as the same kind of item, so any of them can take any format
+const itemsFor: Record<string, () => GridItem[]> = {
+  "/blog": () =>
+    (blog.entries ?? []).map((post) => ({
+      href: `/blog/${post.id}`,
+      title: post.data.title,
+      titleCorrection: post.data.titleCorrection,
+      meta: formatShortDate(post.data.date),
+      datetime: post.data.date.toISOString(),
+      description: post.data.description,
+      pick: post.data.pick,
+      isNew: isNew(post.data.date),
+      tags: post.data.topics,
+    })),
+  "/projects": () =>
+    (projects.entries ?? []).map((project) => ({
+      href: `/projects/${project.id}`,
+      title: project.data.title,
+      titleCorrection: project.data.titleCorrection,
+      meta: formatYear(project.data.date),
+      description: project.data.description,
+      image: project.data.image,
+      pick: project.data.pick,
+      isNew: isNew(project.data.date),
+    })),
+  "/work": () =>
+    (work.entries ?? [])
+      .map((entry) => processWorkEntry({ id: entry.id, data: entry.data, body: entry.data.body }))
+      .map((job) => ({
+        href: `/work/${job.slug}`,
+        title: job.name,
+        meta: years(job.startDate, job.endDate),
+        description: job.positions[0]?.title,
+      })),
+  "/cocina": () =>
+    (recipes.entries ?? []).map((recipe) => ({
+      href: `/cocina/${recipe.id}`,
+      title: recipe.data.title,
+      meta: formatMinutes(totalMinutes(recipe.data)),
+      description: recipe.data.description,
+      image: recipe.data.image,
+      pick: recipe.data.pick,
+      pickLabel: "la favorita",
+    })),
+  "/games": () => games,
+};
 
 const headingId = (path: string) => `home-${path.replace(/[^a-z0-9]+/gi, "") || "section"}`;
 
-const bioBlocks = (home?.blocks.length ? home.blocks : ["bio"]).filter((slug) => slug !== "now");
-
-const postsHaveMarkers = posts.some((p) => p.data.pick || isNew(p.data.date));
-const projectsHaveMarkers = recentProjects.some((p) => p.data.pick || isNew(p.data.date));
-const recipesHavePick = homeRecipes.some((r) => r.data.pick);
-
-/** "2024 – hoy", "2022 – 2024", or one year when it started and ended the same year */
-const years = (start: Date, end: Date | string) => {
-  const from = formatYear(start);
-  const to = end instanceof Date ? formatYear(end) : "hoy";
-  return from === to ? from : `${from} – ${to}`;
-};
+// The bio from Notion (Inicio → Bloques), justified; while it's empty, the big
+// phrase from Ajustes → Frase de portada
+const bioSlugs = (home?.blocks.length ? home.blocks : ["bio"]).filter((slug) => slug !== "now");
+const bio = (await Promise.all(bioSlugs.map((id) => getLiveEntry("blocks", { id }))))
+  .map(({ entry }) => entry?.rendered?.html ?? "")
+  .join("");
+const phrase = !bio && SITE_ES.TAGLINE_RUNS.length ? runsToHtml(SITE_ES.TAGLINE_RUNS) : "";
 
 const personSchema = generatePersonSchema(Astro.site!.toString());
 ---
 
-<MarginPage
-  title={HOME.TITLE}
-  description={HOME.DESCRIPTION}
-  type="profile"
-  structuredData={personSchema}
-  footerNowPlaying={false}
-  nameAsHeading
->
-  <div slot="intro" class="mt-[54px]">
-    {SITE_ES.TAGLINE && <p class="m-tagline">{SITE_ES.TAGLINE}</p>}
-    <div class="m-prose">
-      {bioBlocks.map((slug) => <ContentBlock slug={slug} as="none" />)}
+<GridPage title={HOME.TITLE} description={HOME.DESCRIPTION} type="profile" structuredData={personSchema}>
+  <GridHero />
+
+  <section class="g g-say" aria-label={home?.homeTitle || "Sobre mí"}>
+    {home?.homeTitle && <p class="g-lbl">{home.homeTitle}</p>}
+    {
+      bio ? <div class="g-say-bio" set:html={bio} /> : phrase && <p class="g-say-t" set:html={phrase} />
+    }
+    <div class="g-say-sig">
+      <AnimatedSignature client:visible tone="pen" className="h-[54px] w-33" aria-hidden="true" />
     </div>
-    <NowPlayingMini class="mt-4.5" />
-    <AnimatedSignature client:visible tone="pen" className="mt-(--g) h-[54px] w-33" aria-hidden="true" />
-  </div>
+  </section>
 
   {
-    layout.map((section) => (
-      <Row as="section" aria-labelledby={headingId(section.path)}>
-        <SectionHead
-          id={headingId(section.path)}
-          title={section.title}
-          href={section.path}
-          linkLabel={section.link}
-        />
-
-        {section.path === "/blog" && (
-          <>
-            <ul class="m-list">
-              {posts.map((post) => (
-                <ListRow
-                  href={`/blog/${post.id}`}
-                  title={post.data.title}
-                  titleCorrection={post.data.titleCorrection}
-                  date={post.data.date}
-                  description={post.data.description}
-                  pick={post.data.pick}
-                  isNew={isNew(post.data.date)}
-                />
-              ))}
-            </ul>
-            {postsHaveMarkers && <Legend />}
-          </>
-        )}
-
-        {section.path === "/projects" && (
-          <>
-            <ul class="m-list">
-              {recentProjects.map((project) => (
-                <ListRow
-                  href={`/projects/${project.id}`}
-                  title={project.data.title}
-                  titleCorrection={project.data.titleCorrection}
-                  value={formatYear(project.data.date)}
-                  description={project.data.description}
-                  pick={project.data.pick}
-                  isNew={isNew(project.data.date)}
-                />
-              ))}
-            </ul>
-            {projectsHaveMarkers && <Legend />}
-          </>
-        )}
-
-        {section.path === "/work" && (
-          <ul class="m-list">
-            {processedWork.map((job) => (
-              <ListRow
-                href={`/work/${job.slug}`}
-                title={job.name}
-                value={years(job.startDate, job.endDate)}
-                description={job.positions[0]?.title}
-              />
-            ))}
-          </ul>
-        )}
-
-        {section.path === "/cocina" && (
-          <>
-            <ul class="m-list">
-              {homeRecipes.map((recipe) => (
-                <ListRow
-                  href={`/cocina/${recipe.id}`}
-                  title={recipe.data.title}
-                  value={formatMinutes(totalMinutes(recipe.data))}
-                  description={recipe.data.description}
-                  pick={recipe.data.pick}
-                  pickLabel="la favorita"
-                />
-              ))}
-            </ul>
-            {recipesHavePick && <Legend text="◆ la favorita" />}
-          </>
-        )}
-
-        {section.path === "/games" && (
-          <ul class="m-list">
-            {homeGames.map((game) => (
-              <ListRow href={game.href} title={game.title} description={game.description} />
-            ))}
-          </ul>
-        )}
-      </Row>
-    ))
+    blocks.map((block) => {
+      let items = itemsFor[block.path]?.() ?? [];
+      // A strip of photos shows the entries that have one first
+      if (block.format === "photos") items = [...items.filter((i) => i.image), ...items.filter((i) => !i.image)];
+      items = items.slice(0, block.count);
+      return items.length ? <GridBlock block={block} items={items} id={headingId(block.path)} /> : null;
+    })
   }
-</MarginPage>
+</GridPage>

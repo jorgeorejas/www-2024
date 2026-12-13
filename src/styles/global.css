@@ -1764,3 +1764,533 @@ body.margin-ui .m-more-t {
   font-size: 16px;
   letter-spacing: -0.01em;
 }
+
+/* ==========================================================================
+   Retícula
+   The home after anuchome.com (picked 2026-12-13): four columns ruled from
+   top to bottom, the name in a grey cell and the sections in a bar on top,
+   the name huge and fitted to the rules, one big line in Unbounded, and each
+   Notion section in the format "Formato en inicio" gives it. Unbounded for
+   titles, Ioskeley Mono for the rest, Flexoki paper, an orange square for
+   "current". Below 760px: two columns.
+   ========================================================================== */
+body.grid-ui {
+  --g-gut: 8px;
+  --g-line: rgb(16 15 15 / 0.09);
+  --g-grey: #efeee8;
+  --g-gap: clamp(96px, 16vh, 180px);
+  background: var(--color-flexoki-paper);
+}
+.grid-ui .g {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding-inline: var(--g-gut);
+}
+/* the column rules: a 1px line at each column edge, drawn on the content
+   itself so they run from the bar to the bottom of the page */
+.grid-ui :is(.g-main, .g-foot, .g-block--stair) {
+  --g-col: calc((100% - 2 * var(--g-gut)) / 4);
+  background-image:
+    linear-gradient(var(--g-line), var(--g-line)), linear-gradient(var(--g-line), var(--g-line)),
+    linear-gradient(var(--g-line), var(--g-line)), linear-gradient(var(--g-line), var(--g-line)),
+    linear-gradient(var(--g-line), var(--g-line));
+  background-size: 1px 100%;
+  background-repeat: no-repeat;
+  background-position:
+    var(--g-gut) 0,
+    calc(var(--g-gut) + var(--g-col)) 0,
+    calc(var(--g-gut) + 2 * var(--g-col)) 0,
+    calc(var(--g-gut) + 3 * var(--g-col)) 0,
+    calc(100% - var(--g-gut)) 0;
+}
+.grid-ui .g-main,
+.grid-ui .g-foot {
+  position: relative;
+  z-index: 1;
+}
+.grid-ui .g-sq {
+  display: inline-block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  background: var(--color-signal);
+}
+.grid-ui .g-lbl {
+  margin: 0;
+  font: 400 var(--text-meta) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-mute);
+}
+.grid-ui .g-meta,
+.grid-ui .g-n {
+  white-space: nowrap;
+  font-size: var(--text-meta);
+  color: var(--color-mute);
+  font-variant-numeric: tabular-nums;
+}
+.grid-ui .g-desc {
+  display: block;
+  color: var(--color-mute-ink);
+  max-width: 34ch;
+}
+.grid-ui :is(.g-name, .g-say-t, .g-phrase, .g-col-txt, .g-col-t, .g-stair-t, .g-list-t, .g-photo-cap > span:first-child, .g-bar-me) {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.grid-ui .g-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-meta);
+  color: var(--color-flexoki-ink);
+}
+.grid-ui a:hover :is(.g-col-t, .g-stair-t, .g-list-t),
+.grid-ui .g-go:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--color-pen);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+/* bar */
+.grid-ui .g-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: var(--color-flexoki-paper);
+  border-bottom: 1px solid var(--g-line);
+}
+.grid-ui .g-bar-me {
+  display: flex;
+  align-items: center;
+  padding: 10px 8px;
+  background: var(--g-grey);
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.grid-ui .g-bar-nav {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.grid-ui .g-bar-nav ul {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 10px 8px;
+  list-style: none;
+  font-size: 13px;
+}
+.grid-ui .g-bar-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+.grid-ui .g-bar-nav a:hover {
+  color: var(--color-signal-ink);
+}
+.grid-ui .g-bar-nav [aria-current] {
+  color: var(--color-signal-ink);
+}
+
+/* name */
+.grid-ui .g-hero {
+  padding-top: 18px;
+}
+.grid-ui .g-name {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.grid-ui .g-name-l {
+  display: block;
+  padding-inline: 8px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.grid-ui .g-name-l > span {
+  display: inline-block;
+}
+.grid-ui .g-name-l--2 {
+  grid-column: 1 / 3;
+}
+.grid-ui .g-name-l--4 {
+  grid-column: 1 / -1;
+  margin-top: 0.06em;
+}
+.grid-ui .g-facts {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding: 3.2vw 0 0;
+  list-style: none;
+  font-size: 13px;
+}
+.grid-ui .g-facts li {
+  padding-inline: 8px;
+}
+
+/* the big line */
+.grid-ui .g-say {
+  padding-block: var(--g-gap);
+}
+.grid-ui .g-say > * {
+  grid-column: 2 / -1;
+  padding-inline: 8px;
+}
+.grid-ui .g-say .g-lbl {
+  margin-bottom: clamp(32px, 7vh, 72px);
+}
+.grid-ui .g-say-t {
+  max-width: 22ch;
+  margin: 0;
+  font-size: clamp(28px, 3.6vw, 54px);
+  line-height: 1.1;
+  text-wrap: pretty;
+}
+/* the bio: a justified block of mono across two columns */
+.grid-ui .g-say > .g-say-bio {
+  grid-column: 2 / 4;
+}
+.grid-ui .g-say-bio p {
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 20px);
+  line-height: 1.55;
+  text-align: justify;
+  text-align-last: left;
+  hyphens: auto;
+  color: var(--color-flexoki-ink);
+}
+.grid-ui .g-say-bio p + p {
+  margin-top: 1em;
+}
+.grid-ui .g-say-bio a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-pen);
+  text-underline-offset: 3px;
+}
+.grid-ui .g-say-sig {
+  margin-top: 28px;
+}
+
+/* every block */
+.grid-ui .g-block {
+  padding-bottom: var(--g-gap);
+}
+.grid-ui .g-head {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 0 8px clamp(32px, 7vh, 72px);
+}
+.grid-ui .g-phrase {
+  max-width: 24ch;
+  margin: 0;
+  font-size: clamp(24px, 2.8vw, 42px);
+  line-height: 1.1;
+  text-wrap: pretty;
+}
+
+/* columns: 01 · 02 · 03 from the second column */
+.grid-ui .g-cols {
+  grid-column: 2 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  row-gap: 56px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grid-ui .g-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-inline: 8px;
+}
+.grid-ui .g-col-img {
+  display: block;
+  width: 76%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--color-flexoki-base-50);
+}
+.grid-ui .g-col-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.grid-ui .g-col-txt {
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  font-size: clamp(16px, 1.5vw, 22px);
+  line-height: 1.08;
+  background: var(--g-grey);
+  color: var(--color-flexoki-ink);
+  overflow-wrap: anywhere;
+}
+.grid-ui .g-col-txt--ink {
+  background: var(--color-flexoki-ink);
+  color: var(--color-flexoki-paper);
+}
+.grid-ui .g-col-t {
+  font-size: 17px;
+  line-height: 1.2;
+}
+
+/* photos: a strip across the four columns */
+.grid-ui .g-photos {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grid-ui .g-photos a {
+  display: block;
+  padding-inline: 5px 4px;
+}
+.grid-ui .g-photo {
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--color-flexoki-base-50);
+}
+.grid-ui .g-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .grid-ui .g-photo img {
+    transition: transform 0.5s ease-out;
+  }
+  .grid-ui .g-photos a:hover img {
+    transform: scale(1.03);
+  }
+}
+.grid-ui .g-photo-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 4px 0;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+/* stair: a grey band, the intro in the first column and each entry one
+   column further and one row lower over the other three */
+.grid-ui .g-block--stair {
+  margin-bottom: var(--g-gap);
+  padding-block: clamp(40px, 7vh, 72px) 10vh;
+  background-color: var(--g-grey);
+}
+.grid-ui .g-block--stair .g-head {
+  grid-column: 1;
+  grid-row: 1 / span 6;
+  align-self: start;
+  position: sticky;
+  top: 72px;
+  padding-bottom: 24px;
+}
+.grid-ui .g-block--stair .g-phrase {
+  font-size: clamp(22px, 1.9vw, 30px);
+}
+.grid-ui .g-intro {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--color-mute-ink);
+  text-wrap: pretty;
+}
+.grid-ui .g-stair {
+  display: contents;
+}
+.grid-ui .g-stair li {
+  grid-column: var(--c);
+  grid-row: var(--r);
+  list-style: none;
+  border-bottom: 1px solid rgb(16 15 15 / 0.08);
+}
+.grid-ui .g-stair a {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 8px 28px;
+}
+.grid-ui .g-stair a:hover {
+  background: rgb(16 15 15 / 0.03);
+}
+.grid-ui .g-stair-t {
+  font-size: clamp(26px, 2.6vw, 40px);
+  line-height: 1.05;
+}
+
+/* list: the phrase on the left, the entries in the last column */
+.grid-ui .g-block--list .g-phrase {
+  font-size: clamp(22px, 1.9vw, 30px);
+}
+.grid-ui .g-block--list .g-head {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 72px;
+  align-self: start;
+}
+.grid-ui .g-list {
+  grid-column: 4;
+  grid-row: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grid-ui .g-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 16px 28px;
+  border-bottom: 1px solid var(--g-line);
+}
+.grid-ui .g-list li:first-child a {
+  background: var(--g-grey);
+}
+.grid-ui .g-list a:hover {
+  background: var(--color-flexoki-base-50);
+}
+.grid-ui .g-list-t {
+  font-size: clamp(20px, 1.9vw, 28px);
+  line-height: 1.08;
+}
+.grid-ui .g-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.grid-ui .g-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 8px;
+  background: #f8e5d6;
+  color: var(--color-signal-ink);
+  font-size: var(--text-mark);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.grid-ui .g-tag .g-sq {
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+}
+
+/* footer */
+.grid-ui .g-foot {
+  border-top: 1px solid var(--g-line);
+  background-color: var(--color-flexoki-paper);
+}
+.grid-ui .g-foot-c {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 22px 8px 40px;
+  font-size: 13px;
+}
+.grid-ui .g-foot-c ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.grid-ui .g-foot-c a:hover {
+  color: var(--color-signal-ink);
+}
+
+/* phones: two columns */
+@media (max-width: 760px) {
+  .grid-ui .g,
+  .grid-ui .g-photos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .grid-ui :is(.g-main, .g-foot, .g-block--stair) {
+    --g-col: calc((100% - 2 * var(--g-gut)) / 2);
+    background-position:
+      var(--g-gut) 0,
+      calc(var(--g-gut) + var(--g-col)) 0,
+      calc(100% - var(--g-gut)) 0,
+      -9px 0,
+      -9px 0;
+  }
+  .grid-ui .g-bar .g {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: 0;
+  }
+  .grid-ui .g-bar-me {
+    padding-inline: calc(8px + var(--g-gut));
+  }
+  .grid-ui .g-bar-nav {
+    grid-column: 1;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .grid-ui .g-bar-nav ul {
+    flex: none;
+    padding-inline: calc(8px + var(--g-gut)) 0;
+  }
+  .grid-ui .g-name-l--2,
+  .grid-ui .g-name-l--4 {
+    grid-column: 1 / -1;
+  }
+  .grid-ui .g-facts li:nth-child(n + 3) {
+    margin-top: 6px;
+  }
+  .grid-ui :is(.g-say > *, .g-head, .g-cols, .g-block--list .g-head, .g-list) {
+    grid-column: 1 / -1;
+  }
+  .grid-ui .g-block--list .g-head {
+    position: static;
+  }
+  .grid-ui .g-list {
+    grid-row: 2;
+  }
+  .grid-ui .g-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .grid-ui .g-col-img {
+    width: 60%;
+  }
+  .grid-ui .g-col-txt {
+    font-size: 14px;
+    overflow-wrap: normal;
+  }
+  .grid-ui .g-block--stair .g-head {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    position: static;
+  }
+  .grid-ui .g-stair li {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .grid-ui .g-photos li:nth-child(n + 5) {
+    display: none;
+  }
+  .grid-ui .g-say-bio p {
+    text-align: left;
+    hyphens: manual;
+  }
+}

@@ -3,6 +3,9 @@ import type { NotionFile, NotionPage, RichText } from "./client";
 export const plainText = (rt: RichText | undefined) =>
   (rt ?? []).map((t) => t.plain_text).join("").trim();
 
+/** A piece of a short text with its Notion formatting (the home phrase keeps its italics) */
+export type TextRun = { text: string; italic: boolean; bold: boolean };
+
 /**
  * Typed readers for a page's properties, by the property names used in
  * Notion. Missing or empty values come back as undefined.
@@ -21,6 +24,14 @@ export function readProperties(page: NotionPage) {
       if (!prop) return undefined;
       const value = plainText((prop.rich_text ?? prop.title) as RichText);
       return value || undefined;
+    },
+    /** Like text(), keeping where it's in italic or bold */
+    runs(name: string): TextRun[] {
+      const prop = get(name);
+      const rich = ((prop?.rich_text ?? prop?.title) ?? []) as RichText;
+      return rich
+        .map((t) => ({ text: t.plain_text, italic: t.annotations.italic, bold: t.annotations.bold }))
+        .filter((t) => t.text);
     },
     number(name: string): number | undefined {
       const value = get(name)?.number;

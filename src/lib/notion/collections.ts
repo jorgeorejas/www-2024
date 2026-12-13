@@ -5,7 +5,7 @@ import { DATABASES } from "./databases";
 import { coverBlockId, firstImageBlock, pageImage, blockImage } from "./images";
 import { imageSizes } from "./image-size";
 import { blocksToMarkdown, blocksToPlainText } from "./markdown";
-import { pageEmoji, readProperties, slugify } from "./properties";
+import { pageEmoji, readProperties, slugify, type TextRun } from "./properties";
 import {
   ingredientLines,
   ingredientsToMarkdown,
@@ -89,6 +89,8 @@ export type BlogPost = {
   pick: boolean;
   /** Hand note shown in the margin: optional text "Nota al margen" */
   note?: string;
+  /** "Temas": the tags shown under the title on the home page */
+  topics: string[];
   editedAt: Date;
 };
 
@@ -111,6 +113,7 @@ export async function blogPosts() {
         projects: p.relation("Proyectos").flatMap((id) => projectSlug.get(id) ?? []),
         pick: p.checkbox("Destacado"),
         note: p.text("Nota al margen"),
+        topics: p.multiSelect("Temas"),
         editedAt: new Date(page.last_edited_time),
       };
       return { id: slugOf(page), page, data };
@@ -448,10 +451,24 @@ export type Section = {
   homeTitle?: string;
   homeLink?: string;
   homeCount?: number;
+  /** "Formato en inicio": how the block looks on the home page */
+  homeFormat?: HomeFormat;
+  /** "Frase en inicio": the big line over the block */
+  homePhrase?: string;
   order: number;
   lang: "en" | "es";
   /** Slugs of the text blocks shown in this section */
   blocks: string[];
+};
+
+export type HomeFormat = "columns" | "photos" | "stair" | "list" | "none";
+
+const HOME_FORMATS: Record<string, HomeFormat> = {
+  Columnas: "columns",
+  Fotos: "photos",
+  Escalera: "stair",
+  Lista: "list",
+  Ninguno: "none",
 };
 
 export async function sections() {
@@ -471,6 +488,8 @@ export async function sections() {
         homeTitle: p.text("Título en inicio"),
         homeLink: p.text("Enlace en inicio"),
         homeCount: p.number("Elementos en inicio"),
+        homeFormat: HOME_FORMATS[p.select("Formato en inicio") ?? ""],
+        homePhrase: p.text("Frase en inicio"),
         order: p.number("Orden") ?? 99,
         // Spanish unless the section says otherwise ("Inglés")
         lang: p.select("Idioma") === "Inglés" ? "en" : "es",
@@ -481,7 +500,14 @@ export async function sections() {
     .sort((a, b) => a.data.order - b.data.order);
 }
 
-export type Setting = { key: string; value: string; label: string; social: boolean };
+export type Setting = {
+  key: string;
+  value: string;
+  label: string;
+  social: boolean;
+  /** The value with its italics and bold (the home phrase uses them) */
+  runs: TextRun[];
+};
 
 export async function settings() {
   const all = await pages("settings");
@@ -492,7 +518,13 @@ export async function settings() {
     const key = p.text("Clave");
     const value = p.text("Valor");
     if (!key || !value) return [];
-    const data: Setting = { key, value, label: p.title(), social: p.select("Tipo") === "Red social" };
+    const data: Setting = {
+      key,
+      value,
+      label: p.title(),
+      social: p.select("Tipo") === "Red social",
+      runs: p.runs("Valor"),
+    };
     return [{ id: key, page, data }];
   });
 }

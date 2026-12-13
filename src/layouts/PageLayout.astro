@@ -1,6 +1,7 @@
 ---
 import Head from "@components/Head.astro";
 import Footer from "@components/Footer.astro";
+import GridFooter from "@components/grid/GridFooter.astro";
 import MarginFooter from "@components/margin/MarginFooter.astro";
 import Row from "@components/margin/Row.astro";
 import { SITE } from "@consts";
@@ -24,8 +25,9 @@ type Props = {
   /**
    * "classic": the original single-column layout (Container + Footer), only /cv.
    * "margin": the Margin design grid. Use MarginPage instead of setting this by hand.
+   * "grid": four columns ruled top to bottom, nav in a bar on top (the home). Use GridPage.
    */
-  variant?: "classic" | "margin";
+  variant?: "classic" | "margin" | "grid";
   /** Margin only: show the now-playing line in the footer (home shows it under the bio) */
   footerNowPlaying?: boolean;
 };
@@ -44,6 +46,7 @@ const {
   footerNowPlaying = true,
 } = Astro.props;
 const margin = variant === "margin";
+const grid = variant === "grid";
 
 // ?preview=true (see src/lib/preview.ts): a badge, and a way back out
 const preview = Astro.locals.preview;
@@ -67,7 +70,7 @@ const exitHref = exit.pathname + exit.search + exit.hash;
       locale={lang === "en" ? "en_US" : "es_ES"}
     />
   </head>
-  <body class:list={["relative", { "margin-ui": margin }]}>
+  <body class:list={["relative", { "margin-ui": margin || grid, "grid-ui": grid }]}>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-flexoki-ink focus:text-flexoki-paper focus:font-semibold"
@@ -107,7 +110,12 @@ const exitHref = exit.pathname + exit.search + exit.hash;
       )
     }
     {
-      margin ? (
+      grid ? (
+        <>
+          <slot />
+          <GridFooter lang={lang} />
+        </>
+      ) : margin ? (
         <main id="main-content" class="m-main relative">
           <div class="m">
             <slot />

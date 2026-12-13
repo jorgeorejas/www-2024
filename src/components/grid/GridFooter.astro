@@ -1,0 +1,42 @@
+---
+/* Footer of grid pages: one thing per column (email, networks, now playing, llms files) */
+import NowPlayingMini from "@components/margin/NowPlayingMini.astro";
+import { SITE, SOCIALS } from "@consts";
+
+type Props = { lang?: "en" | "es" };
+const es = (Astro.props.lang ?? "es") === "es";
+---
+
+<footer class="g-foot">
+  <div class="g">
+    <div class="g-foot-c">
+      <span class="g-lbl">{es ? "Escríbeme" : "Email"}</span>
+      <a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a>
+    </div>
+    <div class="g-foot-c">
+      <span class="g-lbl">{es ? "Redes" : "Elsewhere"}</span>
+      <ul>
+        {
+          SOCIALS.map((social) => (
+            <li>
+              <a href={social.HREF} target="_blank" rel="noopener noreferrer me" aria-label={`${SITE.NAME} ${es ? "en" : "on"} ${social.NAME}`}>
+                {social.NAME}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="g-foot-c">
+      <span class="g-lbl">{es ? "Escuchando" : "Listening"}</span>
+      <NowPlayingMini />
+    </div>
+    <div class="g-foot-c">
+      <span class="g-lbl">{es ? "Para IA" : "For AI"}</span>
+      <ul>
+        <li><a href="/llms.txt" aria-label={es ? "llms.txt: información básica para IAs" : "llms.txt - Basic information for LLMs"}>llms.txt</a></li>
+        <li><a href="/llms-full.txt" aria-label={es ? "llms-full.txt: información ampliada para IAs" : "llms-full.txt - Extended information for LLMs"}>llms-full.txt</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

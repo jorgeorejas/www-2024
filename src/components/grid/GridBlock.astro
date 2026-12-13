@@ -1,0 +1,158 @@
+---
+/*
+ * One block of the home page in the grid design. Notion's "Formato en inicio"
+ * picks the look, whatever the section:
+ *   columns  01 · 02 · 03 from the second column: image or a square with the title
+ *   photos   a strip of photos across the four columns
+ *   stair    a grey band: the intro in the first column, and each entry one
+ *            column further and one row lower over the other three
+ *   list     the phrase on the left and the entries in the last column
+ */
+import Markers from "@components/margin/Markers.astro";
+import { imageSrcset } from "@lib/notion/images";
+import type { HomeBlock } from "@lib/home";
+
+export type GridItem = {
+  href: string;
+  title: string;
+  titleCorrection?: string;
+  /** Date, year, minutes… */
+  meta?: string;
+  /** datetime for meta, when it's a date */
+  datetime?: string;
+  description?: string;
+  image?: string;
+  pick?: boolean;
+  pickLabel?: string;
+  isNew?: boolean;
+  tags?: string[];
+};
+
+type Props = { block: HomeBlock; items: GridItem[]; id: string };
+
+const { block, items, id } = Astro.props;
+const n = (i: number) => String(i + 1).padStart(2, "0");
+---
+
+<section class:list={["g g-block", `g-block--${block.format}`]} aria-labelledby={id}>
+  <div class="g-head">
+    <h2 class="g-lbl" id={id}>{block.title}</h2>
+    {block.phrase && <p class="g-phrase">{block.phrase}</p>}
+    {block.format === "stair" && block.intro && <p class="g-intro">{block.intro}</p>}
+    {
+      block.link && (
+        <a class="g-go" href={block.path}>
+          <span class="g-sq" aria-hidden="true" />
+          {block.link}
+        </a>
+      )
+    }
+  </div>
+
+  {
+    block.format === "columns" && (
+      <ol class="g-cols">
+        {items.map((item, i) => (
+          <li>
+            <a href={item.href} class="g-col">
+              <span class="g-n">{n(i)}</span>
+              {item.image ? (
+                <span class="g-col-img">
+                  <img src={item.image} srcset={imageSrcset(item.image)} sizes="(max-width: 760px) 60vw, 18vw" alt="" loading="lazy" decoding="async" />
+                </span>
+              ) : (
+                <span class:list={["g-col-img g-col-txt", { "g-col-txt--ink": i % 2 === 1 }]} aria-hidden="true">
+                  {item.title}
+                </span>
+              )}
+              <span class="g-col-t">
+                <Markers pick={item.pick} isNew={item.isNew} pickLabel={item.pickLabel} />
+                {item.title}
+                {item.meta && <span class="g-meta"> · {item.meta}</span>}
+              </span>
+              {item.description && <span class="g-desc">{item.description}</span>}
+            </a>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {
+    block.format === "photos" && (
+      <ul class="g-photos">
+        {items.map((item) => (
+          <li>
+            <a href={item.href}>
+              <span class="g-photo">
+                {item.image ? (
+                  <img src={item.image} srcset={imageSrcset(item.image)} sizes="(max-width: 760px) 50vw, 25vw" alt="" loading="lazy" decoding="async" />
+                ) : (
+                  <span class="block size-full pattern-dots text-flexoki-base-300" />
+                )}
+              </span>
+              <span class="g-photo-cap">
+                <span>
+                  <Markers pick={item.pick} pickLabel={item.pickLabel} />
+                  {item.title}
+                </span>
+                {item.meta && <span class="g-meta">{item.meta}</span>}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    block.format === "stair" && (
+      <ol class="g-stair">
+        {items.map((item, i) => (
+          <li style={`--c:${(i % 3) + 2};--r:${i + 1}`}>
+            <a href={item.href}>
+              {item.meta && <span class="g-meta">{item.meta}</span>}
+              <span class="g-stair-t">{item.title}</span>
+              {item.description && <span class="g-desc">{item.description}</span>}
+            </a>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {
+    block.format === "list" && (
+      <ul class="g-list">
+        {items.map((item) => (
+          <li>
+            <a href={item.href}>
+              {item.meta && <time class="g-meta" datetime={item.datetime}>{item.meta}</time>}
+              <span class="g-list-t">
+                <Markers pick={item.pick} isNew={item.isNew} pickLabel={item.pickLabel} />
+                {item.titleCorrection ? (
+                  <span class="m-corr">
+                    <s>{item.title}</s>
+                    <span class="m-corr-new">{item.titleCorrection}</span>
+                  </span>
+                ) : (
+                  item.title
+                )}
+              </span>
+              {item.tags && item.tags.length > 0 && (
+                <span class="g-tags">
+                  {item.tags.map((tag) => (
+                    <span class="g-tag">
+                      <span class="g-sq" aria-hidden="true" />
+                      {tag}
+                    </span>
+                  ))}
+                </span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</section>

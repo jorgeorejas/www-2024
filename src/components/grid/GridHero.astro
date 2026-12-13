@@ -1,0 +1,51 @@
+---
+/*
+ * The name, huge: the first word across the first two columns and the rest
+ * across all four, each line stretched to start and end on the column rules
+ * (the script measures it; before that, and without JS, a close guess in vw).
+ * Under it, the short facts from Notion's Ajustes, one per column.
+ */
+import { SITE, SITE_ES } from "@consts";
+import { splitName } from "@lib/home";
+
+const [first, rest] = splitName(SITE.NAME);
+const facts = [SITE_ES.POSITION, SITE_ES.LOCATION, SITE_ES.FOCUS].filter(Boolean);
+// A guess at the size that fills the line, in vw: Unbounded bold is about 0.78em a letter
+const guess = (text: string, columns: number) => `${((columns * 24) / (Math.max(text.length, 1) * 0.78)).toFixed(2)}vw`;
+---
+
+<section class="g g-hero" aria-label={SITE.NAME}>
+  <h1 class="g-name">
+    <span class="g-name-l g-name-l--2" style={`font-size:${guess(first, 2)}`}><span>{first}</span></span>
+    {rest && <span class="g-name-l g-name-l--4" style={`font-size:${guess(rest, 4)}`}><span>{rest}</span></span>}
+  </h1>
+  <ul class="g-facts">
+    {facts.map((fact) => <li>{fact}</li>)}
+    <li><a href={`mailto:${SITE.EMAIL}`}>{SITE.EMAIL}</a></li>
+  </ul>
+</section>
+
+<script>
+  // Each line of the name fills its columns exactly, from rule to rule
+  function fit() {
+    for (const line of document.querySelectorAll<HTMLElement>(".g-name-l")) {
+      const text = line.firstElementChild as HTMLElement | null;
+      if (!text) continue;
+      const style = getComputedStyle(line);
+      const room = line.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      line.style.fontSize = "100px";
+      const width = text.getBoundingClientRect().width;
+      if (width > 0 && room > 0) line.style.fontSize = `${((100 * room) / width).toFixed(2)}px`;
+    }
+  }
+  let observer: ResizeObserver | undefined;
+  document.addEventListener("astro:page-load", () => {
+    const hero = document.querySelector(".g-hero");
+    observer?.disconnect();
+    if (!hero) return;
+    fit();
+    document.fonts.ready.then(fit);
+    observer = new ResizeObserver(fit);
+    observer.observe(hero);
+  });
+</script>
