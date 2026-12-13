@@ -1,0 +1,73 @@
+---
+/*
+ * The phone menu (after anuchome.com): a bar fixed at the bottom with the
+ * name on the left and "Menú ■" on the right. Tapping it grows the sections
+ * under the bar, one big row each, and pushes the bar up. The current one sits
+ * on grey with the orange square. Only shown below 760px; GridBar takes over
+ * above that.
+ */
+import { SITE } from "@consts";
+import { navKeyFor, orderedNav, type NavKey } from "@components/margin/nav";
+
+type Props = { current?: NavKey | null };
+
+const { current } = Astro.props;
+const active = current === undefined ? navKeyFor(Astro.url.pathname) : current;
+const path = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const items = orderedNav(Astro.locals.sections ?? []);
+---
+
+<nav class="g-menu" aria-label="Menú">
+  <div class="g-menu-bar">
+    <a class="g-menu-me" href="/">{SITE.NAME}</a>
+    <button class="g-menu-btn" type="button" aria-expanded="false" aria-controls="g-menu-rows">
+      <span class="g-menu-open">Menú</span>
+      <span class="g-menu-close">Cerrar</span>
+      <span class="g-menu-sq" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="g-menu-rows" id="g-menu-rows">
+    <ul inert>
+      {
+        items.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={item.key === active ? (path === item.href ? "page" : "true") : undefined}
+            >
+              <span class="g-n">{item.n}</span>
+              <span class="g-menu-t">{item.label}</span>
+              <span class="g-menu-dot" aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
+
+<script>
+  const menu = document.querySelector<HTMLElement>(".g-menu");
+  const button = menu?.querySelector<HTMLButtonElement>(".g-menu-btn");
+  const list = menu?.querySelector<HTMLUListElement>(".g-menu-rows ul");
+
+  const set = (open: boolean) => {
+    if (!menu || !button || !list) return;
+    menu.toggleAttribute("data-open", open);
+    button.setAttribute("aria-expanded", String(open));
+    list.inert = !open;
+  };
+
+  button?.addEventListener("click", () => set(!menu?.hasAttribute("data-open")));
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu?.hasAttribute("data-open")) {
+      set(false);
+      button?.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (menu?.hasAttribute("data-open") && !menu.contains(event.target as Node)) set(false);
+  });
+  // Coming back with the back button shows the page from the cache, still open
+  window.addEventListener("pageshow", () => set(false));
+</script>
