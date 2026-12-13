@@ -1,6 +1,5 @@
 ---
 import { WISHLIST } from "@consts";
-import { squareSelector } from "@components/margin/classes";
 import { CARD_ARROW_SVG } from "@components/margin/hand-arrow";
 import Legend from "@components/margin/Legend.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
@@ -45,11 +44,11 @@ const priceRanges = distinct(items.map((i) => priceRangeOf(i.data.fields))).sort
 );
 
 // Every filter from production stays: category, price range and owned state.
-// `label` only names the group for screen readers.
+// `label` is shown in the first column, lowercase.
 const filterGroups = [
   {
     name: "category",
-    label: CATEGORY,
+    label: "Categoría",
     options: categories.map((c) => ({ id: c, label: c })),
   },
   {
@@ -62,7 +61,7 @@ const filterGroups = [
   },
   {
     name: "owned",
-    label: STATUS,
+    label: "Estado",
     options: [
       { id: "no", label: "Lo quiero" },
       { id: "yes", label: "Ya lo tengo" },
@@ -115,28 +114,21 @@ const OWNED_LABEL = "ya lo tengo";
 
   {
     filterGroups.length > 0 && (
-      <Row as="section" aria-label="Filtros">
-        <div class="text-meta" id="wishlist-filters">
+      <Row as="section" aria-label="Filtros" class="g-row-full" colClass="g-wish">
+        <div id="wishlist-filters" class="g-filters">
           {filterGroups.map((group) => (
-            <div
-              class="flex flex-wrap gap-2"
-              data-group={group.name}
-              role="group"
-              aria-label={group.label}
-            >
-              <button type="button" data-value="" aria-pressed="true" class={squareSelector}>
-                Todo
-              </button>
-              {group.options.map((option) => (
-                <button
-                  type="button"
-                  data-value={option.id}
-                  aria-pressed="false"
-                  class={squareSelector}
-                >
-                  {option.label}
+            <div class="g-filter" data-group={group.name} role="group" aria-labelledby={`f-${group.name}`}>
+              <span class="g-filter-l" id={`f-${group.name}`}>{group.label}</span>
+              <span class="g-filter-o">
+                <button type="button" data-value="" aria-pressed="true" class="g-opt">
+                  Todo
                 </button>
-              ))}
+                {group.options.map((option) => (
+                  <button type="button" data-value={option.id} aria-pressed="false" class="g-opt">
+                    {option.label}
+                  </button>
+                ))}
+              </span>
             </div>
           ))}
         </div>
@@ -144,7 +136,7 @@ const OWNED_LABEL = "ya lo tengo";
     )
   }
 
-  <Row as="section" aria-label={WISHLIST.TITLE}>
+  <Row as="section" aria-label={WISHLIST.TITLE} class="g-row-full" colClass="g-wish">
     {
       error ? (
         <p class="text-mute">
@@ -153,23 +145,23 @@ const OWNED_LABEL = "ya lo tengo";
       ) : entries.length === 0 ? (
         <p class="text-mute">Todavía no hay nada por aquí.</p>
       ) : (
-        <div class="space-y-(--g)">
-          <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-meta">
-            <span class="text-mute" id="wishlist-count" aria-live="polite">
+        <div class="g-wish-body">
+          <div class="g-filter g-wish-bar">
+            <span class="g-wish-count" id="wishlist-count" aria-live="polite">
               {countLabel(entries.length)}
             </span>
-            <div class="flex gap-2" id="wishlist-view" role="group" aria-label="Vista">
-              <button type="button" data-view="grid" aria-pressed="true" class={squareSelector}>
+            <span class="g-filter-o g-wish-view" id="wishlist-view" role="group" aria-label="Vista">
+              <button type="button" data-view="grid" aria-pressed="true" class="g-opt">
                 Cuadrícula
               </button>
-              <button type="button" data-view="list" aria-pressed="false" class={squareSelector}>
+              <button type="button" data-view="list" aria-pressed="false" class="g-opt">
                 Lista
               </button>
-            </div>
+            </span>
           </div>
 
           <ul
-            class="grid grid-cols-2 gap-x-3.5 gap-y-(--g) mg:grid-cols-3 mg:gap-x-5"
+            class="g-wish-grid"
             data-list="grid"
           >
             {entries.map((item) => {
@@ -218,7 +210,7 @@ const OWNED_LABEL = "ya lo tengo";
             })}
           </ul>
 
-          <ul class="m-list grid-cols-1" data-list="list" hidden>
+          <ul class="m-list g-wish-list grid-cols-1" data-list="list" hidden>
             {entries.map((item) => {
               const Tag = item.url ? "a" : "div";
               const sub = [item.brand, item.category].filter(Boolean).join(" · ");
@@ -236,7 +228,7 @@ const OWNED_LABEL = "ya lo tengo";
                       !item.url && "hover:bg-transparent pr-4",
                     ]}
                   >
-                    <span class="size-[54px] shrink-0 bg-flexoki-base-50">
+                    <span class="g-wish-thumb size-[54px] shrink-0 bg-flexoki-base-50">
                       {item.image && (
                         <img
                           src={item.image}
@@ -249,7 +241,7 @@ const OWNED_LABEL = "ya lo tengo";
                         />
                       )}
                     </span>
-                    <span class="flex min-w-0 flex-1 flex-col">
+                    <span class="g-wish-inner flex min-w-0 flex-1 flex-col">
                       <span class="m-card-t">
                         <span class="m-card-title wrap-anywhere">
                           <Markers pick={item.owned} pickLabel={OWNED_LABEL} />
