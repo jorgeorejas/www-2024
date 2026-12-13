@@ -2,10 +2,11 @@
 /*
  * The bar on top of grid pages: the name in the first column, on grey, and the
  * numbered sections spread over the other three. The current one gets the
- * orange square. On phones the sections scroll sideways under the name.
+ * orange square. On phones it hides and GridMenu, at the bottom, takes over.
  */
 import { SITE } from "@consts";
 import { navKeyFor, orderedNav, type NavKey } from "@components/margin/nav";
+import GridMenu from "./GridMenu.astro";
 
 type Props = { current?: NavKey | null };
 
@@ -48,3 +49,4 @@ const columns = sizes.map((size, i) => {
     </nav>
   </div>
 </header>
+<GridMenu current={current} />
