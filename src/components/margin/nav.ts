@@ -11,15 +11,15 @@ export type NavItem = {
 };
 
 // Default order: the home page's own fallback (blog, projects, work), then
-// the rest. With Notion up, orderedNav() follows the home page instead.
+// the rest. Juegos stays out of the menu (its pages still work, and the
+// project links to them). With Notion up, orderedNav() follows the home page instead.
 export const NAV_ITEMS: NavItem[] = [
   { key: "home", n: "00", label: "Inicio", href: "/" },
   { key: "blog", n: "01", label: "Blog", href: "/blog" },
   { key: "projects", n: "02", label: "Proyectos", href: "/projects" },
   { key: "work", n: "03", label: "Trayectoria", href: "/work" },
   { key: "cocina", n: "04", label: "Cocina", href: "/cocina" },
-  { key: "games", n: "05", label: "Juegos", href: "/games", outward: true },
-  { key: "wishlist", n: "06", label: "Wishlist", href: "/wishlist" },
+  { key: "wishlist", n: "05", label: "Wishlist", href: "/wishlist" },
 ];
 
 type SectionOrder = { path: string; onHome: boolean; order: number };
