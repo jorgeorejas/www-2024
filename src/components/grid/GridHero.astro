@@ -3,8 +3,10 @@
  * The name, huge: the first word across the first two columns and the rest
  * across all four, each line stretched to start and end on the column rules
  * (the script measures it; before that, and without JS, a close guess in vw).
+ * The blue pen signature fills the room left of the first line (columns 3–4).
  * Under it, the short facts from Notion's Ajustes, one per column.
  */
+import { AnimatedSignature } from "@components/AnimatedSignature";
 import { SITE, SITE_ES } from "@consts";
 import { splitName } from "@lib/home";
 
@@ -17,6 +19,7 @@ const guess = (text: string, columns: number) => `${((columns * 24) / (Math.max(
 <section class="g g-hero" aria-label={SITE.NAME}>
   <h1 class="g-name">
     <span class="g-name-l g-name-l--2" style={`font-size:${guess(first, 2)}`}><span>{first}</span></span>
+    <span class="g-hero-sig" aria-hidden="true"><AnimatedSignature client:load tone="pen" aria-hidden="true" /></span>
     {rest && <span class="g-name-l g-name-l--4" style={`font-size:${guess(rest, 4)}`}><span>{rest}</span></span>}
   </h1>
   <ul class="g-facts">

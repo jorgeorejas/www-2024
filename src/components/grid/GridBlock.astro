@@ -12,6 +12,8 @@
  *            or picture), newest first
  */
 import Markers from "@components/margin/Markers.astro";
+import PenArrow from "@components/margin/PenArrow.astro";
+import { orderedNav } from "@components/margin/nav";
 import { imageSrcset } from "@lib/notion/images";
 import type { HomeBlock } from "@lib/home";
 
@@ -39,10 +41,13 @@ type Props = { block: HomeBlock; items: GridItem[]; id: string };
 
 const { block, items, id } = Astro.props;
 const n = (i: number) => String(i + 1).padStart(2, "0");
+// The section's number in the bar (01, 03…), big and hollow over the label
+const number = orderedNav(Astro.locals.sections ?? []).find((item) => item.href === block.path)?.n;
 ---
 
 <section class:list={["g g-block", `g-block--${block.format}`]} aria-labelledby={id}>
   <div class="g-head">
+    {number && <span class="g-big-n" aria-hidden="true">{number}</span>}
     <h2 class="g-lbl" id={id}>{block.title}</h2>
     {block.phrase && <p class="g-phrase">{block.phrase}</p>}
     {block.format === "stair" && block.intro && <p class="g-intro">{block.intro}</p>}
@@ -177,7 +182,8 @@ const n = (i: number) => String(i + 1).padStart(2, "0");
                   item.description && <span class="g-desc">{item.description}</span>
                 )}
               </span>
-            </a>
+              <PenArrow class="g-row-arrow" />
+              </a>
           </li>
         ))}
       </ul>
