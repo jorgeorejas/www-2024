@@ -1,0 +1,118 @@
+---
+// One filter group as a dropdown that fits in one grid column: "categoría ·
+// Todo ▾". The options open over the content below (they never push it) and
+// keep the plain-text look of the menu (.g-opt with aria-pressed). The page
+// handles what a pick filters; this only opens, closes and shows the pick.
+import type { HTMLAttributes } from "astro/types";
+
+interface Option {
+  id: string;
+  label: string;
+  emoji?: string;
+}
+
+interface Props extends HTMLAttributes<"div"> {
+  id: string;
+  label: string;
+  options: Option[];
+  allLabel?: string;
+  /** the data attribute each option carries: data-value, data-tag… */
+  attr?: string;
+}
+
+const { id, label, options, allLabel = "Todo", attr = "value", class: className, ...rest } = Astro.props;
+const data = (value: string) => ({ [`data-${attr}`]: value });
+---
+
+<div class:list={["g-dd", className]} data-dd {...rest}>
+  <button
+    type="button"
+    class="g-dd-btn"
+    aria-expanded="false"
+    aria-controls={`${id}-menu`}
+    data-dd-toggle
+  >
+    <span class="g-dd-l" id={`${id}-label`}>{label}</span>
+    <span class="g-dd-v" data-dd-value>{allLabel}</span>
+    <svg class="g-dd-caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"></path></svg>
+  </button>
+  <div class="g-dd-menu" id={`${id}-menu`} role="group" aria-labelledby={`${id}-label`} hidden>
+    <button type="button" class="g-opt" {...data("")} aria-pressed="true">{allLabel}</button>
+    {
+      options.map((option) => (
+        <button type="button" class="g-opt" {...data(option.id)} aria-pressed="false">
+          {option.emoji && <span aria-hidden="true">{option.emoji} </span>}
+          {option.label}
+        </button>
+      ))
+    }
+  </div>
+</div>
+
+<script>
+  const dropdowns = [...document.querySelectorAll<HTMLElement>("[data-dd]")];
+
+  const parts = (dd: HTMLElement) => ({
+    toggle: dd.querySelector<HTMLButtonElement>("[data-dd-toggle]"),
+    menu: dd.querySelector<HTMLElement>(".g-dd-menu"),
+    value: dd.querySelector<HTMLElement>("[data-dd-value]"),
+    options: [...dd.querySelectorAll<HTMLButtonElement>(".g-dd-menu .g-opt")],
+  });
+
+  const close = (dd: HTMLElement, focus = false) => {
+    const { toggle, menu } = parts(dd);
+    if (!menu || menu.hidden) return;
+    menu.hidden = true;
+    toggle?.setAttribute("aria-expanded", "false");
+    if (focus) toggle?.focus();
+  };
+
+  const open = (dd: HTMLElement) => {
+    dropdowns.forEach((other) => other !== dd && close(other));
+    const { toggle, menu, options } = parts(dd);
+    if (!menu) return;
+    menu.hidden = false;
+    toggle?.setAttribute("aria-expanded", "true");
+    (options.find((o) => o.getAttribute("aria-pressed") === "true") ?? options[0])?.focus();
+  };
+
+  // The label follows whatever option is pressed, whoever pressed it (a click
+  // here, or the page restoring a filter from the URL)
+  const sync = (dd: HTMLElement) => {
+    const { value, options } = parts(dd);
+    const picked = options.find((o) => o.getAttribute("aria-pressed") === "true");
+    if (value && picked) value.textContent = picked.textContent?.trim() ?? "";
+    dd.classList.toggle("is-set", !!picked && picked !== options[0]);
+  };
+
+  dropdowns.forEach((dd) => {
+    const { toggle, menu, options } = parts(dd);
+    toggle?.addEventListener("click", () => (menu?.hidden ? open(dd) : close(dd)));
+    options.forEach((option) => option.addEventListener("click", () => close(dd, true)));
+    dd.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") close(dd, true);
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const visible = options.filter((o) => !o.hidden);
+      const at = visible.indexOf(document.activeElement as HTMLButtonElement);
+      if (at === -1) return;
+      event.preventDefault();
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      visible[(at + step + visible.length) % visible.length]?.focus();
+    });
+    // tabbing out closes it; a click elsewhere is handled below (Safari doesn't
+    // focus buttons on click, so relatedTarget is null there and we skip it)
+    dd.addEventListener("focusout", (event) => {
+      const next = event.relatedTarget as Node | null;
+      if (next && !dd.contains(next)) close(dd);
+    });
+    new MutationObserver(() => sync(dd)).observe(dd, {
+      subtree: true,
+      attributeFilter: ["aria-pressed"],
+    });
+    sync(dd);
+  });
+
+  document.addEventListener("click", (event) => {
+    dropdowns.forEach((dd) => !dd.contains(event.target as Node) && close(dd));
+  });
+</script>

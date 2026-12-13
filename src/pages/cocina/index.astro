@@ -1,5 +1,6 @@
 ---
 import RecipeCard from "@components/cocina/RecipeCard.astro";
+import FilterSelect from "@components/grid/FilterSelect.astro";
 import Legend from "@components/margin/Legend.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
@@ -120,16 +121,14 @@ const legend = [
 
     {
       tagOptions.length > 0 && (
-        <div id="recipe-tags" class="g-filter-o g-tag-row mb-(--g)" role="group" aria-label="Filtrar por etiqueta">
-          <button type="button" class="g-opt" data-tag="" aria-pressed="true">
-            Todas
-          </button>
-          {tagOptions.map((tag) => (
-            <button type="button" class="g-opt" data-tag={tag.id} aria-pressed="false">
-              {tag.data.emoji && <span aria-hidden="true">{tag.data.emoji} </span>}
-              {tag.data.name}
-            </button>
-          ))}
+        <div id="recipe-tags" class="g-dd-row g-tag-row mb-(--g)">
+          <FilterSelect
+            id="f-tag"
+            label="Etiqueta"
+            allLabel="Todas"
+            attr="tag"
+            options={tagOptions.map((tag) => ({ id: tag.id, label: tag.data.name, emoji: tag.data.emoji }))}
+          />
         </div>
       )
     }
