@@ -47,7 +47,7 @@ function legendFor(items: typeof posts): string | undefined {
       const legend = legendFor(items);
       return (
         <Row as="section" aria-labelledby={`year-${year}`}>
-          <h2 id={`year-${year}`} class="sr-only">
+          <h2 slot="margin" id={`year-${year}`} class="g-year">
             {year}
           </h2>
           <ul class="m-list">

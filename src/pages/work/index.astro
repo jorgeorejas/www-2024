@@ -1,12 +1,12 @@
 ---
+import GridRoles from "@components/grid/GridRoles.astro";
 import ListRow from "@components/margin/ListRow.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
 import SectionHead from "@components/margin/SectionHead.astro";
-import WorkTimeline from "@components/WorkTimeline.astro";
 import { PROJECTS, WORK } from "@consts";
 import { cachePage } from "@lib/cache-headers";
-import { processWorkEntry } from "@lib/utils";
+import { formatYear, PRESENT_LABEL, processWorkEntry } from "@lib/utils";
 import { getLiveCollection } from "astro:content";
 
 // Companies from Notion with their roles, newest first
@@ -20,6 +20,13 @@ const processedWork = (work.entries ?? []).map((item) =>
   processWorkEntry({ id: item.id, data: item.data, body: item.data.body }),
 );
 const projectCount = (projects.entries ?? []).length;
+
+/** "2024 – actualidad", "2022 – 2024", or one year when it starts and ends the same year */
+const years = (start: Date | string, end: Date | string) => {
+  const from = start instanceof Date ? formatYear(start) : start;
+  const to = end instanceof Date ? formatYear(end) : PRESENT_LABEL;
+  return from === to ? from : `${from} – ${to}`;
+};
 ---
 
 <MarginPage
@@ -28,12 +35,25 @@ const projectCount = (projects.entries ?? []).length;
   breadcrumbs={[{ href: "/work", label: WORK.TITLE }]}
 >
   <Row>
-    <div class="m-article">
+    <header class="grid gap-5">
       <h1 class="m-h1">{WORK.TITLE}</h1>
       <p class="m-lede">{WORK.DESCRIPTION}</p>
-      <WorkTimeline processedWork={processedWork} />
-    </div>
+    </header>
   </Row>
+
+  {
+    processedWork.map((job) => (
+      <Row as="section" aria-labelledby={`co-${job.slug}`}>
+        <p slot="margin" class="g-meta">
+          {years(job.startDate, job.endDate)}
+        </p>
+        <h2 id={`co-${job.slug}`} class="g-co">
+          <a href={`/work/${job.slug}`}>{job.name}</a>
+        </h2>
+        <GridRoles positions={job.positions} />
+      </Row>
+    ))
+  }
 
   <Row as="section" aria-labelledby="work-more">
     <SectionHead id="work-more" title="Y además" />

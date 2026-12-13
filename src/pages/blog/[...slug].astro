@@ -51,6 +51,10 @@ const breadcrumbSchema = generateBreadcrumbSchema(
   breadcrumbs={crumbs}
 >
   <Row>
+    <p class="g-post-meta" slot="margin">
+      <FormattedDate date={post.data.date} detail="day" />
+      {post.data.readingTime && <span>{post.data.readingTime}</span>}
+    </p>
     <article class="m-article">
       <header class="grid gap-3">
         <h1 class="m-h1">
@@ -65,10 +69,6 @@ const breadcrumbSchema = generateBreadcrumbSchema(
             )
           }
         </h1>
-        <p class="m-date">
-          <FormattedDate date={post.data.date} detail="day" />
-          {post.data.readingTime && <span> · {post.data.readingTime}</span>}
-        </p>
         {post.data.description && <p class="m-lede">{post.data.description}</p>}
       </header>
 
@@ -105,25 +105,15 @@ const breadcrumbSchema = generateBreadcrumbSchema(
     more.length > 0 && (
       <Row as="aside" aria-labelledby="more-writing">
         <SectionHead id="more-writing" title="Más cosas que escribí" href="/blog" linkLabel="Ver todos los posts" />
-        <ul class="m-more-list">
+        <ul class="m-list">
           {more.map((p) => (
-            <li>
-              <a class="m-more-i" href={`/blog/${p.id}`}>
-                <span class="m-more-t">
-                  {p.data.titleCorrection ? (
-                    <span class="m-corr">
-                      <s>{p.data.title}</s>
-                      <span class="m-corr-new">{p.data.titleCorrection}</span>
-                    </span>
-                  ) : (
-                    p.data.title
-                  )}
-                </span>
-                <time class="m-more-s" datetime={p.data.date.toISOString()}>
-                  {formatShortDate(p.data.date)}
-                </time>
-              </a>
-            </li>
+            <ListRow
+              href={`/blog/${p.id}`}
+              title={p.data.title}
+              titleCorrection={p.data.titleCorrection}
+              value={formatShortDate(p.data.date)}
+              description={p.data.description}
+            />
           ))}
         </ul>
       </Row>
