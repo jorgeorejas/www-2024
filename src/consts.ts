@@ -1,3 +1,4 @@
+import type { TextRun } from "@lib/notion/properties";
 import type { Site, Metadata, Socials } from "@types";
 
 export const SITE: Site = {
@@ -87,17 +88,32 @@ const SETTING_KEYS: Record<string, keyof Site> = {
 const SOCIAL_ORDER = ["x", "github", "linkedin"];
 
 /**
- * Spanish position, used on the Spanish pages, and the home's big line
- * (Notion "Ajustes", key "tagline"; the home skips it while it's empty)
+ * Spanish position, used on the Spanish pages, and the short facts under the
+ * name on the home page (Notion "Ajustes": position_es, location, focus).
+ * TAGLINE is the home's big line ("tagline"), with its italics in
+ * TAGLINE_RUNS; while it's empty the home shows the bio block instead.
  */
-export const SITE_ES = { POSITION: "Desarrollador y emprendedor", TAGLINE: "" };
+export const SITE_ES: {
+  POSITION: string;
+  LOCATION: string;
+  FOCUS: string;
+  TAGLINE: string;
+  TAGLINE_RUNS: TextRun[];
+} = { POSITION: "Desarrollador y emprendedor", LOCATION: "", FOCUS: "", TAGLINE: "", TAGLINE_RUNS: [] };
 
-export function applySettings(settings: { key: string; value: string; social: boolean }[]) {
+export function applySettings(
+  settings: { key: string; value: string; social: boolean; runs?: TextRun[] }[],
+) {
   const socials: Socials = [];
-  for (const { key, value, social } of settings) {
+  for (const { key, value, social, runs } of settings) {
     if (social) socials.push({ NAME: key, HREF: value });
     else if (key === "position_es") SITE_ES.POSITION = value;
-    else if (key === "tagline") SITE_ES.TAGLINE = value;
+    else if (key === "location") SITE_ES.LOCATION = value;
+    else if (key === "focus") SITE_ES.FOCUS = value;
+    else if (key === "tagline") {
+      SITE_ES.TAGLINE = value;
+      SITE_ES.TAGLINE_RUNS = runs ?? [];
+    }
     else if (SETTING_KEYS[key]) Object.assign(SITE, { [SETTING_KEYS[key]]: value });
   }
   if (settings.some((s) => s.key === "name")) SITE.AUTHOR_NAME = SITE.NAME;

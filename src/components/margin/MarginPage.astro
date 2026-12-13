@@ -1,15 +1,16 @@
 ---
 /*
- * A page in the Margin design. Wraps PageLayout (document shell: Head, skip
- * link, grain, footer) and renders the head row: side nav in the margin,
- * name + role (+ the phone nav row) + optional breadcrumbs in the content
- * column, then the "intro" slot. The default slot takes Rows.
+ * A page on the grid (the home's design, see components/grid): the bar on
+ * top, four columns ruled top to bottom and the grid footer. Each Row puts
+ * its "margin" slot in the first column and its content over the other
+ * three; the head row carries the breadcrumbs and the "intro" slot. The
+ * default slot takes Rows. (Named Margin for history: the structure came
+ * from the Margin redesign.)
  */
-import { SITE, SITE_ES } from "@consts";
+import GridBar from "@components/grid/GridBar.astro";
 import PageLayout from "@layouts/PageLayout.astro";
 import Crumbs from "./Crumbs.astro";
 import Row from "./Row.astro";
-import SideNav from "./SideNav.astro";
 import type { NavKey } from "./nav";
 
 type Props = {
@@ -28,36 +29,28 @@ type Props = {
   current?: NavKey | null;
   /** Breadcrumb items after "Home"; the last one is the current page */
   breadcrumbs?: { href: string; label: string }[];
-  /** Show the now-playing line in the footer (false on home, where it sits under the bio) */
+  /** Kept for old callers: the grid footer always shows now playing */
   footerNowPlaying?: boolean;
-  /** Render the name as the page's <h1> (home); other pages have their own title */
+  /** Kept for old callers: the name lives in the bar */
   nameAsHeading?: boolean;
 };
 
-const {
-  current,
-  breadcrumbs,
-  footerNowPlaying = true,
-  nameAsHeading = false,
-  lang = "es",
-  ...layout
-} = Astro.props;
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const { current, breadcrumbs, footerNowPlaying, nameAsHeading, lang = "es", ...layout } = Astro.props;
 const es = lang === "es";
-const Name = nameAsHeading ? "h1" : "p";
 ---
 
-<PageLayout {...layout} lang={lang} variant="margin" footerNowPlaying={footerNowPlaying}>
-  <Row class="m-r-head">
-    <SideNav slot="margin" variant="side" current={current} />
-    <div class="m-head">
-      <Name class="m-name"><a href="/">{SITE.NAME}</a></Name>
-      <p class="m-role">{es ? SITE_ES.POSITION : SITE.POSITION}</p>
-      <SideNav variant="row" current={current} />
-      {breadcrumbs && <Crumbs items={breadcrumbs} homeLabel={es ? "Inicio" : "Home"} />}
+<PageLayout {...layout} lang={lang} variant="grid">
+  <GridBar current={current} />
+  <main id="main-content" class="m-main g-main g-pages">
+    <div class="m">
+      <Row class="m-r-head">
+        {breadcrumbs && <Crumbs slot="margin" items={breadcrumbs} homeLabel={es ? "Inicio" : "Home"} />}
+        <slot name="intro" />
+      </Row>
+      <slot />
     </div>
-    <slot name="intro" />
-  </Row>
-  <slot />
+  </main>
 </PageLayout>
 
 <script>

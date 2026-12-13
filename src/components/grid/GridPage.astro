@@ -1,0 +1,31 @@
+---
+/*
+ * A page in the grid design (the home, after anuchome.com): four columns
+ * ruled top to bottom, the name in a grey cell and the sections spread over
+ * the other three in a bar on top. Wraps PageLayout; the default slot goes
+ * inside <main>, so it takes the page's sections (each a .g grid).
+ */
+import PageLayout from "@layouts/PageLayout.astro";
+import GridBar from "./GridBar.astro";
+import type { NavKey } from "@components/margin/nav";
+
+type Props = {
+  title: string;
+  description: string;
+  ogImage?: string;
+  type?: "website" | "article" | "profile";
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+  lang?: "en" | "es";
+  /** Nav section marked as current; defaults to the one matching the URL */
+  current?: NavKey | null;
+};
+
+const { current, lang = "es", ...layout } = Astro.props;
+---
+
+<PageLayout {...layout} lang={lang} variant="grid">
+  <GridBar current={current} />
+  <main id="main-content" class="g-main">
+    <slot />
+  </main>
+</PageLayout>

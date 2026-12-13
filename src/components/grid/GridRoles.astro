@@ -1,0 +1,36 @@
+---
+/* A company's roles as grid index rows: dates and duration | role | what I did */
+import { formatDuration, formatYear, PRESENT_LABEL } from "@lib/utils";
+
+type Props = {
+  positions: { title: string; startDate: Date; endDate: Date | string; description: string }[];
+  /** Heading level for the role titles */
+  headingLevel?: 3 | 4;
+};
+
+const { positions, headingLevel = 3 } = Astro.props;
+const Heading = `h${headingLevel}` as "h3" | "h4";
+
+/** "2024 – actualidad", "2022 – 2024", or one year when it starts and ends the same year */
+const years = (start: Date, end: Date | string) => {
+  const from = formatYear(start);
+  const to = end instanceof Date ? formatYear(end) : PRESENT_LABEL;
+  return from === to ? from : `${from} – ${to}`;
+};
+---
+
+<ol class="g-roles">
+  {
+    positions.map((position) => (
+      <li>
+        <span class="g-meta">
+          {years(position.startDate, position.endDate)}
+          <br />
+          {formatDuration(position.startDate, position.endDate)}
+        </span>
+        <Heading class="g-role-t">{position.title}</Heading>
+        {position.description && <p class="g-desc">{position.description}</p>}
+      </li>
+    ))
+  }
+</ol>

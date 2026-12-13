@@ -202,23 +202,16 @@ const breadcrumbSchema = generateBreadcrumbSchema(
     others.length > 0 && (
       <Row as="aside" aria-labelledby="other-projects">
         <SectionHead id="other-projects" title="Otros proyectos" href="/projects" linkLabel="Ver todos los proyectos" />
-        <ul class="m-more-list">
+        <ul class="m-list">
           {others.map((p) => (
-            <li>
-              <a class="m-more-i" href={`/projects/${p.id}`}>
-                <span class="m-more-t">
-                  {p.data.titleCorrection ? (
-                    <span class="m-corr">
-                      <s>{p.data.title}</s>
-                      <span class="m-corr-new">{p.data.titleCorrection}</span>
-                    </span>
-                  ) : (
-                    p.data.title
-                  )}
-                </span>
-                <span class="m-more-s">{formatYear(p.data.date)}</span>
-              </a>
-            </li>
+            <ListRow
+              href={`/projects/${p.id}`}
+              title={p.data.title}
+              titleCorrection={p.data.titleCorrection}
+              value={formatYear(p.data.date)}
+              description={p.data.description}
+              pick={p.data.pick}
+            />
           ))}
         </ul>
       </Row>
