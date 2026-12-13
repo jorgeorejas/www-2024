@@ -1,13 +1,15 @@
 ---
 /*
  * The phone menu (after anuchome.com): a bar fixed at the bottom with the
- * name on the left and "Menú ■" on the right. Tapping it grows the sections
- * under the bar, one big row each, and pushes the bar up. The current one sits
- * on grey with the orange square. Only shown below 760px; GridBar takes over
+ * name in ink on the left and "Menú +" on the right. Tapping it grows the
+ * sections under the bar, one big row each with the October arrow, and pushes
+ * the bar up. The current one gets its number and arrow in orange and the pen
+ * underline. Only shown below 760px; GridBar takes over
  * above that.
  */
 import { SITE } from "@consts";
 import { navKeyFor, orderedNav, type NavKey } from "@components/margin/nav";
+import PenArrow from "@components/margin/PenArrow.astro";
 
 type Props = { current?: NavKey | null };
 
@@ -37,7 +39,7 @@ const items = orderedNav(Astro.locals.sections ?? []);
             >
               <span class="g-n">{item.n}</span>
               <span class="g-menu-t">{item.label}</span>
-              <span class="g-menu-dot" aria-hidden="true" />
+              <PenArrow />
             </a>
           </li>
         ))
