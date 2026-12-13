@@ -2,10 +2,11 @@
 /*
  * The bar on top of grid pages: the name in the first column, on grey, and the
  * numbered sections spread over the other three. The current one gets the
- * orange square. On phones it hides and GridMenu, at the bottom, takes over.
+ * October arrow in orange. On phones it hides and GridMenu, at the bottom, takes over.
  */
 import { SITE } from "@consts";
 import { navKeyFor, orderedNav, type NavKey } from "@components/margin/nav";
+import PenArrow from "@components/margin/PenArrow.astro";
 import GridMenu from "./GridMenu.astro";
 
 type Props = { current?: NavKey | null };
@@ -38,7 +39,7 @@ const columns = sizes.map((size, i) => {
                   href={item.href}
                   aria-current={item.key === active ? (path === item.href ? "page" : "true") : undefined}
                 >
-                  {item.key === active ? <span class="g-sq" aria-hidden="true" /> : <span class="g-n">{item.n}</span>}
+                  {item.key === active ? <PenArrow class="g-bar-at" /> : <span class="g-n">{item.n}</span>}
                   {item.label}
                 </a>
               </li>
