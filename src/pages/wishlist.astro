@@ -5,6 +5,7 @@ import Legend from "@components/margin/Legend.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
 import Markers from "@components/margin/Markers.astro";
 import Row from "@components/margin/Row.astro";
+import FilterSelect from "@components/grid/FilterSelect.astro";
 import { cachePage } from "@lib/cache-headers";
 import { getLiveCollection } from "astro:content";
 
@@ -115,21 +116,10 @@ const OWNED_LABEL = "ya lo tengo";
   {
     filterGroups.length > 0 && (
       <Row as="section" aria-label="Filtros" class="g-row-full" colClass="g-wish">
-        <div id="wishlist-filters" class="g-filters">
+        <div id="wishlist-filters" class="g-filter g-dd-row">
+          <span class="g-filter-l g-dd-row-l">filtrar</span>
           {filterGroups.map((group) => (
-            <div class="g-filter" data-group={group.name} role="group" aria-labelledby={`f-${group.name}`}>
-              <span class="g-filter-l" id={`f-${group.name}`}>{group.label}</span>
-              <span class="g-filter-o">
-                <button type="button" data-value="" aria-pressed="true" class="g-opt">
-                  Todo
-                </button>
-                {group.options.map((option) => (
-                  <button type="button" data-value={option.id} aria-pressed="false" class="g-opt">
-                    {option.label}
-                  </button>
-                ))}
-              </span>
-            </div>
+            <FilterSelect id={`f-${group.name}`} data-group={group.name} label={group.label} options={group.options} />
           ))}
         </div>
       </Row>
@@ -297,7 +287,7 @@ const OWNED_LABEL = "ya lo tengo";
     groups.forEach((group) => {
       const name = group.dataset.group ?? "";
       const pool = cards.filter((card) => matches(card, name));
-      group.querySelectorAll("button").forEach((button) => {
+      group.querySelectorAll<HTMLButtonElement>("[data-value]").forEach((button) => {
         const value = button.dataset.value;
         button.hidden =
           !!value &&
@@ -324,7 +314,7 @@ const OWNED_LABEL = "ya lo tengo";
       : value;
 
   const select = (group: HTMLElement, value: string) => {
-    const buttons = [...group.querySelectorAll("button")];
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>("[data-value]")];
     const button = buttons.find((b) => (b.dataset.value ?? "") === value);
     if (!button) return false;
     active.set(group.dataset.group ?? "", value);
@@ -343,7 +333,7 @@ const OWNED_LABEL = "ya lo tengo";
   };
 
   groups.forEach((group) => {
-    group.querySelectorAll("button").forEach((button) => {
+    group.querySelectorAll<HTMLButtonElement>("[data-value]").forEach((button) => {
       button.addEventListener("click", () => {
         select(group, button.dataset.value ?? "");
         update();
