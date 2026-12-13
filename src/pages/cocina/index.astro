@@ -3,7 +3,6 @@ import RecipeCard from "@components/cocina/RecipeCard.astro";
 import Legend from "@components/margin/Legend.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
-import { squareSelector } from "@components/margin/classes";
 import { COCINA } from "@consts";
 import { cachePage } from "@lib/cache-headers";
 import { formatMinutes, imageSrcset, servingsLabel, totalMinutes } from "@lib/cocina";
@@ -121,12 +120,12 @@ const legend = [
 
     {
       tagOptions.length > 0 && (
-        <div id="recipe-tags" class="mb-(--g) flex flex-wrap gap-2" role="group" aria-label="Filtrar por etiqueta">
-          <button type="button" class:list={[squareSelector, "text-meta"]} data-tag="" aria-pressed="true">
+        <div id="recipe-tags" class="g-filter-o g-tag-row mb-(--g)" role="group" aria-label="Filtrar por etiqueta">
+          <button type="button" class="g-opt" data-tag="" aria-pressed="true">
             Todas
           </button>
           {tagOptions.map((tag) => (
-            <button type="button" class:list={[squareSelector, "text-meta"]} data-tag={tag.id} aria-pressed="false">
+            <button type="button" class="g-opt" data-tag={tag.id} aria-pressed="false">
               {tag.data.emoji && <span aria-hidden="true">{tag.data.emoji} </span>}
               {tag.data.name}
             </button>
