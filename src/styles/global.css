@@ -3316,13 +3316,21 @@ body.margin-ui :is(.m-name, .m-sec-h > :is(h1, h2, h3), .m-h1, .m-prose :is(h1, 
   filter: url(#letra-impresa);
 }
 
-/* body text and the name's black cell: the softer ink */
-body.margin-ui :is(.m-prose :is(p, li, blockquote), .m-lede, .g-say-bio p, .g-desc, .g-intro, .g-bar-me):not(:has(img, picture, video, iframe)) {
+/* titles in the real ink, as dark as the name's black cell (they were
+   ink-soft, which read grey once printed) */
+.grid-ui :is(.g-name, .g-say-t, .g-phrase, .g-col-t, .g-stair-t, .g-list-t, .g-photo-cap > span:first-child, .g-mix-t, .g-role-t, .g-wish-count),
+body.grid-ui .g-pages .m-h1 {
+  color: var(--color-flexoki-ink);
+}
+
+/* body text and the name's black cell (the bar, and the floating one on
+   phones): the softer ink */
+body.margin-ui :is(.m-prose :is(p, li, blockquote), .m-lede, .g-say-bio p, .g-desc, .g-intro, .g-bar-me, .g-menu-me):not(:has(img, picture, video, iframe)) {
   filter: url(#letra-impresa-fina);
 }
 
 @media print {
-  body.margin-ui :is(.m-prose :is(p, li, blockquote), .m-lede, .g-say-bio p, .g-desc, .g-intro, .g-bar-me) {
+  body.margin-ui :is(.m-prose :is(p, li, blockquote), .m-lede, .g-say-bio p, .g-desc, .g-intro, .g-bar-me, .g-menu-me) {
     filter: none;
   }
   body.margin-ui :is(.font-display, .font-serif),
