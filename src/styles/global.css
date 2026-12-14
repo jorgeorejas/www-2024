@@ -2228,16 +2228,18 @@ body.grid-ui {
 
 /* phones: two columns */
 @media (max-width: 760px) {
-  .grid-ui .g,
+  /* phones: one wide column, only the two margins ruled */
+  .grid-ui .g {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .grid-ui .g-photos {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .grid-ui :is(.g-main, .g-foot, .g-block--stair) {
-    --g-col: calc((100% - 2 * var(--g-gut)) / 2);
     background-position:
       var(--g-gut) 0,
-      calc(var(--g-gut) + var(--g-col)) 0,
       calc(100% - var(--g-gut)) 0,
+      -9px 0,
       -9px 0,
       -9px 0;
   }
@@ -2480,15 +2482,23 @@ body.grid-ui .g-pages .m-h1 {
 /* reading text: exactly two columns, so it ends just before a rule.
    The content is three columns minus the 8px at each end; two of them
    are (that + 16px) × 2/3, minus the 16px around a rule. */
-.grid-ui .g-pages .m-prose {
-  max-width: min(100%, calc((100cqw + 16px) * 2 / 3 - 16px));
+@media (min-width: 761px) {
+  .grid-ui .g-pages .m-prose {
+    max-width: min(100%, calc((100cqw + 16px) * 2 / 3 - 16px));
+  }
+}
+/* phones: the content is the whole width, text too */
+@media (max-width: 760px) {
+  .grid-ui .g-pages .m-prose {
+    max-width: none;
+  }
 }
 .grid-ui .g-pages .m-list {
   max-width: none;
 }
 @media (max-width: 760px) {
   .grid-ui .g-pages .m-row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 14px;
   }
   .grid-ui .g-pages :is(.m-mar, .m-col) {
