@@ -82,7 +82,7 @@ const legend = [
               {featured.data.description && (
                 <span class="text-body leading-[1.7] text-ink-soft">{featured.data.description}</span>
               )}
-              <span class="font-sans tabular-nums text-meta text-mute">
+              <span class="font-mono tabular-nums text-meta text-mute">
                 {[
                   formatMinutes(totalMinutes(featured.data)),
                   featured.data.servings && servingsLabel(featured.data.servings),
@@ -101,7 +101,7 @@ const legend = [
   <Row as="section" aria-labelledby="todas">
     <div class="m-sec-h">
       <h2 id="todas">
-        Todas las recetas <span id="recipe-count" class="font-sans tabular-nums text-meta text-mute">({recipes.length})</span>
+        Todas las recetas <span id="recipe-count" class="font-mono tabular-nums text-meta text-mute">({recipes.length})</span>
       </h2>
       <label
         class="flex items-center gap-2 border-b border-flexoki-base-300 text-meta text-ink-soft transition-colors focus-within:border-flexoki-ink"
@@ -114,7 +114,7 @@ const legend = [
           id="recipe-search"
           type="search"
           placeholder="Buscar…"
-          class="h-[26px] w-40 bg-transparent py-0 font-sans tabular-nums outline-none placeholder:text-mute"
+          class="h-[26px] w-40 bg-transparent py-0 font-mono tabular-nums outline-none placeholder:text-mute"
         />
       </label>
     </div>
@@ -133,7 +133,7 @@ const legend = [
       )
     }
 
-    <ul id="recipe-grid" class="m-0 grid list-none grid-cols-2 gap-x-3.5 gap-y-(--g) p-0 lg:grid-cols-3 lg:gap-x-[22px]">
+    <ul id="recipe-grid" class="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-(--g) p-0 mg:grid-cols-3">
       {
         recipes.map((recipe) => (
           <li>
@@ -142,7 +142,7 @@ const legend = [
         ))
       }
     </ul>
-    <p id="recipe-empty" class="m-0 font-sans tabular-nums text-meta text-mute" hidden>
+    <p id="recipe-empty" class="m-0 font-mono tabular-nums text-meta text-mute" hidden>
       Ninguna receta coincide. Prueba con otra palabra.
     </p>
     {legend && <Legend text={legend} />}

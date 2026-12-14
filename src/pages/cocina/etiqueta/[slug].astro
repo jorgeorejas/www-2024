@@ -52,7 +52,7 @@ const legend = [
   <Row>
     {
       tagged.length ? (
-        <ul class="m-0 grid list-none grid-cols-2 gap-x-3.5 gap-y-6 p-0 lg:grid-cols-3 lg:gap-x-[22px] lg:gap-y-8">
+        <ul class="m-0 grid list-none grid-cols-2 gap-x-4 gap-y-6 p-0 mg:grid-cols-3 lg:gap-y-8">
           {tagged.map((recipe) => (
             <li>
               <RecipeCard recipe={recipe} headingLevel="h2" />
@@ -60,7 +60,7 @@ const legend = [
           ))}
         </ul>
       ) : (
-        <p class="font-sans tabular-nums text-meta text-mute">Todavía no hay recetas con esta etiqueta.</p>
+        <p class="font-mono tabular-nums text-meta text-mute">Todavía no hay recetas con esta etiqueta.</p>
       )
     }
     {legend && <Legend text={legend} />}
