@@ -3322,3 +3322,21 @@ body.margin-ui :is(.m-name, .m-sec-h > :is(h1, h2, h3), .m-h1, .m-prose :is(h1, 
     filter: none;
   }
 }
+
+
+/* ─────────────────────────────────────────────────────────────
+   Papel y grano
+   Every photo served by /api/notion-image goes through the SVG
+   filter in PageLayout (#papel-y-grano): black is the ink, white
+   is the paper, fine grain on top. Picked in the dither demo,
+   round 2. Off when printing.
+   ───────────────────────────────────────────────────────────── */
+body.margin-ui img[src^="/api/notion-image/"] {
+  filter: url(#papel-y-grano);
+}
+
+@media print {
+  body.margin-ui img[src^="/api/notion-image/"] {
+    filter: none;
+  }
+}
