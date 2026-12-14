@@ -3300,3 +3300,25 @@ body.grid-ui .g-pages .m-h1 {
   padding-block: 12px 14px;
   border-block: 1px solid var(--g-line);
 }
+
+
+/* ─────────────────────────────────────────────────────────────
+   Letra impresa
+   Titles in Unbounded go through the SVG filter in PageLayout
+   (#letra-impresa) so they look printed on the paper. Still real
+   text: selectable, copyable, indexed. Only the display face; the
+   mono body stays clean. Off when printing.
+   ───────────────────────────────────────────────────────────── */
+body.margin-ui :is(.font-display, .font-serif),
+body.margin-ui :is(.m-name, .m-sec-h > :is(h1, h2, h3), .m-h1, .m-prose :is(h1, h2, h3, h4), .m-card-title, .m-more-t, .m-tagline),
+.grid-ui :is(.g-name, .g-say-t, .g-phrase, .g-col-txt, .g-col-t, .g-stair-t, .g-list-t, .g-photo-cap > span:first-child, .g-mix-t, .g-year, .g-co, .g-role-t, .g-menu-t, .g-big-n, .g-wish-count) {
+  filter: url(#letra-impresa);
+}
+
+@media print {
+  body.margin-ui :is(.font-display, .font-serif),
+  body.margin-ui :is(.m-name, .m-sec-h > :is(h1, h2, h3), .m-h1, .m-prose :is(h1, h2, h3, h4), .m-card-title, .m-more-t, .m-tagline),
+  .grid-ui :is(.g-name, .g-say-t, .g-phrase, .g-col-txt, .g-col-t, .g-stair-t, .g-list-t, .g-photo-cap > span:first-child, .g-mix-t, .g-year, .g-co, .g-role-t, .g-menu-t, .g-big-n, .g-wish-count) {
+    filter: none;
+  }
+}
