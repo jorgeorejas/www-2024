@@ -617,7 +617,7 @@
   }
   .m-eyebrow {
     margin: 0;
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
     font-weight: 600;
     font-size: 15px;
     color: var(--color-signal-ink);
@@ -2068,7 +2068,7 @@ body.grid-ui {
 }
 .grid-ui .g-photos a {
   display: block;
-  padding-inline: 5px 4px;
+  padding-inline: 8px;
 }
 .grid-ui .g-photo {
   display: block;
@@ -2448,6 +2448,8 @@ body.grid-ui {
   max-width: none;
   padding-inline: 8px;
   min-width: 0;
+  /* so text inside can measure itself in columns (cqw) */
+  container: g-col / inline-size;
 }
 .grid-ui .g-pages .m-r-head:not(:has(.m-mar > *, .m-col > *)) {
   display: none;
@@ -2475,9 +2477,11 @@ body.grid-ui .g-pages .m-h1 {
   line-height: 1.5;
   color: var(--color-flexoki-ink);
 }
-/* reading text: two columns' measure */
+/* reading text: exactly two columns, so it ends just before a rule.
+   The content is three columns minus the 8px at each end; two of them
+   are (that + 16px) × 2/3, minus the 16px around a rule. */
 .grid-ui .g-pages .m-prose {
-  max-width: min(100%, 68ch);
+  max-width: min(100%, calc((100cqw + 16px) * 2 / 3 - 16px));
 }
 .grid-ui .g-pages .m-list {
   max-width: none;
@@ -2708,15 +2712,18 @@ body.grid-ui .g-pages .m-h1 {
   margin-top: 0;
 }
 
-/* /cocina, the favourite: photo over columns 2–3, text in column 4 */
+/* /cocina, the favourite: edge to edge with the column (no inner rule
+   or padding), photo over columns 2–3, text in column 4 */
+.grid-ui .g-pages .g-feat {
+  padding: 0;
+}
+.grid-ui .g-pages .g-feat::before {
+  border-left: 0;
+}
 @media (min-width: 761px) {
   .grid-ui .g-pages .g-feat {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: 16px;
-    padding: 0;
-  }
-  .grid-ui .g-pages .g-feat::before {
-    border-left: 0;
   }
   .grid-ui .g-pages .g-feat > :first-child {
     grid-column: span 2;
