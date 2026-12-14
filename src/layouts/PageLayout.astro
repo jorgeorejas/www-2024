@@ -71,6 +71,24 @@ const exitHref = exit.pathname + exit.search + exit.hash;
     />
   </head>
   <body class:list={["relative", { "margin-ui": margin || grid, "grid-ui": grid }]}>
+    {(margin || grid) && (
+      <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
+        {/* Letra impresa: titles look letterpressed. Edges eaten by the paper,
+            ink that doesn't load evenly and a few pores where it didn't reach.
+            Tuned in the dither demo at "tinta 10%". Used by the
+            `Letra impresa` block at the end of global.css. */}
+        <filter id="letra-impresa" x="-2%" y="-6%" width="104%" height="112%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="edge" />
+          <feDisplacementMap in="SourceGraphic" in2="edge" scale="1.12" xChannelSelector="R" yChannelSelector="G" result="rough" />
+          <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="11" result="grain" />
+          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 3.42" result="pores" />
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2" result="blot" />
+          <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.36 0 0 0 1.15" result="density" />
+          <feComposite in="rough" in2="pores" operator="in" result="holes" />
+          <feComposite in="holes" in2="density" operator="in" />
+        </filter>
+      </svg>
+    )}
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-flexoki-ink focus:text-flexoki-paper focus:font-semibold"
