@@ -1993,7 +1993,8 @@ body.grid-ui {
   padding-bottom: var(--g-gap);
 }
 .grid-ui .g-head {
-  grid-column: 2 / -1;
+  /* two columns, never three, like the bio */
+  grid-column: 2 / 4;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -2097,12 +2098,12 @@ body.grid-ui {
   line-height: 1.2;
 }
 
-/* stair: a grey band, the intro in the first column and each entry one
-   column further and one row lower over the other three */
+/* stair: the intro in the first column and each entry one column
+   further and one row lower over the other three (no band: on the
+   paper like the rest) */
 .grid-ui .g-block--stair {
   margin-bottom: var(--g-gap);
   padding-block: clamp(40px, 7vh, 72px) 10vh;
-  background-color: var(--g-grey);
 }
 .grid-ui .g-block--stair .g-head {
   grid-column: 1;
