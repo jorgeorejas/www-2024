@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 import sharp from "sharp";
 import { getBlock, getPage, type NotionFile } from "@lib/notion/client";
+import { billete } from "@lib/billete";
 import { cutoutSource, fileUrl, IMAGE_WIDTHS, isUnsupportedImage, pageImageSource } from "@lib/notion/images";
 
 /*
@@ -11,6 +12,9 @@ import { cutoutSource, fileUrl, IMAGE_WIDTHS, isUnsupportedImage, pageImageSourc
  *   /api/notion-image/block/<block id>?w=1280 an image block
  *   /api/notion-image/cutout/<page id>?w=640  a Wishlist piece's "Recorte"
  *   /api/notion-image/static?src=/img/x.png    an image from /public/img
+ *
+ * Add fx=billete for the photo engraved like a banknote: ink lines on
+ * transparent, drawn by src/lib/billete.ts.
  *
  * The v= parameter (edit time) only busts the CDN cache when a photo changes.
  * The response is WebP without metadata (no GPS from phone photos) and the
@@ -66,6 +70,9 @@ export const GET: APIRoute = async ({ params, url }) => {
     return Response.redirect(canonical.toString(), 301);
   }
 
+  const fx = url.searchParams.get("fx");
+  if (fx !== null && fx !== "billete") return notFound();
+
   const parts = (params.path ?? "").split("/");
   let source: string | undefined;
 
@@ -101,11 +108,12 @@ export const GET: APIRoute = async ({ params, url }) => {
       signed.clear();
       return original.status === 404 ? notFound() : unavailable();
     }
-    const image = await sharp(Buffer.from(await original.arrayBuffer()))
-      .rotate()
-      .resize({ width, withoutEnlargement: true })
-      .webp({ quality: 80 })
-      .toBuffer();
+    const input = Buffer.from(await original.arrayBuffer());
+    const pipeline = fx
+      ? await billete(input, { width, transparent: true })
+      : sharp(input).rotate().resize({ width, withoutEnlargement: true });
+    // Most of an engraving is its alpha; 70 keeps the lines and halves the weight
+    const image = await pipeline.webp(fx ? { quality: 80, alphaQuality: 70 } : { quality: 80 }).toBuffer();
 
     return new Response(new Uint8Array(image), {
       headers: {

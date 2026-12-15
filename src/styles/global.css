@@ -3399,3 +3399,18 @@ body.margin-ui::after {
     display: none;
   }
 }
+
+/* ==========================================================================
+   Billete: photos engraved like a banknote (src/lib/billete.ts). The image
+   is green ink on transparent; the paper shows between the lines, and on
+   hover the colour photo (--photo) shows through instead, printed over.
+   ========================================================================== */
+img[data-billete] {
+  background-color: var(--color-flexoki-paper);
+  background-position: center;
+  background-size: cover;
+}
+
+:is(a, figure):is(:hover, :focus-visible) img[data-billete] {
+  background-image: var(--photo);
+}

@@ -8,7 +8,7 @@ import Row from "@components/margin/Row.astro";
 import SectionHead from "@components/margin/SectionHead.astro";
 import { PROJECTS } from "@consts";
 import { cachePage, isNotFound, notionUnavailable } from "@lib/cache-headers";
-import { imageSrcset } from "@lib/notion/images";
+import { billeteImg } from "@lib/notion/images";
 import { generateProjectSchema, generateBreadcrumbSchema } from "@lib/seo-utils";
 import { formatYear, isNew } from "@lib/utils";
 import { getLiveCollection, getLiveEntry } from "astro:content";
@@ -87,8 +87,7 @@ const breadcrumbSchema = generateBreadcrumbSchema(
           <figure class="m-0">
             <img
               class="block w-full h-auto rounded-[2px]"
-              src={image}
-              srcset={imageSrcset(image)}
+              {...billeteImg(image, 1280)}
               sizes="(max-width: 760px) 100vw, 728px"
               alt={project.data.title}
               loading="eager"

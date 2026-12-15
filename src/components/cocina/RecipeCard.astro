@@ -8,7 +8,8 @@
  * so after the half-row gap every line of text lands on a row.
  */
 import Markers from "@components/margin/Markers.astro";
-import { formatMinutes, imageSrcset, totalMinutes } from "@lib/cocina";
+import { formatMinutes, totalMinutes } from "@lib/cocina";
+import { billeteImg } from "@lib/notion/images";
 import type { Recipe } from "@lib/notion/collections";
 import { isNew } from "@lib/utils";
 
@@ -39,8 +40,7 @@ const sizes = size === "small" ? "(min-width: 640px) 240px, 50vw" : "(min-width:
     {
       data.image ? (
         <img
-          src={data.image}
-          srcset={imageSrcset(data.image)}
+          {...billeteImg(data.image)}
           sizes={sizes}
           alt=""
           loading="lazy"

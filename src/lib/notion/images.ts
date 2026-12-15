@@ -105,6 +105,25 @@ export function imageSrcset(url: string | undefined): string | undefined {
   return IMAGE_WIDTHS.map((w) => `${url.replace(/([?&])w=\d+/, `$1w=${w}`)} ${w}w`).join(", ");
 }
 
+const ROUTE = "/api/notion-image/";
+
+/**
+ * A photo engraved like a banknote (src/lib/billete.ts): ink lines on
+ * transparent. The colour photo goes in --photo, and the CSS shows it under
+ * the lines on hover. Images that don't go through the route stay as they are.
+ */
+export function billeteImg(url: string, colourWidth = 640) {
+  if (!url.startsWith(ROUTE)) return { src: url, srcset: imageSrcset(url) };
+  const src = `${url}&fx=billete`;
+  const colour = url.replace(/([?&])w=\d+/, `$1w=${colourWidth}`);
+  return {
+    src,
+    srcset: imageSrcset(src),
+    style: `--photo:url("${colour}")`,
+    "data-billete": "",
+  };
+}
+
 // A cover set to one of the page's own photos, through the image route
 const BLOCK_COVER = /\/api\/notion-image\/block\/([0-9a-f-]{32,36})/i;
 

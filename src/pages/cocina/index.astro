@@ -6,7 +6,8 @@ import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
 import { COCINA } from "@consts";
 import { cachePage } from "@lib/cache-headers";
-import { formatMinutes, imageSrcset, servingsLabel, totalMinutes } from "@lib/cocina";
+import { billeteImg } from "@lib/notion/images";
+import { formatMinutes, servingsLabel, totalMinutes } from "@lib/cocina";
 import { isNew } from "@lib/utils";
 import { getLiveCollection } from "astro:content";
 
@@ -63,8 +64,7 @@ const legend = [
             <span class="@container block overflow-hidden bg-flexoki-base-50">
               {featured.data.image ? (
                 <img
-                  src={featured.data.image}
-                  srcset={imageSrcset(featured.data.image)}
+                  {...billeteImg(featured.data.image)}
                   sizes="(min-width: 761px) 330px, 100vw"
                   alt=""
                   fetchpriority="high"

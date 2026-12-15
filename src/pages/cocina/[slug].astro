@@ -7,7 +7,8 @@ import Row from "@components/margin/Row.astro";
 import SectionHead from "@components/margin/SectionHead.astro";
 import { SITE } from "@consts";
 import { cachePage, isNotFound, notionUnavailable } from "@lib/cache-headers";
-import { formatMinutes, imageSrcset, isoDuration, servingsLabel, totalMinutes } from "@lib/cocina";
+import { billeteImg } from "@lib/notion/images";
+import { formatMinutes, isoDuration, servingsLabel, totalMinutes } from "@lib/cocina";
 import { generateBreadcrumbSchema } from "@lib/seo-utils";
 import { isNew } from "@lib/utils";
 import { getLiveCollection, getLiveEntry } from "astro:content";
@@ -104,8 +105,7 @@ const button =
         image && (
           <figure class="@container m-0 overflow-hidden rounded-[2px] bg-flexoki-base-50">
             <img
-              src={image}
-              srcset={imageSrcset(image)}
+              {...billeteImg(image, 1280)}
               sizes="(min-width: 1024px) 728px, 100vw"
               alt={data.title}
               class="m-photo block aspect-[16/10] w-full object-cover [--ratio:16/10]"
