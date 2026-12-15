@@ -11,8 +11,8 @@ import sharp from "sharp";
  * is fine in plain JS.
  */
 
-/** Banknote green, dark enough to read as ink on Flexoki paper */
-export const BILLETE_INK = "#24453a";
+/** The site's ink (Flexoki base-900): the engraving, not the dollar green */
+export const BILLETE_INK = "#282726";
 export const BILLETE_PAPER = "#fbfaf6";
 
 const hex = (color: string) => [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)) as [number, number, number];
