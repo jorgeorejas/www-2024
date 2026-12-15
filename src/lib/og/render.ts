@@ -25,8 +25,8 @@ export async function renderCard(card: OgCard): Promise<Buffer> {
 }
 
 /**
- * A page's photo, engraved like a banknote (the same filter as the photos on
- * the site), as a PNG data URI cropped for the card's print (satori can't
+ * A page's photo, printed like a banknote (the same filter as the photos on
+ * the site), as a JPEG data URI cropped for the card's print (satori can't
  * read WebP, which is what /api/notion-image serves). Undefined when it
  * fails: the card is still fine without it.
  */
@@ -44,8 +44,8 @@ export async function cardPhoto(
       width: OG_PHOTO.width * 2,
       height: OG_PHOTO.height * 2,
     });
-    const png = await engraved.png({ palette: true, colours: 16 }).toBuffer();
-    return `data:image/png;base64,${png.toString("base64")}`;
+    const jpeg = await engraved.jpeg({ quality: 88, mozjpeg: true }).toBuffer();
+    return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
   } catch (error) {
     console.warn(
       `[og] photo ${src} failed, drawing the card without it:`,

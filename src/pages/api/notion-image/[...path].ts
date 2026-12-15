@@ -13,8 +13,8 @@ import { cutoutSource, fileUrl, IMAGE_WIDTHS, isUnsupportedImage, pageImageSourc
  *   /api/notion-image/cutout/<page id>?w=640  a Wishlist piece's "Recorte"
  *   /api/notion-image/static?src=/img/x.png    an image from /public/img
  *
- * Add fx=billete for the photo engraved like a banknote: ink lines on
- * transparent, drawn by src/lib/billete.ts.
+ * Add fx=billete for the photo printed like a banknote (blue ink and a
+ * guilloché net, src/lib/billete.ts).
  *
  * The v= parameter (edit time) only busts the CDN cache when a photo changes.
  * The response is WebP without metadata (no GPS from phone photos) and the
@@ -110,10 +110,10 @@ export const GET: APIRoute = async ({ params, url }) => {
     }
     const input = Buffer.from(await original.arrayBuffer());
     const pipeline = fx
-      ? await billete(input, { width, transparent: true })
+      ? await billete(input, { width })
       : sharp(input).rotate().resize({ width, withoutEnlargement: true });
-    // Most of an engraving is its alpha; 70 keeps the lines and halves the weight
-    const image = await pipeline.webp(fx ? { quality: 80, alphaQuality: 70 } : { quality: 80 }).toBuffer();
+    // The net is fine detail and weighs a lot; 60 keeps it crisp for less
+    const image = await pipeline.webp({ quality: fx ? 60 : 80 }).toBuffer();
 
     return new Response(new Uint8Array(image), {
       headers: {
