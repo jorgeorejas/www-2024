@@ -3378,6 +3378,28 @@ body.margin-ui img[src^="/api/notion-image/"] {
 
 
 /* ─────────────────────────────────────────────────────────────
+   Grabado a color
+   The photos on the home grid, the recipe cards and the recipe
+   and project heroes (img.grabado) are printed as a colour line
+   engraving (#grabado in PageLayout). Hovering a link shows the
+   real photo again, on paper. Off when printing.
+   ───────────────────────────────────────────────────────────── */
+body.margin-ui img.grabado[src^="/api/notion-image/"] {
+  filter: url(#grabado);
+}
+
+body.margin-ui a:is(:hover, :focus-visible) img.grabado[src^="/api/notion-image/"] {
+  filter: url(#papel-y-grano);
+}
+
+@media print {
+  body.margin-ui img.grabado[src^="/api/notion-image/"] {
+    filter: none;
+  }
+}
+
+
+/* ─────────────────────────────────────────────────────────────
    Papel
    A fine paper tooth over the whole page, like the grain in the
    photos: a tiled SVG noise in ink, fixed, so it doesn't crawl
