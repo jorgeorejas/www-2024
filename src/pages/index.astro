@@ -136,7 +136,7 @@ const personSchema = generatePersonSchema(Astro.site!.toString());
     {
       bio ? <div class="g-say-bio" set:html={bio} /> : phrase && <p class="g-say-t" set:html={phrase} />
     }
-    <div class="g-say-sig g-say-sig--phone">
+    <div class="g-say-sig">
       <AnimatedSignature client:visible tone="pen" className="h-[54px] w-33" aria-hidden="true" />
     </div>
   </section>
