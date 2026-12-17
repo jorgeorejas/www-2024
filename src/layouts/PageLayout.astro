@@ -87,20 +87,6 @@ const exitHref = exit.pathname + exit.search + exit.hash;
           <feComposite in="rough" in2="pores" operator="in" result="holes" />
           <feComposite in="holes" in2="density" operator="in" />
         </filter>
-        {/* Letra hueca: the section numbers as an outline, without the
-            crossings text-stroke draws inside Unbounded's overlapping
-            contours. Rings the solid glyph (the fill minus the fill
-            shrunk by 1.5px), then prints it like #letra-impresa. Used
-            by .g-big-n in global.css. */}
-        <filter id="letra-hueca" x="-2%" y="-6%" width="104%" height="112%" color-interpolation-filters="sRGB">
-          <feMorphology in="SourceGraphic" operator="erode" radius="1.5" result="inner" />
-          <feComposite in="SourceGraphic" in2="inner" operator="out" result="ring" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="edge" />
-          <feDisplacementMap in="ring" in2="edge" scale="1" xChannelSelector="R" yChannelSelector="G" result="rough" />
-          <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="1" seed="11" result="grain" />
-          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -4 0 0 0 3.55" result="pores" />
-          <feComposite in="rough" in2="pores" operator="in" />
-        </filter>
         {/* The same ink for body text and solid fills, softer: small type
             can't take the big blots, so only the rough edge and fine pores. */}
         <filter id="letra-impresa-fina" x="-1%" y="-4%" width="102%" height="108%" color-interpolation-filters="sRGB">
