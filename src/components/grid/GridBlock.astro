@@ -72,7 +72,7 @@ const number = orderedNav(Astro.locals.sections ?? []).find((item) => item.href 
               <span class="g-n">{n(i)}</span>
               {item.image ? (
                 <span class="g-col-img">
-                  <img src={item.image} srcset={imageSrcset(item.image)} sizes="(max-width: 760px) 60vw, 18vw" alt="" loading="lazy" decoding="async" />
+                  <img class="grabado" src={item.image} srcset={imageSrcset(item.image)} sizes="(max-width: 760px) 60vw, 18vw" alt="" loading="lazy" decoding="async" />
                 </span>
               ) : (
                 <span class:list={["g-col-img g-col-txt", { "g-col-txt--ink": i % 2 === 1 }]} aria-hidden="true">
@@ -100,7 +100,7 @@ const number = orderedNav(Astro.locals.sections ?? []).find((item) => item.href 
             <a href={item.href}>
               <span class="g-photo">
                 {item.image ? (
-                  <img src={item.image} srcset={imageSrcset(item.image)} sizes="(max-width: 760px) 50vw, 25vw" alt="" loading="lazy" decoding="async" />
+                  <img class="grabado" src={item.image} srcset={imageSrcset(item.image)} sizes="(max-width: 760px) 50vw, 25vw" alt="" loading="lazy" decoding="async" />
                 ) : (
                   <span class="block size-full pattern-dots text-flexoki-base-300" />
                 )}
@@ -176,7 +176,7 @@ const number = orderedNav(Astro.locals.sections ?? []).find((item) => item.href 
               <span class="g-mix-side">
                 {item.image ? (
                   <span class="g-mix-img">
-                    <img src={item.image} srcset={imageSrcset(item.image)} sizes="(max-width: 760px) 40vw, 12vw" alt="" loading="lazy" decoding="async" />
+                    <img class="grabado" src={item.image} srcset={imageSrcset(item.image)} sizes="(max-width: 760px) 40vw, 12vw" alt="" loading="lazy" decoding="async" />
                   </span>
                 ) : (
                   item.description && <span class="g-desc">{item.description}</span>
