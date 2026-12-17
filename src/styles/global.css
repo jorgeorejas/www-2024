@@ -2493,6 +2493,21 @@ body.grid-ui .g-pages .m-h1 {
     max-width: none;
   }
 }
+/* annotations in the free column: the text ends 8px before the third rule,
+   so the comment starts 8px after it, level with the first highlighted
+   line, one column wide. Phones keep it under its paragraph. */
+@media (min-width: 761px) {
+  .grid-ui .g-pages .m-prose :is(p, li, blockquote):has(> .m-anno) {
+    position: relative;
+  }
+  .grid-ui .g-pages .m-prose .m-anno {
+    position: absolute;
+    top: var(--anno-top, 0);
+    left: calc(100% + 16px);
+    width: calc((100cqw + 16px) / 3 - 16px);
+    margin: 0;
+  }
+}
 .grid-ui .g-pages .m-list {
   max-width: none;
 }
