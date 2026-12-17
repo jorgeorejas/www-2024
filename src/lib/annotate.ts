@@ -132,6 +132,8 @@ function draw(prose: HTMLElement): Map<Element, Drawn> {
     // the note sits at the bracket's middle, in the margin
     note.style.setProperty("--anno-x", `${f(blockBox.left - origin.left)}px`);
     note.style.setProperty("--anno-y", `${f((top + bottom) / 2 - (blockBox.top - origin.top))}px`);
+    // on the grid the note starts level with the first highlighted line
+    note.style.setProperty("--anno-top", `${f(top - (blockBox.top - origin.top))}px`);
     const entry = byBlock.get(block) ?? { strokes: [] };
     byBlock.set(block, { ...entry, pen, note });
   });
