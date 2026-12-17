@@ -2952,14 +2952,14 @@ body.grid-ui .g-pages .m-h1 {
   }
 }
 
-/* the section's number from the bar, big and hollow over the block's label */
+/* the section's number from the bar, big, solid and pale grey over the
+   block's label, printed with the titles' ink (#letra-impresa) */
 .grid-ui .g-big-n {
   display: block;
   margin-bottom: -6px;
   font: 700 clamp(64px, 7.5vw, 120px) / 0.85 var(--font-display);
   letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px #b7b5ac;
+  color: #cecdc3;
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 760px) {
