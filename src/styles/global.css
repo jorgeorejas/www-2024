@@ -2968,7 +2968,9 @@ body.grid-ui .g-pages .m-h1 {
     justify-self: end;
     width: 46%;
     aspect-ratio: 1024 / 985;
-    margin-bottom: -18%;
+    /* its bottom edge on the baseline of "Jorge": the line is as wide as the
+       column minus its padding, and the baseline sits at 0.2385 of that */
+    margin-bottom: calc((100% - 16px) * -0.2385);
   }
   .grid-ui .g-name-l--2 {
     grid-row: 2;
