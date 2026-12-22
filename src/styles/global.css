@@ -2951,6 +2951,16 @@ body.grid-ui .g-pages .m-h1 {
 .grid-ui .g-name-l--4 {
   grid-row: 2;
 }
+/* the name comes down so its last baseline sits on the illustration's
+   bottom edge: 0.125em is what the line box leaves under the baseline */
+@media (min-width: 761px) {
+  .grid-ui .g-name-l {
+    top: 0.125em;
+  }
+  .grid-ui .g-facts {
+    padding-top: 4.4vw;
+  }
+}
 @media (max-width: 760px) {
   .grid-ui .g-hero-ilu {
     grid-column: 1 / -1;
@@ -2958,7 +2968,9 @@ body.grid-ui .g-pages .m-h1 {
     justify-self: end;
     width: 46%;
     aspect-ratio: 1024 / 985;
-    margin-bottom: -18%;
+    /* its bottom edge on the baseline of "Jorge": the line is as wide as the
+       column minus its padding, and the baseline sits at 0.2385 of that */
+    margin-bottom: calc((100% - 16px) * -0.2385);
   }
   .grid-ui .g-name-l--2 {
     grid-row: 2;
