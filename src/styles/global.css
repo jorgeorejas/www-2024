@@ -1925,6 +1925,11 @@ body.grid-ui {
 .grid-ui .g-name-l > span {
   display: inline-block;
 }
+/* the script sets the size and measures right after: with reduced motion
+   every element gets a 0.01ms transition, and it would read the old size */
+.grid-ui :is(.g-name-l, .g-name-l > span) {
+  transition-property: none;
+}
 .grid-ui .g-name-l--2 {
   grid-column: 1 / 3;
 }
