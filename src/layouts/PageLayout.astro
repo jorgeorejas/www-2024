@@ -121,7 +121,7 @@ const exitHref = exit.pathname + exit.search + exit.hash;
           </feComponentTransfer>
           <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="7" result="noise" />
           <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="grain" />
-          <feComposite in="sheet" in2="grain" operator="arithmetic" k1="0" k2="1" k3="0.5" k4="-0.25" result="grainy" />
+          <feComposite in="sheet" in2="grain" operator="arithmetic" k1="0" k2="1" k3="0.12" k4="-0.06" result="grainy" />
           <feComposite in="grainy" in2="SourceGraphic" operator="in" />
         </filter>
         {/* Grabado a color: the home grid, recipe cards and recipe/project
