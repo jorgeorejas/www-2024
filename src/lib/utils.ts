@@ -131,8 +131,11 @@ export function formatEducationDate(date: Date | string): string {
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
+/** How long an entry carries the NUEVO marker; the legends under the lists say it too */
+export const NEW_DAYS = 14;
+
 /** True when `date` is at most `days` days old (the Margin "NEW" marker) */
-export function isNew(date: Date | undefined, days = 60): boolean {
+export function isNew(date: Date | undefined, days = NEW_DAYS): boolean {
   if (!date || Number.isNaN(date.valueOf())) return false;
   return Date.now() - date.valueOf() <= days * DAY_MS;
 }

@@ -5,7 +5,7 @@ import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
 import { PROJECTS } from "@consts";
 import { cachePage } from "@lib/cache-headers";
-import { formatYear, isNew } from "@lib/utils";
+import { formatYear, isNew, NEW_DAYS } from "@lib/utils";
 import { getLiveCollection } from "astro:content";
 
 // Projects from Notion, newest first (drafts only show locally)
@@ -17,11 +17,11 @@ const hasPick = projects.some((p) => p.data.pick);
 const hasNew = projects.some((p) => isNew(p.data.date));
 const legend =
   hasPick && hasNew
-    ? "◆ mi favorito · NUEVO últimos 60 días"
+    ? `◆ mi favorito · NUEVO últimos ${NEW_DAYS} días`
     : hasPick
       ? "◆ mi favorito"
       : hasNew
-        ? "NUEVO últimos 60 días"
+        ? `NUEVO últimos ${NEW_DAYS} días`
         : undefined;
 ---
 

@@ -5,7 +5,7 @@ import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
 import { GAMES } from "@consts";
 import { GAMES_LIST } from "@lib/games";
-import { isNew } from "@lib/utils";
+import { isNew, NEW_DAYS } from "@lib/utils";
 
 const games = GAMES_LIST.map((game) => ({
   ...game,
@@ -41,6 +41,6 @@ const anyNew = games.some((game) => game.isNew);
         ))
       }
     </ul>
-    {anyNew && <Legend text="NUEVO últimos 60 días" />}
+    {anyNew && <Legend text={`NUEVO últimos ${NEW_DAYS} días`} />}
   </Row>
 </MarginPage>

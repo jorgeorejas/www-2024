@@ -5,7 +5,7 @@ import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
 import { BLOG } from "@consts";
 import { cachePage } from "@lib/cache-headers";
-import { formatYear, isNew } from "@lib/utils";
+import { formatYear, isNew, NEW_DAYS } from "@lib/utils";
 import { getLiveCollection } from "astro:content";
 
 // Published posts from Notion, newest first (drafts only show locally)
@@ -23,9 +23,9 @@ for (const post of posts) {
 function legendFor(items: typeof posts): string | undefined {
   const pick = items.some((p) => p.data.pick);
   const fresh = items.some((p) => isNew(p.data.date));
-  if (pick && fresh) return "◆ mi favorito · NUEVO últimos 60 días";
+  if (pick && fresh) return `◆ mi favorito · NUEVO últimos ${NEW_DAYS} días`;
   if (pick) return "◆ mi favorito";
-  if (fresh) return "NUEVO últimos 60 días";
+  if (fresh) return `NUEVO últimos ${NEW_DAYS} días`;
   return undefined;
 }
 ---
