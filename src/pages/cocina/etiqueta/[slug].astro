@@ -4,7 +4,7 @@ import Legend from "@components/margin/Legend.astro";
 import MarginPage from "@components/margin/MarginPage.astro";
 import Row from "@components/margin/Row.astro";
 import { cachePage, isNotFound, notionUnavailable } from "@lib/cache-headers";
-import { isNew } from "@lib/utils";
+import { isNew, NEW_DAYS } from "@lib/utils";
 import { getLiveCollection, getLiveEntry } from "astro:content";
 
 const slug = Astro.params.slug ?? "";
@@ -21,7 +21,7 @@ const tagged = recipes.filter((r) => r.data.tags.some((t) => t.slug === slug));
 const title = `Recetas: ${tag.data.name}`;
 const legend = [
   tagged.some((r) => r.data.pick) && "◆ la favorita",
-  tagged.some((r) => isNew(r.data.date)) && "NUEVA últimos 60 días",
+  tagged.some((r) => isNew(r.data.date)) && `NUEVA últimos ${NEW_DAYS} días`,
 ]
   .filter(Boolean)
   .join(" · ");

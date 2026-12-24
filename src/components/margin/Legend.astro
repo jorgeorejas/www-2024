@@ -1,11 +1,13 @@
 ---
-/* Key for the markers under a list, e.g. "◆ my pick · NEW last 60 days" */
+import { NEW_DAYS } from "@lib/utils";
+
+/* Key for the markers under a list, e.g. "◆ my pick · NEW last 14 days" */
 type Props = {
   text?: string;
   class?: string;
 };
 
-const { text = "◆ mi favorito · NUEVO últimos 60 días", class: className } = Astro.props;
+const { text = `◆ mi favorito · NUEVO últimos ${NEW_DAYS} días`, class: className } = Astro.props;
 ---
 
 <p class:list={["m-legend", className]}>{text}</p>

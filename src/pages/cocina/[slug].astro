@@ -9,7 +9,7 @@ import { SITE } from "@consts";
 import { cachePage, isNotFound, notionUnavailable } from "@lib/cache-headers";
 import { formatMinutes, imageSrcset, isoDuration, servingsLabel, totalMinutes } from "@lib/cocina";
 import { generateBreadcrumbSchema } from "@lib/seo-utils";
-import { isNew } from "@lib/utils";
+import { isNew, NEW_DAYS } from "@lib/utils";
 import { getLiveCollection, getLiveEntry } from "astro:content";
 
 const slug = Astro.params.slug ?? "";
@@ -38,7 +38,7 @@ const related = all
   .slice(0, 2);
 const relatedLegend = [
   related.some((r) => r.data.pick) && "◆ la favorita",
-  related.some((r) => isNew(r.data.date)) && "NUEVA últimos 60 días",
+  related.some((r) => isNew(r.data.date)) && `NUEVA últimos ${NEW_DAYS} días`,
 ]
   .filter(Boolean)
   .join(" · ");

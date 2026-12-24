@@ -7,7 +7,7 @@ import Row from "@components/margin/Row.astro";
 import { COCINA } from "@consts";
 import { cachePage } from "@lib/cache-headers";
 import { formatMinutes, imageSrcset, servingsLabel, totalMinutes } from "@lib/cocina";
-import { isNew } from "@lib/utils";
+import { isNew, NEW_DAYS } from "@lib/utils";
 import { getLiveCollection } from "astro:content";
 
 // Recipes and their tags, live from the Notion "Recetas" and "Etiquetas" databases
@@ -27,7 +27,7 @@ const tagOptions = tags.filter((t) => used.has(t.id));
 // Key for the markers, only for the ones that actually appear in the grid
 const legend = [
   recipes.some((r) => r.data.pick) && "◆ la favorita",
-  recipes.some((r) => isNew(r.data.date)) && "NUEVA últimos 60 días",
+  recipes.some((r) => isNew(r.data.date)) && `NUEVA últimos ${NEW_DAYS} días`,
 ]
   .filter(Boolean)
   .join(" · ");
@@ -74,7 +74,7 @@ const legend = [
                 <span class="m-photo block aspect-square max-mg:[--trim:var(--g-half)]" />
               )}
             </span>
-            <span class="grid gap-0">
+            <span class="grid content-start gap-3">
               <span class="m-eyebrow">la favorita</span>
               <h2 class="m-0 font-display text-title-3 mg:text-title-2 leading-[1.04] font-bold tracking-[-0.02em] text-flexoki-ink text-balance">
                 <span class="group-hover:pen-underline group-focus-visible:pen-underline">{featured.data.title}</span>
