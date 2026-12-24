@@ -32,18 +32,6 @@ type Props = {
   footerNowPlaying?: boolean;
 };
 
-// The two line screens of the "grabado" filter: a black-white-black stripe
-// that feTile repeats (across, and at 45° for the cross-hatching)
-const stripe = (gradient: string) =>
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' preserveAspectRatio='none'>${gradient}<stop offset='0' stop-color='#000'/><stop offset='.5' stop-color='#fff'/><stop offset='1' stop-color='#000'/></linearGradient><rect width='10' height='10' fill='url(#g)'/></svg>`,
-  );
-const STRIPE_ACROSS = stripe("<linearGradient id='g' x1='0' y1='0' x2='0' y2='1'>");
-const STRIPE_DIAGONAL = stripe(
-  "<linearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='5' y2='5' spreadMethod='repeat'>",
-);
-
 const {
   title,
   description,
@@ -123,70 +111,6 @@ const exitHref = exit.pathname + exit.search + exit.hash;
           <feColorMatrix in="noise" type="matrix" values="1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1" result="grain" />
           <feComposite in="sheet" in2="grain" operator="arithmetic" k1="0" k2="1" k3="0.12" k4="-0.06" result="grainy" />
           <feComposite in="grainy" in2="SourceGraphic" operator="in" />
-        </filter>
-        {/* Grabado a color: the home grid, recipe cards and recipe/project
-            heroes printed as a colour line engraving. Lines every 4 px (screen
-            px, so no moiré at any size) swell in the shadows, cross-hatched in
-            the darkest parts; each line takes a deep version of the photo's
-            colour and the paper between them a pale one, with the eaten edge
-            and pores of #letra-impresa. Picked in the comparison artifact
-            (https://claude.ai/artifact/251KtjwDNtMJXTvQxMrChr). Used by the
-            `Grabado a color` block in global.css. */}
-        <filter id="grabado" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB" primitiveUnits="userSpaceOnUse">
-          <feColorMatrix in="SourceGraphic" type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 0 1" result="L0" />
-          <feComponentTransfer in="L0" result="L">
-            <feFuncR type="gamma" amplitude="1.05" exponent="0.85" offset="0.02" />
-            <feFuncG type="gamma" amplitude="1.05" exponent="0.85" offset="0.02" />
-            <feFuncB type="gamma" amplitude="1.05" exponent="0.85" offset="0.02" />
-          </feComponentTransfer>
-          <feImage href={STRIPE_ACROSS} x="0" y="0" width="1" height="4" preserveAspectRatio="none" result="ta" />
-          <feTile in="ta" result="A" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.003 0.009" numOctaves="2" seed="3" result="wave" />
-          <feDisplacementMap in="A" in2="wave" scale="26" xChannelSelector="R" yChannelSelector="G" result="Aw" />
-          <feDisplacementMap in="Aw" in2="L" scale="4.4" xChannelSelector="R" yChannelSelector="R" result="Ac" />
-          <feComposite in="L" in2="Ac" operator="arithmetic" k2="1" k3="1" k4="-0.5" result="va" />
-          <feImage href={STRIPE_DIAGONAL} x="0" y="0" width="5.66" height="5.66" preserveAspectRatio="none" result="tb" />
-          <feTile in="tb" result="B" />
-          <feDisplacementMap in="B" in2="wave" scale="18" xChannelSelector="G" yChannelSelector="R" result="Bw" />
-          <feComposite in="L" in2="Bw" operator="arithmetic" k2="1" k3="1" k4="0.22" result="vb" />
-          <feComponentTransfer in="va" result="E1">
-            <feFuncR type="linear" slope="3.5" intercept="-1.25" />
-            <feFuncG type="linear" slope="3.5" intercept="-1.25" />
-            <feFuncB type="linear" slope="3.5" intercept="-1.25" />
-            <feFuncA type="linear" slope="0" intercept="1" />
-          </feComponentTransfer>
-          <feComponentTransfer in="vb" result="E2">
-            <feFuncR type="linear" slope="3.5" intercept="-1.25" />
-            <feFuncG type="linear" slope="3.5" intercept="-1.25" />
-            <feFuncB type="linear" slope="3.5" intercept="-1.25" />
-            <feFuncA type="linear" slope="0" intercept="1" />
-          </feComponentTransfer>
-          <feComposite in="E1" in2="E2" operator="arithmetic" k1="1" result="E0" />
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="edge" />
-          <feDisplacementMap in="E0" in2="edge" scale="1.2" xChannelSelector="R" yChannelSelector="G" result="E" />
-          <feColorMatrix in="SourceGraphic" type="saturate" values="0.9" result="s" />
-          <feComponentTransfer in="s" result="inkc">
-            <feFuncR type="linear" slope="0.6" intercept="0.02" />
-            <feFuncG type="linear" slope="0.6" intercept="0.02" />
-            <feFuncB type="linear" slope="0.6" intercept="0.02" />
-          </feComponentTransfer>
-          <feComponentTransfer in="s" result="paperc">
-            <feFuncR type="linear" slope="0.4" intercept="0.585" />
-            <feFuncG type="linear" slope="0.4" intercept="0.58" />
-            <feFuncB type="linear" slope="0.4" intercept="0.565" />
-          </feComponentTransfer>
-          <feComponentTransfer in="E" result="Ei">
-            <feFuncR type="linear" slope="-1" intercept="1" />
-            <feFuncG type="linear" slope="-1" intercept="1" />
-            <feFuncB type="linear" slope="-1" intercept="1" />
-          </feComponentTransfer>
-          <feComposite in="paperc" in2="E" operator="arithmetic" k1="1" result="X" />
-          <feComposite in="inkc" in2="Ei" operator="arithmetic" k1="1" result="Y" />
-          <feComposite in="X" in2="Y" operator="arithmetic" k2="1" k3="1" result="col" />
-          <feTurbulence type="fractalNoise" baseFrequency="1.5" numOctaves="1" seed="11" result="grain" />
-          <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 3" result="pores" />
-          <feComposite in="col" in2="pores" operator="in" result="worn" />
-          <feComposite in="worn" in2="SourceGraphic" operator="in" />
         </filter>
       </svg>
     )}
