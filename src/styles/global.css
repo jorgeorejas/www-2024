@@ -16,6 +16,9 @@
     "Liberation Mono", "Courier New", monospace;
   --font-display:
     "Unbounded Variable", "Ioskeley Mono", ui-sans-serif, system-ui, sans-serif;
+  /* Reading text (bio, ledes, descriptions, posts, recipes); mono keeps the
+     dates, nav, values and labels */
+  --font-body: "Onest", ui-sans-serif, system-ui, sans-serif;
   --font-handwritten:
     Caveat Variable, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     "Liberation Mono", "Courier New", monospace;
@@ -191,6 +194,28 @@
   --color-flexoki-magenta-850: #4f1b39;
   --color-flexoki-magenta-900: #39172b;
   --color-flexoki-magenta-950: #24131d;
+}
+
+/* Onest, 8% bigger than its size says: sizes were set for the mono, which
+   looks larger. latin-ext has the Asturian ḷ and ḥ. */
+@font-face {
+  font-family: "Onest";
+  src: url("@fontsource-variable/onest/files/onest-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 108%;
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Onest";
+  src: url("@fontsource-variable/onest/files/onest-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  size-adjust: 108%;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
 /* Prevent flash of invisible text (FOIT) */
@@ -3468,4 +3493,19 @@ body.margin-ui::after {
   body.margin-ui::after {
     display: none;
   }
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   Letra de lectura
+   Text to read in Onest: posts, ledes, descriptions, the bio and
+   recipes. Dates, nav, values, labels and code stay in mono.
+   ───────────────────────────────────────────────────────────── */
+body.margin-ui :is(.m-prose, .m-lede, .m-card-d, .recipe-ingredients li.ingredient),
+.grid-ui :is(.g-say-bio p, .g-desc, .g-intro) {
+  font-family: var(--font-body);
+}
+/* Onest has no italic: upright here instead of a slanted fake */
+body.margin-ui .m-prose :is(blockquote, .footnotes) {
+  font-style: normal;
 }
