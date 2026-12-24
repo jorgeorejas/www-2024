@@ -3,8 +3,8 @@ import type { NavItem, NavKey } from "@components/margin/nav";
 /*
  * The share image (1200×630) of every page, drawn like the page itself: the
  * numbered nav on the left with the current section in orange, the name as
- * letterhead, the title in Unbounded and Ioskeley Mono for everything
- * else, on Flexoki paper. A title with "Corrección del título" is struck in
+ * letterhead, the title in Unbounded, the description in Onest and Ioskeley
+ * Mono for everything else, on Flexoki paper. A title with "Corrección del título" is struck in
  * pen blue with the fix written above it.
  *
  * Satori lays it out (flexbox, inline styles) and sharp rasterizes it
@@ -49,6 +49,7 @@ const C = {
 };
 
 const DISPLAY = "Unbounded";
+const BODY = "Onest"; // reading text, 8% bigger than the mono was, as on the site
 const MARGIN_RIGHT = 250; // right edge of the nav column
 const CONTENT_X = 310;
 const CONTENT_RIGHT = 1140;
@@ -215,7 +216,7 @@ function Home(card: OgCard) {
       </div>
       <div style={{ marginTop: 18, fontSize: 24, color: C.inkSoft }}>{card.role}</div>
       {card.description && (
-        <div style={{ marginTop: 22, width: 780, fontSize: 20, lineHeight: 1.5, color: C.inkSoft, lineClamp: 3 }}>
+        <div style={{ marginTop: 22, width: 780, fontFamily: BODY, fontSize: 22, lineHeight: 1.5, color: C.inkSoft, lineClamp: 3 }}>
           {card.description}
         </div>
       )}
@@ -250,7 +251,8 @@ function Page(card: OgCard) {
         <div
           style={{
             marginTop: 14,
-            fontSize: 20,
+            fontFamily: BODY,
+            fontSize: 22,
             lineHeight: 1.5,
             color: C.inkSoft,
             lineClamp: photo ? 4 : 2,
