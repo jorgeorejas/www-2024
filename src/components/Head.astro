@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import "@fontsource-variable/unbounded/wght.css";
 import unboundedLatin from "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2";
-import onestLatin from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2";
+import azeretLatin from "@fontsource-variable/azeret-mono/files/azeret-mono-latin-wght-normal.woff2";
 import caveatLatin from "@fontsource-variable/caveat/files/caveat-latin-wght-normal.woff2";
 import { SITE } from "@consts";
 import { OG_IMAGE_SIZE } from "@lib/og/paths";
@@ -47,13 +47,7 @@ const card = image.startsWith("/og/");
 
 <!-- Font preloads -->
 <link rel="preload" href={unboundedLatin} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={onestLatin} as="font" type="font/woff2" crossorigin />
-<!-- The mono, subset to Latin and the symbols the site uses (~28 KB each;
-     the glyph range is in the commit that subset them). Early, so the text
-     doesn't reflow when it swaps in. -->
-<link rel="preload" href="/fonts/IoskeleyMono/IoskeleyMono-Regular.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/fonts/IoskeleyMono/IoskeleyMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="preload" href="/fonts/IoskeleyMono/IoskeleyMono-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={azeretLatin} as="font" type="font/woff2" crossorigin />
 <!-- Hand notes sit in the flow on phones: their font arriving late would push the page -->
 <link rel="preload" href={caveatLatin} as="font" type="font/woff2" crossorigin />
 <!-- Canonical URL -->
